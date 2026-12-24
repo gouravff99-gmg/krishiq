@@ -1,0 +1,14 @@
+auditing 6748 files
+source         original_label  
+thite_dib2024  Banded Chlorosis     471
+               Brown Spot          1722
+               BrownRust            314
+               Dried                343
+               Grassy shoot         346
+               Healthy              430
+               Pokkah Boeng         297
+               Sett Rot             652
+               Smut                 316
+               Viral Disease        663
+               Yellow Leaf         1194
+flag counts: {'': 4378, 'blurry': 2370}

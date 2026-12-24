@@ -29,9 +29,9 @@ def main() -> None:
     log = json.loads((METADATA / "split_log.json").read_text())
     ok = inv[inv.readable.astype(bool)]
 
-    flagged = inv[inv.flags.fillna("") != ""][["path", "source", "original_label", "flags", "blur", "brightness", "width", "height"]]
+    flagged = inv[inv["flags"].fillna("") != ""][["path", "source", "original_label", "flags", "blur", "brightness", "width", "height"]]
     flagged.to_csv(OUT / "flagged_images.csv", index=False)
-    flag_counts = inv.flags.fillna("").str.split(";").explode().loc[lambda s: s != ""].value_counts()
+    flag_counts = inv["flags"].fillna("").str.split(";").explode().loc[lambda s: s != ""].value_counts()
 
     by_src = ok.groupby("source").agg(images=("path", "size"), labels=("original_label", "nunique"),
                                       median_w=("width", "median"), median_h=("height", "median"),

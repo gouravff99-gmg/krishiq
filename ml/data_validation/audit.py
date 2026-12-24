@@ -99,7 +99,7 @@ def main() -> None:
     METADATA.mkdir(parents=True, exist_ok=True)
     df.to_csv(METADATA / "inventory.csv", index=False)
     print(df.groupby(["source", "original_label"]).size().to_string())
-    print("flag counts:", df.flags.str.split(";").explode().value_counts().to_dict())
+    print("flag counts:", df["flags"].str.split(";").explode().value_counts().to_dict())
 
 
 if __name__ == "__main__":

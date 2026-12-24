@@ -12,6 +12,10 @@ kaggle.json
 dataset/raw/**
 dataset/processed/**
 dataset/external_test/**
+dataset/metadata/inventory.csv
+dataset/metadata/split_log.json
+dataset/metadata/raw_file_counts.json
+reports/dataset/*.csv
 !dataset/**/.gitkeep
 models/checkpoints/**
 models/best_model/**

@@ -1,0 +1,40 @@
+{
+  "_doc": "Maps (source dataset, original folder label) -> standardized class. decision: map | exclude | unsupported_probe. Any label found on disk that is not listed here makes ml.data_preprocessing.build_splits fail, so nothing is merged silently. 'verification' records the evidence level; none of these mappings has yet been reviewed by an independent plant pathologist for this project.",
+  "classes": {
+    "healthy":          {"definition": "Green leaf without visible lesions, mottling or discolouration.", "image_view": "leaf"},
+    "dried_leaf":       {"definition": "Dried / senescent leaf (Thite et al. 'Dried'); a non-disease outcome, kept so dry leaves are not forced into a disease class.", "image_view": "leaf"},
+    "mosaic":           {"definition": "Sugarcane mosaic (SCMV/SrMV/SCSMV): mottled light/dark green pattern on the blade.", "image_view": "leaf"},
+    "yellow_leaf":      {"definition": "Yellow leaf disease (ScYLV): yellowing starting along the abaxial midrib of older leaves.", "image_view": "leaf"},
+    "red_rot":          {"definition": "Red rot (Colletotrichum falcatum): red lesions on midrib / reddened stalk tissue.", "image_view": "leaf midrib / stalk"},
+    "brown_rust":       {"definition": "Brown rust (Puccinia melanocephala): reddish-brown elongated pustules.", "image_view": "leaf"},
+    "brown_spot":       {"definition": "Brown spot (Cercospora longipes): oval reddish-brown spots with yellow halo.", "image_view": "leaf"},
+    "banded_chlorosis": {"definition": "Banded chlorosis: transverse pale bands, usually cold injury.", "image_view": "leaf"},
+    "pokkah_boeng":     {"definition": "Pokkah boeng (Fusarium spp.): chlorotic, twisted, malformed top leaves.", "image_view": "top leaves / spindle"},
+    "grassy_shoot":     {"definition": "Grassy shoot (phytoplasma): profuse thin pale tillers from one clump.", "image_view": "whole clump"},
+    "smut":             {"definition": "Smut (Sporisorium scitamineum): black whip from the shoot apex.", "image_view": "shoot tip"},
+    "sett_rot":         {"definition": "Images labelled 'Sett Rot' (pineapple disease, Ceratocystis paradoxa) by the source dataset's botanists.", "image_view": "leaf / young plant (as captured by the source)"}
+  },
+  "mappings": [
+    {"source": "thite_dib2024", "original": "Healthy",          "standard": "healthy",          "decision": "map", "verification": "source labels confirmed by Botany Dept., RMG College Nagbhid (Thite et al. 2024, Sec. 4)"},
+    {"source": "thite_dib2024", "original": "Dried",            "standard": "dried_leaf",       "decision": "map", "verification": "source expert-confirmed"},
+    {"source": "thite_dib2024", "original": "Viral Disease",    "standard": "mosaic",           "decision": "map", "verification": "source paper Table 1 captions this class 'Mosale (Viral)' i.e. mosaic; folder name is generic. Needs expert spot-check."},
+    {"source": "thite_dib2024", "original": "Yellow Leaf",      "standard": "yellow_leaf",      "decision": "map", "verification": "source expert-confirmed"},
+    {"source": "thite_dib2024", "original": "BrownRust",        "standard": "brown_rust",       "decision": "map", "verification": "source expert-confirmed"},
+    {"source": "thite_dib2024", "original": "Brown Spot",       "standard": "brown_spot",       "decision": "map", "verification": "source expert-confirmed"},
+    {"source": "thite_dib2024", "original": "Banded Chlorosis", "standard": "banded_chlorosis", "decision": "map", "verification": "source expert-confirmed"},
+    {"source": "thite_dib2024", "original": "Pokkah Boeng",     "standard": "pokkah_boeng",     "decision": "map", "verification": "source expert-confirmed"},
+    {"source": "thite_dib2024", "original": "Grassy shoot",     "standard": "grassy_shoot",     "decision": "map", "verification": "source expert-confirmed"},
+    {"source": "thite_dib2024", "original": "Smut",             "standard": "smut",             "decision": "map", "verification": "source expert-confirmed"},
+    {"source": "thite_dib2024", "original": "Sett Rot",         "standard": "sett_rot",         "decision": "map", "verification": "source expert-confirmed; note sett rot is primarily a disease of planted setts"},
+
+    {"source": "daphal_koli_2022", "original": "Healthy", "standard": "healthy",     "decision": "map", "verification": "source label; no expert-validation statement in source"},
+    {"source": "daphal_koli_2022", "original": "Mosaic",  "standard": "mosaic",      "decision": "map", "verification": "source label; no expert-validation statement in source"},
+    {"source": "daphal_koli_2022", "original": "RedRot",  "standard": "red_rot",     "decision": "map", "verification": "source label; no expert-validation statement in source"},
+    {"source": "daphal_koli_2022", "original": "Yellow",  "standard": "yellow_leaf", "decision": "map", "verification": "source calls it 'Yellow disease'; interpreted as yellow leaf disease. Yellowing can also be nutritional - needs expert spot-check."},
+    {"source": "daphal_koli_2022", "original": "Rust",    "standard": null,          "decision": "exclude", "verification": "Rust species not stated (brown vs orange rust). Not merged with brown_rust without expert review."},
+
+    {"source": "kolase_2025", "original": "healthy",    "standard": "healthy", "decision": "map", "verification": "source label (manual labelling with agricultural reference guides)"},
+    {"source": "kolase_2025", "original": "red_rot",    "standard": "red_rot", "decision": "map", "verification": "source label"},
+    {"source": "kolase_2025", "original": "white_leaf", "standard": null,      "decision": "unsupported_probe", "verification": "White leaf (phytoplasma) is not in the supported taxonomy; used to measure rejection of unsupported sugarcane conditions."}
+  ]
+}

@@ -1,0 +1,53 @@
+"""Confidence calibration and selective-prediction analysis (numpy only, no torch at inference)."""
+from __future__ import annotations
+
+import numpy as np
+from scipy.optimize import minimize_scalar
+
+
+def softmax(logits: np.ndarray, t: float = 1.0) -> np.ndarray:
+    z = logits / t
+    z = z - z.max(1, keepdims=True)
+    e = np.exp(z)
+    return e / e.sum(1, keepdims=True)
+
+
+def nll(logits: np.ndarray, y: np.ndarray, t: float) -> float:
+    p = softmax(logits, t)
+    return float(-np.log(np.clip(p[np.arange(len(y)), y], 1e-12, None)).mean())
+
+
+def fit_temperature(logits: np.ndarray, y: np.ndarray) -> float:
+    """Temperature scaling (Guo et al. 2017): one scalar fitted by NLL on the validation split."""
+    return float(minimize_scalar(lambda t: nll(logits, y, t), bounds=(0.05, 20.0), method="bounded").x)
+
+
+def ece(probs: np.ndarray, y: np.ndarray, bins: int = 15) -> float:
+    conf, pred = probs.max(1), probs.argmax(1)
+    edges = np.linspace(0, 1, bins + 1)
+    total = 0.0
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        m = (conf > lo) & (conf <= hi)
+        if m.any():
+            total += m.mean() * abs((pred[m] == y[m]).mean() - conf[m].mean())
+    return float(total)
+
+
+def risk_coverage(conf: np.ndarray, correct: np.ndarray) -> tuple[np.ndarray, np.ndarray, float]:
+    """Coverage/selective-risk curve when abstaining on the least confident first, plus AURC."""
+    order = np.argsort(-conf)
+    errs = np.cumsum(~correct[order])
+    n = np.arange(1, len(conf) + 1)
+    coverage, risk = n / len(conf), errs / n
+    return coverage, risk, float(risk.mean())
+
+
+def threshold_for_risk(conf: np.ndarray, correct: np.ndarray, target_risk: float) -> tuple[float, float, float]:
+    """Smallest confidence threshold whose accepted set has selective risk <= target (max coverage).
+    Returns (threshold, coverage, achieved_risk). Falls back to the most confident sample's score."""
+    order = np.argsort(-conf)
+    c, ok = conf[order], correct[order]
+    risk = np.cumsum(~ok) / np.arange(1, len(c) + 1)
+    feasible = np.nonzero(risk <= target_risk)[0]
+    k = feasible.max() if len(feasible) else 0
+    return float(c[k]), float((k + 1) / len(c)), float(risk[k])

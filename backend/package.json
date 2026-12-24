@@ -1,0 +1,14 @@
+{
+  "name": "krishik-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "KRISHIK FastAPI backend (Python service started through npm)",
+  "scripts": {
+    "dev": "node dev.mjs",
+    "start": "node dev.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

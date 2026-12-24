@@ -1,0 +1,22 @@
+# Shared settings: identical data, splits, input size, augmentation, schedule and stopping rule for
+# every architecture, so the comparison is fair. Per-arch blocks only override the learning rate.
+common:
+  img_size: 224
+  epochs: 12
+  warmup_epochs: 1
+  patience: 3              # early stopping on validation macro-F1
+  weight_decay: 0.05
+  head_lr_mult: 10         # new classifier head learns faster than the pretrained backbone
+  label_smoothing: 0.0     # keep raw confidences honest; calibration is done by temperature scaling
+  class_weighting: inv_sqrt_freq
+  seed: 42
+  num_workers: 4
+  batch_size: auto         # cuda 64, mps 32, cpu 16
+
+archs:
+  convnext:
+    lr: 1.0e-4
+  efficientnet:
+    lr: 3.0e-4
+  dinov2:
+    lr: 2.0e-5

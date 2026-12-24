@@ -1,0 +1,29 @@
+# Optional DVC pipeline (pip install dvc, then `dvc init && dvc repro`). Mirrors
+# scripts/training/run_pipeline.py so data and model versions can be tracked outside Git.
+stages:
+  extract:
+    cmd: python scripts/download/extract_archives.py
+    deps: [dataset/raw, scripts/download/extract_archives.py]
+    outs: [dataset/metadata/raw_file_counts.json]
+  audit:
+    cmd: python -m ml.data_validation.audit && python -m ml.duplicate_detection.find_duplicates
+    deps: [dataset/raw, ml/data_validation/audit.py, ml/duplicate_detection/find_duplicates.py]
+    outs: [dataset/metadata/inventory.csv, reports/dataset/duplicate_report.csv]
+  split:
+    cmd: python -m ml.data_preprocessing.build_splits && python -m ml.data_validation.report
+    deps: [dataset/metadata/inventory.csv, dataset/metadata/class_mapping.json, ml/data_preprocessing/build_splits.py]
+    outs: [dataset/processed, dataset/external_test]
+  train:
+    foreach: [convnext, efficientnet, dinov2]
+    do:
+      cmd: python -m ml.training.train --arch ${item} && python -m ml.evaluation.evaluate --arch ${item}
+      deps: [dataset/processed, ml/configs/train.yaml, ml/training, ml/evaluation]
+      outs: [experiments/${item}/runs]
+  compare:
+    cmd: python -m ml.benchmarking.compare
+    deps: [experiments]
+    outs: [models/best_model]
+  onnx:
+    cmd: python scripts/deployment/export_onnx.py
+    deps: [models/best_model]
+    outs: [models/onnx]

@@ -1,0 +1,113 @@
+"""Loads the selected model bundle once and turns raw predictions into API responses."""
+from __future__ import annotations
+
+import json
+import logging
+import threading
+
+from app.core.config import settings
+from app.core.disease_info import DISEASES, info
+from app.schemas.prediction import (
+    ClassProbability, Explanation, Guidance, ModelInfoResponse, PredictResponse, SupportedClass, Uncertainty,
+)
+
+log = logging.getLogger("krishik.model")
+
+DISCLAIMER = ("KRISHIK is a decision-support tool, not a replacement for an agronomist. It recognises only the "
+              "listed conditions and has been evaluated on public datasets, not yet in Karnataka field trials.")
+
+MESSAGES = {
+    "reliable": "The image matches a supported condition with sufficient calibrated confidence.",
+    "uncertain": ("The model cannot reliably tell which condition this is. Take a sharper, closer photo of the "
+                  "affected area in daylight, or photograph another affected leaf, and analyse again."),
+    "unsupported": ("This image is outside what KRISHIK was trained on. It may not be a sugarcane leaf, may show a "
+                    "condition KRISHIK does not cover, or was taken very differently from the training photos."),
+    "invalid_image": "The image cannot be analysed reliably.",
+}
+
+
+class ModelService:
+    def __init__(self) -> None:
+        self.predictor = None
+        self.error: str | None = None
+        self._lock = threading.Lock()  # torch modules are not re-entrant for Grad-CAM hooks
+
+    def load(self) -> None:
+        try:
+            from ml.inference.predictor import Predictor
+
+            self.predictor = Predictor(settings.model_dir, settings.device)
+            self.bundle = json.loads((settings.model_dir / "bundle.json").read_text())
+            missing = [c for c in self.predictor.classes if c not in DISEASES]
+            if missing:
+                raise RuntimeError(f"no guidance text for classes: {missing}")
+            log.info("model loaded: %s", self.bundle["model_version"])
+        except Exception as e:  # keep the API up so /health can report why
+            self.predictor, self.error = None, f"{type(e).__name__}: {e}"
+            log.error("model not loaded: %s", self.error)
+
+    @property
+    def ready(self) -> bool:
+        return self.predictor is not None
+
+    def _cp(self, class_id: str, p: float) -> ClassProbability:
+        return ClassProbability(class_id=class_id, display_name=info(class_id)["name"], probability=p)
+
+    def predict(self, data: bytes) -> PredictResponse:
+        with self._lock:
+            r = self.predictor.predict(data)
+        top = [self._cp(t["class"], t["probability"]) for t in r.top_k]
+        guidance = None
+        if r.status == "reliable":
+            d = info(r.predicted_class)
+            guidance = Guidance(title=d["name"], summary=d["summary"], next_steps=d["steps"], image_view=d["view"])
+        message = MESSAGES[r.status]
+        if r.status == "uncertain" and len(top) >= 2:
+            message += f" The closest matches were {top[0].display_name} and {top[1].display_name}."
+        if r.gradcam_png_b64:
+            expl = Explanation(available=True, gradcam_png_base64=r.gradcam_png_b64,
+                               note="Highlighted regions influenced the model most. This is supporting evidence, not proof of diagnosis.")
+        else:
+            expl = Explanation(available=False, note=r.gradcam_note or "No explanation is produced for images that were not analysed.")
+        return PredictResponse(
+            status=r.status,
+            message=message,
+            predicted_class=top[0] if r.status == "reliable" else None,
+            calibrated_confidence=r.confidence if r.status in ("reliable", "uncertain") else None,
+            alternatives=top[1:] if r.status == "reliable" else (top if r.status == "uncertain" else []),
+            uncertainty=Uncertainty(confidence_threshold=r.confidence_threshold, ood_score=r.ood_score,
+                                    ood_threshold=r.ood_threshold, quality_issues=r.quality_issues),
+            explanation=expl,
+            guidance=guidance,
+            model_version=self.bundle["model_version"],
+            disclaimer=DISCLAIMER,
+        )
+
+    def model_info(self) -> ModelInfoResponse:
+        b, op = self.bundle, self.bundle["operating_point"]
+        limitations = [
+            "Trained on public datasets from Maharashtra, India (few farms, few phone models).",
+            "Recognises only the listed classes; anything else should be reported as unsupported or uncertain.",
+            "Not yet validated on field images from Karnataka.",
+        ]
+        if not b.get("external_validated"):
+            limitations.insert(0, "No independent external test set was available: real-world generalisation is unverified.")
+        if b.get("pilot"):
+            limitations.insert(0, "PILOT MODEL: trained with a capped schedule; metrics are not final.")
+        return ModelInfoResponse(
+            architecture=b["arch"],
+            model_version=b["model_version"],
+            supported_classes=[SupportedClass(class_id=c, display_name=info(c)["name"], image_view=info(c)["view"]) for c in b["classes"]],
+            input_size=b["img_size"],
+            temperature=b["temperature"],
+            confidence_threshold=op["confidence_threshold"],
+            ood_threshold=op["ood_threshold"],
+            validation_status={"metrics": b["metrics"], "external_validated": b.get("external_validated", False),
+                               "dataset_version": b.get("dataset_version")},
+            deployment={"runtime": "PyTorch (CPU)" if settings.device == "cpu" else f"PyTorch ({settings.device})",
+                        "exported_at": b.get("exported_at")},
+            limitations=limitations,
+        )
+
+
+service = ModelService()

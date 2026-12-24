@@ -10,7 +10,7 @@ common:
   label_smoothing: 0.0     # keep raw confidences honest; calibration is done by temperature scaling
   class_weighting: inv_sqrt_freq
   seed: 42
-  num_workers: 4
+  num_workers: 0       # measured faster than spawned workers on macOS arm64 / 8 GB unified memory
   batch_size: auto         # cuda 64, mps 32, cpu 16
 
 archs:

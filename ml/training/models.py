@@ -13,9 +13,42 @@ ARCHS = {
 }
 
 
+class _ContiguousGrad(torch.autograd.Function):
+    """Identity in forward; makes grad_output contiguous before an MPS Conv2d backward.
+
+    PyTorch 2.5's MPS depthwise-conv backward raises
+    'view size is not compatible with input tensor's size and stride' when the upstream
+    op (timm's channels-last permute + LayerNorm) sends a non-contiguous gradient.
+    """
+
+    @staticmethod
+    def forward(ctx, x: torch.Tensor) -> torch.Tensor:
+        return x.clone(memory_format=torch.contiguous_format)
+
+    @staticmethod
+    def backward(ctx, g: torch.Tensor) -> torch.Tensor:
+        return g.contiguous()
+
+
+def _mps_conv_guard(model: nn.Module) -> nn.Module:
+    """Ensure contiguous Conv2d inputs and gradients on MPS (PyTorch 2.5 backward bug)."""
+    if device().type != "mps":
+        return model
+    for mod in model.modules():
+        if isinstance(mod, nn.Conv2d):
+            fwd = mod.forward
+
+            def guarded(x, _fwd=fwd):
+                return _ContiguousGrad.apply(_fwd(x if x.is_contiguous() else x.contiguous()))
+
+            mod.forward = guarded
+    return model
+
+
 def build_model(arch: str, num_classes: int, img_size: int, pretrained: bool = True) -> nn.Module:
     kwargs = {"img_size": img_size} if arch == "dinov2" else {}  # interpolates DINOv2's 518px pos-embed
-    return timm.create_model(ARCHS[arch], pretrained=pretrained, num_classes=num_classes, **kwargs)
+    model = timm.create_model(ARCHS[arch], pretrained=pretrained, num_classes=num_classes, **kwargs)
+    return _mps_conv_guard(model)
 
 
 def logits_and_features(model: nn.Module, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:

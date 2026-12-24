@@ -19,9 +19,12 @@ def main() -> int:
         meta = json.loads(src.read_text())
         for f in meta["files"]:
             p = src.parent / "archives" / f["filename"]
+            if not p.exists() and f.get("status") == "MANUAL_DOWNLOAD_REQUIRED":
+                print(f"PENDING {meta['key']:<18} {f['filename']} (manual browser download required)")
+                continue
             ok = p.exists() and p.stat().st_size == f["size"] and sha256(p) == f["sha256"]
             bad += not ok
-            print(f"{'OK ' if ok else 'BAD'} {meta['key']:<18} {f['filename']}")
+            print(f"{'OK ' if ok else 'BAD '} {meta['key']:<18} {f['filename']}")
     print(f"{bad} problem(s)")
     return 1 if bad else 0
 

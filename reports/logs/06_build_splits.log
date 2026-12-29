@@ -1,0 +1,39 @@
+{
+  "readable": 6748,
+  "excluded_by_mapping": 0,
+  "exact_duplicate_copies_dropped": 1053,
+  "label_conflict_images_dropped": 177,
+  "external_dropped_as_near_duplicate_of_train_pool": 0,
+  "final_counts": {
+    "test": 757,
+    "train": 3918,
+    "validation": 843
+  },
+  "classes": [
+    "banded_chlorosis",
+    "brown_rust",
+    "brown_spot",
+    "dried_leaf",
+    "grassy_shoot",
+    "healthy",
+    "mosaic",
+    "pokkah_boeng",
+    "sett_rot",
+    "smut",
+    "yellow_leaf"
+  ],
+  "version": "2026-12-24-864ad6d46388"
+}
+split             test  train  validation
+label                                    
+banded_chlorosis    62    265          61
+brown_rust          28    131          25
+brown_spot         230    969         200
+dried_leaf          31    207          31
+grassy_shoot        37    254          55
+healthy             49    279          93
+mosaic              69    375          67
+pokkah_boeng        47    215          30
+sett_rot            71    475         106
+smut                42    121          43
+yellow_leaf         91    627         132

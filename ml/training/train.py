@@ -1,0 +1,165 @@
+"""Fine-tune one architecture on the train split, select the epoch on validation macro-F1.
+
+    python -m ml.training.train --arch convnext
+    python -m ml.training.train --arch dinov2 --epochs 2 --max-batches 20   # smoke / pilot run
+
+Outputs: experiments/<arch>/runs/<run_id>/{best.pt, history.json, config.json} and an MLflow run
+in ./mlruns. The internal test and external test splits are never touched here.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import platform
+import random
+import time
+from datetime import datetime
+from pathlib import Path
+
+import mlflow
+import numpy as np
+import pandas as pd
+import torch
+import yaml
+from sklearn.metrics import f1_score
+from torch import nn
+from torch.utils.data import DataLoader
+
+from ml.data_preprocessing.dataset import ManifestDataset
+from ml.data_preprocessing.transforms import eval_transform, train_transform
+from ml.paths import EXPERIMENTS, PROCESSED, ROOT
+from ml.training.models import build_model, device
+
+BATCH = {"cuda": 64, "mps": 32, "cpu": 16}
+
+
+def seed_all(seed: int) -> None:
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+
+
+def load_split(split: str) -> tuple[pd.DataFrame, list[str]]:
+    df = pd.read_csv(PROCESSED / "splits.csv")
+    classes = json.loads((PROCESSED / "classes.json").read_text())
+    return df[df.split == split].reset_index(drop=True), classes
+
+
+@torch.no_grad()
+def predict(model: nn.Module, loader: DataLoader, dev: torch.device, max_batches: int | None = None):
+    model.eval()
+    ys, ps = [], []
+    for b, (x, y) in enumerate(loader):
+        if max_batches and b >= max_batches:
+            break
+        ps.append(model(x.to(dev)).argmax(1).cpu())
+        ys.append(y)
+    return torch.cat(ys).numpy(), torch.cat(ps).numpy()
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--arch", required=True, choices=["convnext", "efficientnet", "dinov2"])
+    ap.add_argument("--epochs", type=int)
+    ap.add_argument("--max-batches", type=int, help="cap batches per epoch (pilot/smoke runs only)")
+    ap.add_argument("--batch-size", type=int)
+    args = ap.parse_args()
+
+    cfg_all = yaml.safe_load((ROOT / "ml/configs/train.yaml").read_text())
+    cfg = {**cfg_all["common"], **cfg_all["archs"][args.arch]}
+    if args.epochs:
+        cfg["epochs"] = args.epochs
+    seed_all(cfg["seed"])
+    dev = device()
+    bs = args.batch_size or BATCH[dev.type]
+
+    train_df, classes = load_split("train")
+    val_df, _ = load_split("validation")
+    size = cfg["img_size"]
+    train_ds = ManifestDataset(train_df, classes, train_transform(size))
+    val_ds = ManifestDataset(val_df, classes, eval_transform(size))
+    dl = dict(num_workers=cfg["num_workers"], persistent_workers=cfg["num_workers"] > 0)
+    train_loader = DataLoader(train_ds, bs, shuffle=True, drop_last=True,
+                              generator=torch.Generator().manual_seed(cfg["seed"]), **dl)
+    val_loader = DataLoader(val_ds, bs * 2, shuffle=False, **dl)
+
+    counts = np.bincount(train_ds.labels.numpy(), minlength=len(classes)).astype(float)
+    w = 1 / np.sqrt(np.maximum(counts, 1))
+    w = torch.tensor(w / w.mean(), dtype=torch.float32, device=dev)
+    criterion = nn.CrossEntropyLoss(weight=w, label_smoothing=cfg["label_smoothing"])
+
+    model = build_model(args.arch, len(classes), size).to(dev)
+    head = set(map(id, model.get_classifier().parameters()))
+    opt = torch.optim.AdamW(
+        [
+            {"params": [p for p in model.parameters() if id(p) not in head], "lr": cfg["lr"]},
+            {"params": list(model.get_classifier().parameters()), "lr": cfg["lr"] * cfg["head_lr_mult"]},
+        ],
+        weight_decay=cfg["weight_decay"],
+    )
+    steps_per_epoch = min(len(train_loader), args.max_batches or 10**9)
+    total, warm = cfg["epochs"] * steps_per_epoch, cfg["warmup_epochs"] * steps_per_epoch
+    sched = torch.optim.lr_scheduler.LambdaLR(
+        opt, lambda s: (s + 1) / warm if s < warm else 0.5 * (1 + math.cos(math.pi * (s - warm) / max(1, total - warm)))
+    )
+
+    run_id = datetime.now().strftime("%Y%m%d-%H%M%S")
+    out = EXPERIMENTS / args.arch / "runs" / run_id
+    out.mkdir(parents=True)
+    meta = {
+        "arch": args.arch, "classes": classes, "batch_size": bs, "device": dev.type,
+        "train_images": len(train_ds), "val_images": len(val_ds),
+        "dataset_version": (PROCESSED / "VERSION").read_text().strip() if (PROCESSED / "VERSION").exists() else None,
+        "pilot": bool(args.max_batches), "torch": torch.__version__, "python": platform.python_version(),
+        **cfg,
+    }
+    (out / "config.json").write_text(json.dumps(meta, indent=2))
+
+    mlflow.set_tracking_uri((ROOT / "mlruns").as_uri())
+    mlflow.set_experiment(f"krishik-{args.arch}")
+    best_f1, bad_epochs, history = -1.0, 0, []
+    t0 = time.time()
+    with mlflow.start_run(run_name=run_id):
+        mlflow.log_params({k: v for k, v in meta.items() if k != "classes"})
+        for epoch in range(1, cfg["epochs"] + 1):
+            model.train()
+            tl, n, te = 0.0, 0, time.time()
+            for b, (x, y) in enumerate(train_loader):
+                if args.max_batches and b >= args.max_batches:
+                    break
+                x, y = x.to(dev), y.to(dev)
+                loss = criterion(model(x), y)
+                opt.zero_grad(set_to_none=True)
+                loss.backward()
+                opt.step()
+                sched.step()
+                tl += loss.item() * len(y)
+                n += len(y)
+            yt, yp = predict(model, val_loader, dev, args.max_batches)
+            rec = {
+                "epoch": epoch, "train_loss": tl / n, "val_acc": float((yt == yp).mean()),
+                "val_macro_f1": float(f1_score(yt, yp, average="macro")),
+                "epoch_seconds": time.time() - te,
+            }
+            history.append(rec)
+            mlflow.log_metrics({k: v for k, v in rec.items() if k != "epoch"}, step=epoch)
+            print(json.dumps(rec), flush=True)
+            if rec["val_macro_f1"] > best_f1:
+                best_f1, bad_epochs = rec["val_macro_f1"], 0
+                torch.save({"state_dict": model.state_dict(), "meta": meta, "epoch": epoch}, out / "best.pt")
+            else:
+                bad_epochs += 1
+                if bad_epochs >= cfg["patience"]:
+                    print(f"early stop at epoch {epoch}")
+                    break
+        (out / "history.json").write_text(json.dumps(history, indent=2))
+        mlflow.log_metrics({"best_val_macro_f1": best_f1, "train_seconds": time.time() - t0})
+        mlflow.log_artifact(str(out / "history.json"))
+        mlflow.log_param("checkpoint", str((out / "best.pt").relative_to(ROOT)))
+    (EXPERIMENTS / args.arch / "LATEST").write_text(run_id)
+    print(f"best val macro-F1 {best_f1:.4f} -> {out / 'best.pt'}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,101 @@
+# Verified public sugarcane datasets. Every entry was checked against its repository's public API
+# (title, authors, DOI, licence, file list + sha256). See reports/dataset/dataset_collection_report.md.
+#
+# provider:
+#   huggingface -> downloaded automatically (resumable, sha256-verified)
+#   mendeley    -> Mendeley Data puts file downloads behind a Cloudflare browser challenge, so
+#                  automated download is refused (we do NOT bypass it). Download the listed files
+#                  in a browser and drop them into dataset/raw/<folder>/archives/ ; the scripts
+#                  then verify them against Mendeley's published sha256 before use.
+# role:
+#   train_pool    -> split into train / validation / internal test
+#   external_test -> never seen during training or model selection
+#   skip          -> documented, not used (reason given)
+datasets:
+  - key: thite_dib2024
+    folder: source_1_thite
+    provider: huggingface
+    hf_repo: Project-AgML/sugarcane_leaf_disease_classification
+    hf_path: data
+    origin_doi: 10.17632/355y629ynj.1
+    page: https://data.mendeley.com/datasets/355y629ynj/1
+    title: Sugarcane Leaf Dataset (Data in Brief 53:110268, 2024)
+    authors: Thite S., Suryawanshi Y., Patil K., Chumchu P.
+    licence: CC BY 4.0
+    role: train_pool
+    note: Unmodified redistribution by Project AgML (UC Davis) as parquet; 6748 images, 11 classes, matches the paper's Table 3.
+
+  - key: daphal_koli_2022
+    folder: source_2_daphal_koli
+    provider: mendeley
+    mendeley_id: 9424skmnrk
+    version: 1
+    origin_doi: 10.17632/9424skmnrk.1
+    page: https://data.mendeley.com/datasets/9424skmnrk/1
+    title: Sugarcane Leaf Disease Dataset
+    authors: Daphal S., Koli S.
+    licence: CC BY 4.0
+    role: train_pool
+
+  - key: shikalgar_2024
+    folder: source_3_shikalgar
+    provider: mendeley
+    mendeley_id: 7fbnxcbnhp
+    version: 2
+    origin_doi: 10.17632/7fbnxcbnhp.2
+    page: https://data.mendeley.com/datasets/7fbnxcbnhp/2
+    title: Sugarcane Disease Dataset
+    authors: Shikalgar A., Jadhav S., Surve A., Bamane S., Kamble A.
+    licence: CC BY 4.0
+    role: external_test
+
+  - key: kolase_2025
+    folder: source_4_kolase
+    provider: mendeley
+    mendeley_id: 69s3nh72rr
+    version: 1
+    origin_doi: 10.17632/69s3nh72rr.1
+    page: https://data.mendeley.com/datasets/69s3nh72rr/1
+    title: Sugarcane Disease Image Dataset
+    authors: Jadhav D., Kolase K.
+    licence: CC BY 4.0
+    role: external_test
+    note: 2.8 GB. Healthy / Red Rot / White Leaf. White Leaf is not a supported class -> used as an "unsupported condition" probe.
+
+  - key: thite_v2023
+    folder: source_x_thite_v2023
+    provider: mendeley
+    mendeley_id: 9twjtv92vk
+    version: 1
+    origin_doi: 10.17632/9twjtv92vk.1
+    page: https://data.mendeley.com/datasets/9twjtv92vk/1
+    title: Sugarcane Leaf Image Dataset (later 7134-image release)
+    authors: Thite S., Suryawanshi Y., Patil K., Chumchu P.
+    licence: CC BY 4.0
+    role: skip
+    skip_reason: Same authors/farm as thite_dib2024 (Healthy/Dried archives are byte-identical by sha256). Mixing both releases would duplicate images across splits. Candidate replacement for source_1 only.
+
+  # ---- Out-of-distribution probes (never trained on; only used to report rejection rates) ----
+  - key: ood_flowers102
+    folder: ood_flowers102
+    provider: torchvision
+    torchvision: flowers102
+    origin_doi: null
+    page: https://www.robots.ox.ac.uk/~vgg/data/flowers/102/
+    title: Oxford 102 Category Flower Dataset (test split, 600-image seeded sample)
+    authors: Nilsback M.-E., Zisserman A. (2008)
+    licence: Research use (VGG Oxford); used only as an evaluation probe, not redistributed
+    role: ood_probe
+    note: Near-OOD - plants and foliage that are not sugarcane.
+
+  - key: ood_dtd
+    folder: ood_dtd
+    provider: torchvision
+    torchvision: dtd
+    origin_doi: null
+    page: https://www.robots.ox.ac.uk/~vgg/data/dtd/
+    title: Describable Textures Dataset (test split, 600-image seeded sample)
+    authors: Cimpoi M. et al. (2014)
+    licence: Research use (VGG Oxford); used only as an evaluation probe, not redistributed
+    role: ood_probe
+    note: Far-OOD - textures and surfaces.

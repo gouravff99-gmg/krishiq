@@ -1,0 +1,7 @@
+# API runtime. The inference library (ml/) and its deps come from ../requirements-ml.txt,
+# installed with `pip install -e ..` by scripts/setup/setup.py.
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+python-multipart==0.0.19
+pydantic==2.10.3
+httpx==0.28.1

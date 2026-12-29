@@ -1,0 +1,94 @@
+import base64
+
+from app.services.model_service import service
+from tests.conftest import image_bytes
+
+
+def post(client, data: bytes, ctype="image/jpeg", name="leaf.jpg"):
+    return client.post("/api/v1/predict", files={"file": (name, data, ctype)})
+
+
+def test_health_ok(client):
+    r = client.get("/api/v1/health")
+    assert r.status_code == 200 and r.json() == {"status": "ok", "model_loaded": True, "detail": None}
+
+
+def test_model_info_lists_classes_and_limits(client):
+    r = client.get("/api/v1/model-info").json()
+    assert [c["class_id"] for c in r["supported_classes"]] == ["healthy", "mosaic", "red_rot"]
+    assert any("PILOT" in l for l in r["limitations"])
+    assert any("unverified" in l for l in r["limitations"])
+    assert "/" not in str(r["deployment"].get("runtime"))  # no filesystem paths leak
+
+
+def test_reliable_prediction_with_gradcam(client):
+    r = post(client, image_bytes())
+    assert r.status_code == 200, r.text
+    j = r.json()
+    assert j["status"] == "reliable"
+    assert j["predicted_class"]["class_id"] in {"healthy", "mosaic", "red_rot"}
+    assert 0 <= j["calibrated_confidence"] <= 1
+    assert j["guidance"]["next_steps"]
+    assert j["explanation"]["available"]
+    assert base64.b64decode(j["explanation"]["gradcam_png_base64"]).startswith(b"\x89PNG")
+
+
+def test_uncertain_when_below_confidence_threshold(client, monkeypatch):
+    monkeypatch.setattr(service.predictor, "conf_thr", 1.01)
+    j = post(client, image_bytes()).json()
+    assert j["status"] == "uncertain"
+    assert j["predicted_class"] is None and j["guidance"] is None
+    assert len(j["alternatives"]) == 3
+
+
+def test_unsupported_when_ood(client, monkeypatch):
+    monkeypatch.setattr(service.predictor, "ood_thr", -1.0)
+    j = post(client, image_bytes()).json()
+    assert j["status"] == "unsupported"
+    assert j["predicted_class"] is None and j["calibrated_confidence"] is None
+    assert not j["explanation"]["available"]
+
+
+def test_invalid_image_for_flat_blurry_photo(client):
+    j = post(client, image_bytes(noise=False)).json()
+    assert j["status"] == "invalid_image"
+    assert any("blurry" in q for q in j["uncertainty"]["quality_issues"])
+
+
+def test_png_and_webp_accepted(client):
+    assert post(client, image_bytes("PNG"), "image/png", "a.png").status_code == 200
+    assert post(client, image_bytes("WEBP"), "image/webp", "a.webp").status_code == 200
+
+
+def test_rejects_wrong_type_spoofed_content_and_empty(client):
+    assert post(client, b"hello", "text/plain", "a.txt").status_code == 415
+    assert post(client, b"not really a jpeg", "image/jpeg").status_code == 415
+    assert post(client, b"", "image/jpeg").status_code == 400
+
+
+def test_rejects_oversize(client, monkeypatch):
+    import app.api.routes.predict as pr
+    from app.core.config import Settings
+
+    monkeypatch.setattr(pr, "settings", Settings(model_dir=service.predictor and pr.settings.model_dir, max_upload_mb=0.001))
+    assert post(client, image_bytes()).status_code == 413
+
+
+def test_corrupt_jpeg_is_invalid_not_500(client):
+    data = image_bytes()[:200]  # truncated, valid magic bytes
+    r = post(client, data)
+    assert r.status_code == 200 and r.json()["status"] == "invalid_image"
+
+
+def test_degraded_health_without_model(monkeypatch, tmp_path):
+    from fastapi.testclient import TestClient
+
+    import app.services.model_service as ms
+    from app.core.config import Settings
+    from app.main import app
+
+    monkeypatch.setattr(ms, "settings", Settings(model_dir=tmp_path))
+    with TestClient(app) as c:
+        h = c.get("/api/v1/health").json()
+        assert h["status"] == "degraded" and str(tmp_path) not in str(h)
+        assert post(c, image_bytes()).status_code == 503

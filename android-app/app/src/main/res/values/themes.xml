@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="field_800">#1D4528</color>
+    <style name="Theme.Krishiq" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.Krishiq.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/field_800</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_leaf</item>
+        <item name="postSplashScreenTheme">@style/Theme.Krishiq</item>
+    </style>
+</resources>

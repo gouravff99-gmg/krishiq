@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 import cv2
 import numpy as np
 
-MIN_SIDE = 160
+MIN_SIDE = 224  # the model input size: smaller photos would have to be enlarged
 # Blur threshold is on var(Laplacian) of a 512px-long-side grayscale copy. It is set just below the
 # 1st percentile of the curated training images (see reports/dataset/data_quality_report.md) so
 # that only clearly defocused / motion-smeared photos are rejected.

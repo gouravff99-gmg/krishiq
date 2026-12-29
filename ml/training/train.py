@@ -114,7 +114,7 @@ def main() -> None:
         "arch": args.arch, "classes": classes, "batch_size": bs, "device": dev.type,
         "train_images": len(train_ds), "val_images": len(val_ds),
         "dataset_version": (PROCESSED / "VERSION").read_text(encoding="utf-8").strip() if (PROCESSED / "VERSION").exists() else None,
-        "pilot": bool(args.max_batches), "torch": torch.__version__, "python": platform.python_version(),
+        "pilot": bool(args.max_batches), "torch": str(torch.__version__), "python": platform.python_version(),
         **cfg,
     }
     (out / "config.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")

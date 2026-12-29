@@ -5,11 +5,11 @@ KRISHIK takes one photo of a sugarcane leaf or plant and returns one of four hon
 | Outcome | When | What the user sees |
 |---|---|---|
 | **Reliable** | supported condition, calibrated confidence above the validated threshold | disease, confidence, Grad-CAM, next steps |
-| **Uncertain** | in scope but too close to call | closest matches (explicitly *not* a diagnosis) + request for a better photo |
-| **Unsupported** | image far from anything the model was trained on | explanation that it is out of scope |
+| **Uncertain** | sugarcane, but too close to call or possibly an unsupported condition | the most likely condition marked "not confirmed", the leading three with their symptoms, no treatment advice |
+| **Not sugarcane** (`unsupported`) | a separate check does not see sugarcane | explanation; no disease is named |
 | **Invalid image** | blurry, dark, overexposed, tiny or unreadable | concrete instructions to retake |
 
-It never forces an image into a disease class. Scope is **sugarcane only**.
+A sugarcane photo is never refused for looking unusual, and a guess is never presented as a diagnosis. Scope is **sugarcane only**.
 
 > **Current status:** see [`docs/development/PROJECT_STATUS.md`](docs/development/PROJECT_STATUS.md).
 > All accuracy figures live in generated reports under `reports/`; this README quotes none, so it
@@ -18,8 +18,8 @@ It never forces an image into a disease class. Scope is **sugarcane only**.
 ---
 
 ## Architecture
-React app → FastAPI → `ml.inference.Predictor` (quality gate → model → OOD gate → temperature-scaled
-confidence → Grad-CAM). Thresholds are fitted on validation data and shipped in
+React app → FastAPI → `ml.inference.Predictor` (quality gate → one network with a sugarcane head and a disease head → temperature-scaled
+confidence → Grad-CAM). Thresholds are fitted on validation data and photos from another farm and shipped in
 `models/best_model/bundle.json`. Details and a directory map: [`docs/architecture/ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md).
 
 ```
@@ -58,14 +58,15 @@ Only verified, openly licensed sources are used. Full provenance: [`dataset/READ
 |---|---|---|
 | Thite et al. 2024, *Data in Brief* 53:110268 (doi 10.17632/355y629ynj.1) | CC BY 4.0 | training pool |
 | Daphal & Koli 2022 (doi 10.17632/9424skmnrk.1) | CC BY 4.0 | training pool |
-| Shikalgar et al. 2024 (doi 10.17632/7fbnxcbnhp.2) | CC BY 4.0 | external test |
-| Jadhav & Kolase 2025 (doi 10.17632/69s3nh72rr.1) | CC BY 4.0 | external test (optional, 2.8 GB) |
-| Oxford Flowers-102, DTD (samples) | research use | OOD rejection probes only |
+| Mangrule & Afreen 2023 (doi 10.7910/DVN/QN1THC) | CC0 | training pool |
+| SugarcaneLD-BD, Bangladesh (Kaggle) | CC BY-SA 4.0 | training pool |
+| Shikalgar et al. 2024 (doi 10.17632/7fbnxcbnhp.2) | CC BY 4.0 | a third sets thresholds, the rest is external test; some dried leaves train |
+| Jadhav & Kolase 2025 (doi 10.17632/69s3nh72rr.1) | CC BY 4.0 | external test |
+| Rice, maize, sorghum heads (AgML), Open Images sample | CC BY 4.0 / 2.0 | "not sugarcane" training |
+| Other maize, rice and millet, people, Flowers-102, DTD (samples) | see `datasets.yaml` | "not sugarcane" test only |
 
-Mendeley Data puts file downloads behind a browser check, which KRISHIK does not bypass: download
-those files in a browser into `dataset/raw/<source>/archives/` (exact names are printed by the
-download script), then `python scripts/download/verify_downloads.py` checks them against Mendeley's
-published SHA-256.
+`python scripts/download/download_datasets.py` fetches everything and checks each file's SHA-256. The Mendeley sources come from
+their AgML mirrors on Hugging Face, because Mendeley itself puts downloads behind a browser check.
 
 ## Preparing data, training, evaluating
 ```bash
@@ -78,7 +79,7 @@ Individual steps: [`ml/README.md`](ml/README.md). Label decisions: [`dataset/met
 **Evaluation** (`reports/evaluation/model_comparison.md`): accuracy, per-class precision/recall,
 macro/weighted F1, confusion matrices, classification report, training curves, calibration (ECE,
 NLL before/after temperature scaling), risk–coverage (AURC), selective accuracy at the deployed
-operating point, OOD AUROC/rejection, latency and size. Selection uses **validation** data only.
+operating point, what happens to photos without a correct answer, latency and size. Selection uses validation data and the calibration source, never the test sets.
 
 ## API
 `POST /api/v1/predict`, `GET /api/v1/health`, `GET /api/v1/model-info` — see [`docs/api/API.md`](docs/api/API.md)
@@ -106,11 +107,10 @@ cd frontend && npm test && npm run lint && npm run build
 | Port 5173/8000 busy | Stop the other process or set `KRISHIK_BACKEND_PORT`. |
 
 ## Known limitations
-* All training images come from Maharashtra, from few farms and few phone models; Karnataka field
+* Training images come from a few farms in India and Bangladesh and few phone models; Karnataka field
   performance is **unverified** until field images are collected and evaluated.
-* Thite et al. images come from a single farm and phone; internal-test scores are therefore optimistic.
+* Seven classes come from a single farm and phone (Thite et al.); internal-test scores are therefore optimistic. Compare the external test.
 * Grassy shoot and smut are whole-plant / shoot symptoms; leaf-only photos of them are unreliable.
-* Labels that could not be verified (e.g. unspecified "Rust") are excluded, not guessed.
-* OOD rejection is measured on proxy sets (other datasets, flowers, textures), which cannot cover
-  every real-world input.
+* The rust class does not name the species, because two of its sources do not.
+* Close-ups of other grasses with spots cannot be told from sugarcane by photo; they usually end as *uncertain*.
 * Guidance text is general; treatment decisions must be confirmed by local agricultural experts.

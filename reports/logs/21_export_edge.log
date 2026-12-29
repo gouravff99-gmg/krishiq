@@ -1,0 +1,4 @@
+{'variant': 'fp32', 'size_mb': 111.484418, 'same_final_answer': 1.0, 'max_prob_diff': 2.4437904357910156e-06, 'max_sugarcane_diff': 1.5497207641601562e-06, 'accuracy': 0.980865224625624, 'macro_f1': 0.9784259912240588, 'worst_class_f1_drop': 0.0, 'desktop_ms': 40.8463999920059, 'accepted': 'ACCEPTED'}
+{'variant': 'fp16', 'size_mb': 55.872251, 'same_final_answer': 1.0, 'max_prob_diff': 0.0015591979026794434, 'max_sugarcane_diff': 0.00018703937530517578, 'accuracy': 0.980865224625624, 'macro_f1': 0.9784259912240588, 'worst_class_f1_drop': 0.0, 'desktop_ms': 40.63120001228526, 'accepted': 'ACCEPTED'}
+{'variant': 'int8', 'size_mb': 106.033074, 'same_final_answer': 0.9916805324459235, 'max_prob_diff': 0.22632429003715515, 'max_sugarcane_diff': 0.020615577697753906, 'accuracy': 0.9825291181364393, 'macro_f1': 0.980088756853211, 'worst_class_f1_drop': 0.01048689138576775, 'desktop_ms': 40.71360001398716, 'accepted': 'REJECTED'}
+exported fp16 to models\edge\v1.1.0

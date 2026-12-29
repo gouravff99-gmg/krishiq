@@ -20,18 +20,18 @@ class Classifier private constructor(val bundle: ModelBundle, private val env: O
             session.run(mapOf("input" to tensor)).use { out ->
                 fun floats(name: String) = (out[name].get() as OnnxTensor).floatBuffer.let { b -> FloatArray(b.remaining()).also(b::get) }
                 val probs = floats("probs")
-                val ood = floats("ood_score")[0].toDouble()
-                val status = decide(probs, ood, bundle)
+                val sugarcane = floats("sugarcane")[0].toDouble()
+                val status = decide(probs, sugarcane, bundle)
                 val order = probs.indices.sortedByDescending { probs[it] }
                 val ms = (System.nanoTime() - started) / 1_000_000
-                if (status == Status.UNSUPPORTED) return Analysis(status, oodScore = ood, inferenceMs = ms)
+                if (status == Status.UNSUPPORTED) return Analysis(status, sugarcane = sugarcane, inferenceMs = ms)
                 val cams = floats("cams")
                 val cell = cams.size / probs.size
                 return Analysis(
                     status = status,
                     matches = order.take(3).map { Match(bundle.labels[it], probs[it].toDouble()) },
                     heatmap = normaliseHeatmap(cams.copyOfRange(order[0] * cell, (order[0] + 1) * cell)),
-                    oodScore = ood,
+                    sugarcane = sugarcane,
                     inferenceMs = ms,
                 )
             }

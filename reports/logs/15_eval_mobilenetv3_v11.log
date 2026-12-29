@@ -1,0 +1,28 @@
+calibration: 945 images
+external: 2266 images
+ood_dtd: 599 images
+ood_flowers102: 600 images
+ood_maize_cn: 400 images
+ood_millet: 400 images
+ood_people: 250 images
+ood_rice_bd: 383 images
+test: 1788 images
+train: 9596 images
+validation: 1811 images
+calibration: acc=0.6166 macroF1=0.6309 ECE 0.143->0.163 coverage=0.099
+external: acc=0.6013 macroF1=0.5528 ECE 0.152->0.158 coverage=0.104
+test: acc=0.9667 macroF1=0.9688 ECE 0.013->0.090 coverage=0.567
+train: acc=0.9943 macroF1=0.9949 ECE 0.006->0.075 coverage=0.669
+validation: acc=0.9739 macroF1=0.9743 ECE 0.011->0.098 coverage=0.566
+validation_field: acc=0.9535 macroF1=0.9437 ECE 0.011->0.110 coverage=0.504
+not_sugarcane ood_dtd: {'n': 599, 'refused_not_sugarcane': 0.8330550918196995, 'uncertain': 0.1669449081803005, 'reliable': 0.0, 'old_gate_refused': 0.6494156928213689, 'auroc_vs_validation_sugarcane': 0.9983043258559924}
+not_sugarcane ood_flowers102: {'n': 600, 'refused_not_sugarcane': 0.975, 'uncertain': 0.025, 'reliable': 0.0, 'old_gate_refused': 0.27166666666666667, 'auroc_vs_validation_sugarcane': 0.9999450830140485}
+not_sugarcane ood_maize_cn: {'n': 400, 'refused_not_sugarcane': 0.3625, 'uncertain': 0.6375, 'reliable': 0.0, 'old_gate_refused': 0.075, 'auroc_vs_validation_sugarcane': 0.987102969348659}
+not_sugarcane ood_millet: {'n': 400, 'refused_not_sugarcane': 0.55, 'uncertain': 0.45, 'reliable': 0.0, 'old_gate_refused': 0.1125, 'auroc_vs_validation_sugarcane': 0.9992854406130268}
+not_sugarcane ood_people: {'n': 250, 'refused_not_sugarcane': 0.984, 'uncertain': 0.016, 'reliable': 0.0, 'old_gate_refused': 0.38, 'auroc_vs_validation_sugarcane': 0.9999754789272031}
+not_sugarcane ood_rice_bd: {'n': 383, 'refused_not_sugarcane': 0.20887728459530025, 'uncertain': 0.7911227154046997, 'reliable': 0.0, 'old_gate_refused': 0.5013054830287206, 'auroc_vs_validation_sugarcane': 0.9672158698718526}
+not_sugarcane test: {'n': 499, 'refused_not_sugarcane': 0.9839679358717435, 'uncertain': 0.01603206412825651, 'reliable': 0.0, 'old_gate_refused': 0.24849699398797595, 'auroc_vs_validation_sugarcane': 0.9999554664885326}
+unfamiliar_condition calibration: {'n': 306, 'refused_not_sugarcane': 0.013071895424836602, 'uncertain': 0.7352941176470589, 'reliable': 0.25163398692810457, 'old_gate_refused': 0.3366013071895425}
+unfamiliar_condition external: {'n': 766, 'refused_not_sugarcane': 0.01174934725848564, 'uncertain': 0.7663185378590078, 'reliable': 0.22193211488250653, 'old_gate_refused': 0.3681462140992167}
+unfamiliar_condition test: {'n': 87, 'refused_not_sugarcane': 0.0, 'uncertain': 1.0, 'reliable': 0.0, 'old_gate_refused': 0.04597701149425287}
+wrote C:\Users\G M GOURAV\Desktop\krishiq-main\experiments\mobilenetv3\runs\20261229-101246\eval.json

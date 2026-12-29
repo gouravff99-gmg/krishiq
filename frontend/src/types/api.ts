@@ -6,6 +6,7 @@ export const ClassProbability = z.object({
   class_id: z.string(),
   display_name: z.string(),
   probability: z.number().min(0).max(1),
+  summary: z.string(),
 });
 
 export const PredictStatus = z.enum(["reliable", "uncertain", "unsupported", "invalid_image"]);
@@ -18,8 +19,8 @@ export const PredictResponse = z.object({
   alternatives: z.array(ClassProbability),
   uncertainty: z.object({
     confidence_threshold: z.number().nullable(),
-    ood_score: z.number().nullable(),
-    ood_threshold: z.number().nullable(),
+    sugarcane_probability: z.number().nullable(),
+    sugarcane_threshold: z.number().nullable(),
     quality_issues: z.array(z.string()),
   }),
   explanation: z.object({
@@ -48,9 +49,14 @@ export const HealthResponse = z.object({
 const SplitMetrics = z.object({
   n: z.number(),
   accuracy: z.number(),
+  macro_precision: z.number(),
+  macro_recall: z.number(),
   macro_f1: z.number(),
-  weighted_f1: z.number(),
   ece_calibrated: z.number(),
+  recall: z.record(z.string(), z.number()),
+  labels_present: z.array(z.string()),
+  confusion_matrix: z.array(z.array(z.number())),
+  selective: z.object({ coverage: z.number(), accuracy_on_accepted: z.number().nullable() }),
 });
 
 export const ModelInfoResponse = z.object({
@@ -60,7 +66,7 @@ export const ModelInfoResponse = z.object({
   input_size: z.number(),
   temperature: z.number(),
   confidence_threshold: z.number(),
-  ood_threshold: z.number(),
+  sugarcane_threshold: z.number(),
   validation_status: z.object({
     metrics: z.record(z.string(), SplitMetrics),
     external_validated: z.boolean(),
@@ -70,6 +76,7 @@ export const ModelInfoResponse = z.object({
   limitations: z.array(z.string()),
 });
 
+export type SplitMetrics = z.infer<typeof SplitMetrics>;
 export type ClassProbability = z.infer<typeof ClassProbability>;
 export type PredictStatus = z.infer<typeof PredictStatus>;
 export type PredictResponse = z.infer<typeof PredictResponse>;

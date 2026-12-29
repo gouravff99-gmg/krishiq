@@ -3,12 +3,16 @@
 #
 # provider:
 #   huggingface -> downloaded automatically (resumable, sha256-verified)
+#   url         -> direct download of one file, checked against the sha256 pinned here
+#   openimages  -> seeded sample of Open Images V7 (images listed as CC BY 2.0 by the project)
 #   mendeley    -> Mendeley Data puts file downloads behind a Cloudflare browser challenge, so
 #                  automated download is refused (we do NOT bypass it). Download the listed files
 #                  in a browser and drop them into dataset/raw/<folder>/archives/ ; the scripts
 #                  then verify them against Mendeley's published sha256 before use.
 # role:
 #   train_pool    -> split into train / validation / internal test
+#   negative_pool -> photos that are NOT sugarcane; split like train_pool, they train only the domain detector
+#   external_split -> not trained on (except `train_labels`); a seeded third sets the app's thresholds, the rest is external test
 #   external_test -> never seen during training or model selection
 #   skip          -> documented, not used (reason given)
 datasets:
@@ -27,7 +31,9 @@ datasets:
 
   - key: daphal_koli_2022
     folder: source_2_daphal_koli
-    provider: mendeley
+    provider: huggingface
+    hf_repo: InriaXagriscienceFM/sugarcane_leaf_disease_2_kaggle_classification
+    hf_path: data
     mendeley_id: 9424skmnrk
     version: 1
     origin_doi: 10.17632/9424skmnrk.1
@@ -39,7 +45,9 @@ datasets:
 
   - key: shikalgar_2024
     folder: source_3_shikalgar
-    provider: mendeley
+    provider: huggingface
+    hf_repo: InriaXagriscienceFM/sugarcane_disease_classification
+    hf_path: data
     mendeley_id: 7fbnxcbnhp
     version: 2
     origin_doi: 10.17632/7fbnxcbnhp.2
@@ -47,11 +55,14 @@ datasets:
     title: Sugarcane Disease Dataset
     authors: Shikalgar A., Jadhav S., Surve A., Bamane S., Kamble A.
     licence: CC BY 4.0
-    role: external_test
+    role: external_split
+    train_labels: [dried_leaf]  # the only field photos of dried leaves; without them they were called rust, red rot or sett rot
 
   - key: kolase_2025
     folder: source_4_kolase
-    provider: mendeley
+    provider: huggingface
+    hf_repo: InriaXagriscienceFM/sugarcane_disease_mendeley_classification
+    hf_path: data
     mendeley_id: 69s3nh72rr
     version: 1
     origin_doi: 10.17632/69s3nh72rr.1
@@ -74,6 +85,93 @@ datasets:
     licence: CC BY 4.0
     role: skip
     skip_reason: Same authors/farm as thite_dib2024 (Healthy/Dried archives are byte-identical by sha256). Mixing both releases would duplicate images across splits. Candidate replacement for source_1 only.
+
+  - key: mangrule_2023
+    folder: source_5_mangrule
+    provider: huggingface
+    hf_repo: InriaXagriscienceFM/sugarcane_disease_a_compre_classification
+    hf_path: data
+    origin_doi: 10.7910/DVN/QN1THC
+    page: https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/QN1THC
+    title: "Sugarcane Disease Image Dataset: A Comprehensive Collection (v2)"
+    authors: Mangrule R., Afreen K. R.
+    licence: CC0 1.0
+    role: train_pool
+    note: Healthy / red rot / rust plus two pests (shoot borer, woolly aphid) that are sugarcane but not a supported class.
+
+  - key: sugarcaneld_bd
+    folder: source_6_sugarcaneld_bd
+    provider: url
+    files:
+      - filename: sugarcaneld-bd.zip
+        url: https://www.kaggle.com/api/v1/datasets/download/shifatearman/sugarcaneld-bd-dataset
+        size: 5373171
+        sha256: 98fa860cce9653aef975913a5110297931e71692a758af71d58ed438f9cbc231
+    origin_doi: null
+    page: https://www.kaggle.com/datasets/shifatearman/sugarcaneld-bd-dataset
+    title: SugarcaneLD-BD (Bangladesh)
+    authors: Shifat E Arman et al.
+    licence: CC BY-SA 4.0
+    role: train_pool
+    note: 638 photos at 224 px, two phones, four sites in Bangladesh, labels checked by plant pathologists (per its page). Eye spot, ring spot and red leaf spot are not supported classes -> unfamiliar-disease probes. sha256 is of our download; the host publishes none.
+
+  # ---- Not sugarcane: teach the domain detector. Grasses that look like cane matter most. ----
+  - key: neg_rice
+    folder: neg_rice
+    provider: huggingface
+    hf_repo: InriaXagriscienceFM/riceleafdiseases_classification
+    hf_path: data
+    origin_doi: 10.17632/dwtn3c6w6p.1
+    page: https://huggingface.co/datasets/InriaXagriscienceFM/riceleafdiseases_classification
+    title: Rice Leaf Diseases Dataset
+    authors: Antony L., Prasanth L. (2023)
+    licence: CC BY 4.0
+    role: negative_pool
+    sample: 600
+    note: Rice leaves.
+
+  - key: neg_maize
+    folder: neg_maize
+    provider: huggingface
+    hf_repo: InriaXagriscienceFM/maize_corn_multi_stage_maize_leaf_for_classification
+    hf_path: data
+    origin_doi: null
+    page: https://huggingface.co/datasets/InriaXagriscienceFM/maize_corn_multi_stage_maize_leaf_for_classification
+    title: Multi-stage maize leaf pest damage
+    authors: see page
+    licence: CC BY 4.0
+    role: negative_pool
+    sample: 900
+    note: Maize in the field; the closest common look-alike.
+
+  - key: neg_sorghum
+    folder: neg_sorghum
+    provider: huggingface
+    hf_repo: InriaXagriscienceFM/sorghum_disease_mendeley_classification
+    hf_path: data
+    hf_files: [train-00000-of-00003.parquet, train-00002-of-00003.parquet]
+    origin_doi: null
+    page: https://huggingface.co/datasets/InriaXagriscienceFM/sorghum_disease_mendeley_classification
+    title: Sorghum Disease Image Dataset
+    authors: see page
+    licence: CC BY 4.0
+    role: negative_pool
+    exclude_labels: [Rust, Anthracnose and Red Rot]  # leaf close-ups: no photo evidence separates them from spotted sugarcane
+    sample: 900
+    note: Sorghum heads; same tribe as sugarcane. Two of three shards.
+
+  - key: neg_openimages
+    folder: neg_openimages
+    provider: openimages
+    openimages_split: validation
+    origin_doi: null
+    page: https://storage.googleapis.com/openimages/web/index.html
+    title: Open Images V7, validation split
+    authors: Kuznetsova A. et al. (2020)
+    licence: CC BY 2.0 (images, as listed by Open Images)
+    role: negative_pool
+    sample: 1500
+    note: Everyday photos (people, objects, scenes, plants).
 
   # ---- Out-of-distribution probes (never trained on; only used to report rejection rates) ----
   - key: ood_flowers102
@@ -99,3 +197,59 @@ datasets:
     licence: Research use (VGG Oxford); used only as an evaluation probe, not redistributed
     role: ood_probe
     note: Far-OOD - textures and surfaces.
+
+  - key: ood_maize_cn
+    folder: ood_maize_cn
+    provider: huggingface
+    hf_repo: InriaXagriscienceFM/maize_corn_corn_leaf_disease_classification
+    hf_path: data
+    origin_doi: 10.6084/m9.figshare.30264037.v6
+    page: https://huggingface.co/datasets/InriaXagriscienceFM/maize_corn_corn_leaf_disease_classification
+    title: Corn leaf disease subset
+    authors: Bai et al. (2025)
+    licence: CC BY 4.0
+    role: ood_probe
+    sample: 400
+    note: Maize from a source the detector never trained on.
+
+  - key: ood_rice_bd
+    folder: ood_rice_bd
+    provider: huggingface
+    hf_repo: InriaXagriscienceFM/rice_leaf_disease_bd_classification
+    hf_path: data
+    origin_doi: null
+    page: https://huggingface.co/datasets/InriaXagriscienceFM/rice_leaf_disease_bd_classification
+    title: IoT-RiceMobileNet rice leaves
+    authors: see page
+    licence: CC BY 4.0
+    role: ood_probe
+    sample: 400
+    note: Rice from a source the detector never trained on.
+
+  - key: ood_millet
+    folder: ood_millet
+    provider: huggingface
+    hf_repo: InriaXagriscienceFM/pearl_millet_millet_crop_health_kaggle_classification
+    hf_path: data
+    origin_doi: null
+    page: https://huggingface.co/datasets/InriaXagriscienceFM/pearl_millet_millet_crop_health_kaggle_classification
+    title: Millet crop health
+    authors: see page
+    licence: CC BY 4.0
+    role: ood_probe
+    sample: 400
+    note: Pearl millet; a cane-like grass absent from training.
+
+  - key: ood_people
+    folder: ood_people
+    provider: openimages
+    openimages_split: test
+    openimages_class: /m/01g317  # Person
+    origin_doi: null
+    page: https://storage.googleapis.com/openimages/web/index.html
+    title: Open Images V7, test split
+    authors: Kuznetsova A. et al. (2020)
+    licence: CC BY 2.0 (images, as listed by Open Images)
+    role: ood_probe
+    sample: 300
+    note: Photos of people.

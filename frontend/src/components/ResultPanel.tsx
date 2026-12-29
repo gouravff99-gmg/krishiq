@@ -5,7 +5,7 @@ import { pct } from "../utils/format";
 const STATUS: Record<PredictStatus, { label: string; tone: string; badge: string }> = {
   reliable: { label: "Reliable prediction", tone: "border-field-600/30 bg-field-50", badge: "bg-field-800 text-white" },
   uncertain: { label: "Uncertain", tone: "border-caution-700/25 bg-caution-100", badge: "bg-caution-700 text-white" },
-  unsupported: { label: "Outside supported scope", tone: "border-slate-700/20 bg-slate-100", badge: "bg-slate-700 text-white" },
+  unsupported: { label: "Not recognised as sugarcane", tone: "border-slate-700/20 bg-slate-100", badge: "bg-slate-700 text-white" },
   invalid_image: { label: "Image not usable", tone: "border-alert-700/25 bg-alert-100", badge: "bg-alert-700 text-white" },
 };
 
@@ -28,6 +28,7 @@ function ConfidenceBar({ value, threshold }: { value: number; threshold: number 
 export function ResultPanel({ result, previewUrl }: { result: PredictResponse; previewUrl: string }) {
   const s = STATUS[result.status];
   const [view, setView] = useState<"photo" | "heatmap">("photo");
+  const possible = result.status === "uncertain" && result.predicted_class ? [result.predicted_class, ...result.alternatives] : result.alternatives;
   const heat = result.explanation.available && result.explanation.gradcam_png_base64;
 
   return (
@@ -38,8 +39,9 @@ export function ResultPanel({ result, previewUrl }: { result: PredictResponse; p
 
       <div className={`rounded-xl border p-4 ${s.tone}`} data-testid="result-status">
         <span className={`inline-block rounded px-2 py-0.5 text-xs font-semibold uppercase tracking-wide ${s.badge}`}>{s.label}</span>
-        {result.status === "reliable" && result.predicted_class && (
+        {result.predicted_class && (
           <p className="mt-3 font-display text-3xl font-semibold leading-tight text-field-900" data-testid="predicted-class">
+            {result.status === "uncertain" && <span className="block text-base font-medium text-caution-700">Most likely, not confirmed</span>}
             {result.predicted_class.display_name}
           </p>
         )}
@@ -56,23 +58,29 @@ export function ResultPanel({ result, previewUrl }: { result: PredictResponse; p
       {result.calibrated_confidence !== null && (
         <div className="mt-5">
           <div className="mb-2 flex items-baseline justify-between">
-            <span className="text-sm font-medium text-ink">Calibrated confidence</span>
+            <span className="text-sm font-medium text-ink">Confidence in this photo</span>
             <span className="font-display text-xl font-semibold tabular-nums text-field-900">{pct(result.calibrated_confidence, 1)}</span>
           </div>
           <ConfidenceBar value={result.calibrated_confidence} threshold={result.uncertainty.confidence_threshold} />
+          <p className="mt-1.5 text-xs text-ink-mute">
+            This is about one photo. How often the model is right overall is on the <a className="underline" href="/performance">Performance</a> page.
+          </p>
         </div>
       )}
 
-      {result.alternatives.length > 0 && (
+      {possible.length > 0 && (
         <div className="mt-5">
           <h3 className="mb-2 text-sm font-medium text-ink">
-            {result.status === "uncertain" ? "Closest matches (not a diagnosis)" : "Other possibilities"}
+            {result.status === "uncertain" ? "Leading possibilities (not a diagnosis)" : "Other possibilities"}
           </h3>
           <ul className="divide-y divide-line rounded-lg border border-line">
-            {result.alternatives.map((a) => (
-              <li key={a.class_id} className="flex items-center justify-between px-3 py-2 text-sm">
-                <span className="text-ink-soft">{a.display_name}</span>
-                <span className="tabular-nums text-ink-mute">{pct(a.probability, 1)}</span>
+            {possible.map((a) => (
+              <li key={a.class_id} className="px-3 py-2 text-sm">
+                <div className="flex items-center justify-between">
+                  <span className="text-ink-soft">{a.display_name}</span>
+                  <span className="tabular-nums text-ink-mute">{pct(a.probability, 1)}</span>
+                </div>
+                {result.status === "uncertain" && <p className="mt-1 text-xs leading-relaxed text-ink-mute">{a.summary}</p>}
               </li>
             ))}
           </ul>

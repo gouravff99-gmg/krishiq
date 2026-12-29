@@ -13,18 +13,15 @@ CLASSES = ["healthy", "mosaic", "red_rot"]
 
 @pytest.fixture(scope="session")
 def bundle_dir(tmp_path_factory):
-    from ml.training.models import build_model, logits_and_features
+    from ml.training.models import build_model
 
     d = tmp_path_factory.mktemp("bundle")
     torch.manual_seed(0)
     model = build_model("convnext", len(CLASSES), 224, pretrained=False).eval()
     torch.save(model.state_dict(), d / "model.pt")
-    with torch.no_grad():
-        _, f = logits_and_features(model, torch.randn(8, 3, 224, 224))
-    np.savez(d / "ood_stats.npz", means=f[:3].numpy(), precision=np.eye(f.shape[1], dtype=np.float32))
     (d / "bundle.json").write_text(json.dumps({
         "arch": "convnext", "classes": CLASSES, "img_size": 224, "temperature": 1.0,
-        "operating_point": {"confidence_threshold": 0.0, "ood_threshold": 1e9},
+        "operating_point": {"confidence_threshold": 0.0, "sugarcane_threshold": 0.0},
         "model_version": "convnext-test", "dataset_version": "test", "metrics": {}, "external_validated": False, "pilot": True,
     }))
     return d

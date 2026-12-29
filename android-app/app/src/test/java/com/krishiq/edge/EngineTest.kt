@@ -54,7 +54,7 @@ class EngineTest {
 
     private fun files(schema: Int = ModelBundle.SCHEMA): MutableMap<String, ByteArray> {
         val m = mutableMapOf(
-            "bundle.json" to """{"schema_version":$schema,"model_version":"t","architecture":"a","operating_point":{"confidence_threshold":0.8,"ood_threshold":10}}""",
+            "bundle.json" to """{"schema_version":$schema,"model_version":"t","architecture":"a","operating_point":{"confidence_threshold":0.8,"sugarcane_threshold":0.5}}""",
             "labels.json" to """{"labels":["x","y"]}""",
             "preprocessing.json" to """{"input_size":224,"mean":[0,0,0],"std":[1,1,1],"quality":{"min_side":224,"blur_min":6,"dark_max_mean":25,"bright_min_mean":235,"clip_fraction":0.5}}""",
             "metrics.json" to "{}", "model.onnx" to "weights",
@@ -79,12 +79,12 @@ class EngineTest {
         assertEquals(ModelProblem.RUNTIME_FAILED, Classifier.problemFor(OrtErrorCode.ORT_FAIL))
     }
 
-    @Test fun highConfidenceNeverOverridesScope() {
+    @Test fun highConfidenceNeverOverridesTheSugarcaneCheck() {
         val b = load(files())
-        assertEquals(Status.UNSUPPORTED, decide(floatArrayOf(0.99f, 0.01f), 11.0, b))
+        assertEquals(Status.UNSUPPORTED, decide(floatArrayOf(0.99f, 0.01f), 0.4, b))
         assertEquals(Status.UNSUPPORTED, decide(floatArrayOf(0.99f, 0.01f), Double.NaN, b))
-        assertEquals(Status.RELIABLE, decide(floatArrayOf(0.9f, 0.1f), 9.0, b))
-        assertEquals(Status.UNCERTAIN, decide(floatArrayOf(0.7f, 0.3f), 9.0, b))
+        assertEquals(Status.RELIABLE, decide(floatArrayOf(0.9f, 0.1f), 0.5, b))
+        assertEquals(Status.UNCERTAIN, decide(floatArrayOf(0.7f, 0.3f), 0.51, b))
     }
 
     @Test fun heatmapKeepsOnlyPositiveEvidence() {

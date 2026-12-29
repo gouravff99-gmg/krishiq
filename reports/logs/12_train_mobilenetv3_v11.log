@@ -1,0 +1,13 @@
+{"epoch": 1, "train_loss": 3.2573581132601737, "val_acc": 0.5191524042379788, "val_macro_f1": 0.5231469533935976, "val_domain_acc": 0.9155162893429045, "epoch_seconds": 104.18546724319458}
+{"epoch": 2, "train_loss": 1.4438241586637337, "val_acc": 0.8280358598207009, "val_macro_f1": 0.812531688456349, "val_domain_acc": 0.9834345665378245, "epoch_seconds": 124.05449438095093}
+{"epoch": 3, "train_loss": 0.9504753067142588, "val_acc": 0.895680521597392, "val_macro_f1": 0.8939124021435284, "val_domain_acc": 0.9889563776918829, "epoch_seconds": 117.49707460403442}
+{"epoch": 4, "train_loss": 0.8367780046319483, "val_acc": 0.9160554197229014, "val_macro_f1": 0.9021308734706288, "val_domain_acc": 0.9939260077305356, "epoch_seconds": 117.68928456306458}
+{"epoch": 5, "train_loss": 0.7871074105385554, "val_acc": 0.9127954360228199, "val_macro_f1": 0.9065615316640958, "val_domain_acc": 0.9939260077305356, "epoch_seconds": 117.42343807220459}
+{"epoch": 6, "train_loss": 0.7191889045828561, "val_acc": 0.9339853300733496, "val_macro_f1": 0.9255750461357817, "val_domain_acc": 0.9977912755383765, "epoch_seconds": 117.47312474250793}
+{"epoch": 7, "train_loss": 0.6868024892033542, "val_acc": 0.9364303178484108, "val_macro_f1": 0.9308096560129889, "val_domain_acc": 0.9950303699613473, "epoch_seconds": 117.8085765838623}
+{"epoch": 8, "train_loss": 0.6630848449807502, "val_acc": 0.954360228198859, "val_macro_f1": 0.9550588754813116, "val_domain_acc": 0.9988956377691883, "epoch_seconds": 117.34576845169067}
+{"epoch": 9, "train_loss": 0.6379643780331946, "val_acc": 0.9519152404237978, "val_macro_f1": 0.9526304978257061, "val_domain_acc": 0.9977912755383765, "epoch_seconds": 119.45307445526123}
+{"epoch": 10, "train_loss": 0.6274443398849622, "val_acc": 0.9616951915240424, "val_macro_f1": 0.9654535097046123, "val_domain_acc": 0.9983434566537824, "epoch_seconds": 118.43608355522156}
+{"epoch": 11, "train_loss": 0.6189083469950635, "val_acc": 0.9616951915240424, "val_macro_f1": 0.9636287146812977, "val_domain_acc": 0.9983434566537824, "epoch_seconds": 117.56489276885986}
+{"epoch": 12, "train_loss": 0.6165156336532389, "val_acc": 0.9633251833740831, "val_macro_f1": 0.9658608308341244, "val_domain_acc": 0.9972390944229708, "epoch_seconds": 117.41618394851685}
+best val macro-F1 0.9659 -> C:\Users\G M GOURAV\Desktop\krishiq-main\experiments\mobilenetv3\runs\20261229-101246\best.pt

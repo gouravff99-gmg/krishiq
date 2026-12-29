@@ -20,12 +20,12 @@ class ModelBundle(
     val mean: FloatArray,
     val std: FloatArray,
     val confidenceThreshold: Double,
-    val oodThreshold: Double,
+    val sugarcaneThreshold: Double,
     val quality: QualityRules,
     val metrics: JSONObject,
 ) {
     companion object {
-        const val SCHEMA = 1
+        const val SCHEMA = 2
         private val JSON_FILES = listOf("bundle.json", "labels.json", "preprocessing.json", "metrics.json")
 
         /** Reads and verifies the bundle; [open] returns a file's bytes or throws FileNotFoundException. */
@@ -63,7 +63,7 @@ class ModelBundle(
                 mean = pre.getJSONArray("mean").floats(),
                 std = pre.getJSONArray("std").floats(),
                 confidenceThreshold = point.getDouble("confidence_threshold"),
-                oodThreshold = point.getDouble("ood_threshold"),
+                sugarcaneThreshold = point.getDouble("sugarcane_threshold"),
                 quality = QualityRules(q.getInt("min_side"), q.getDouble("blur_min"), q.getDouble("dark_max_mean"),
                     q.getDouble("bright_min_mean"), q.getDouble("clip_fraction")),
                 metrics = json("metrics.json"),

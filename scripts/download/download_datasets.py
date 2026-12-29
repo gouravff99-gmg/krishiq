@@ -43,6 +43,8 @@ def sha256(path: Path) -> str:
 
 
 def list_files(ds: dict) -> list[dict]:
+    if ds["provider"] == "url":
+        return ds["files"]
     if ds["provider"] == "huggingface":
         r = requests.get(HF_TREE.format(repo=ds["hf_repo"], path=ds["hf_path"]), timeout=60)
         r.raise_for_status()
@@ -54,7 +56,7 @@ def list_files(ds: dict) -> list[dict]:
                 "url": HF_FILE.format(repo=ds["hf_repo"], path=f["path"]),
             }
             for f in r.json()
-            if f["type"] == "file" and "lfs" in f
+            if f["type"] == "file" and "lfs" in f and Path(f["path"]).name in ds.get("hf_files", [Path(f["path"]).name])
         ]
     r = requests.get(MENDELEY_API.format(id=ds["mendeley_id"], v=ds["version"]), timeout=60)
     r.raise_for_status()
@@ -123,7 +125,7 @@ def download(ds: dict) -> dict:
         result["files"].append({**{k: f[k] for k in ("filename", "size", "sha256")}, "status": status})
     # provenance travels with the data
     (RAW / ds["folder"] / "SOURCE.json").write_text(
-        json.dumps({k: v for k, v in ds.items()} | {"files": result["files"]}, indent=2)
+        json.dumps({k: v for k, v in ds.items()} | {"files": result["files"]}, indent=2), encoding="utf-8"
     )
     return result
 
@@ -136,7 +138,7 @@ def main() -> int:
     manifest = yaml.safe_load(MANIFEST.read_text(encoding="utf-8"))["datasets"]
     failed = False
     for ds in manifest:
-        if ds["role"] == "skip" or ds["provider"] not in ("huggingface", "mendeley") or (args.only and ds["key"] not in args.only):
+        if ds["role"] == "skip" or ds["provider"] not in ("huggingface", "mendeley", "url") or (args.only and ds["key"] not in args.only):
             continue
         try:
             res = download(ds)

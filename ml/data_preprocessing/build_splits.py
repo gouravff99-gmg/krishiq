@@ -7,10 +7,15 @@ Rules
 * Duplicate groups (exact + near-duplicate pHash clusters, see ml/duplicate_detection) are never
   split across train / validation / test. Exact byte-identical copies are kept once.
 * A duplicate group whose members carry different standardized labels is excluded (label conflict).
-* train_pool sources -> stratified group split 70 / 15 / 15 (seeded).
+* train_pool sources -> stratified group split 70 / 15 / 15 (seeded). Sugarcane with a condition that is not a
+  supported class stays in, labelled unsupported__<name>: it teaches "sugarcane, but no confident disease".
+* negative_pool sources (other crops, people, objects) -> the same split, labelled not_sugarcane. They train the
+  domain detector only and never count as a disease class.
+* external_split source -> a seeded, group-aware third becomes "calibration" (sets the thresholds), the rest "external".
+  Never trained on, except the labels in `train_labels`: of those, a third goes to training and a third to each of the others.
 * external_test sources -> "external" split; images near-duplicate to anything in the train pool are
   dropped so external numbers stay independent. Unsupported-condition probes stay in "external" with
-  their own label (they are scored as must-reject, never as a class).
+  their own label (sugarcane that must not get a confident diagnosis).
 * ood_probe sources (non-sugarcane images) -> "ood_<key>" splits.
 * dataset/raw is read-only. Resized copies (long side 512, JPEG q95) go to dataset/processed and
   dataset/external_test.
@@ -33,6 +38,7 @@ from ml.paths import EXTERNAL, METADATA, PROCESSED, REPORTS, ROOT
 SEED = 42
 LONG_SIDE = 512
 UNSUPPORTED_PREFIX = "unsupported__"
+NOT_SUGARCANE = "not_sugarcane"
 
 
 def load_mapping() -> dict[tuple[str, str], dict]:
@@ -45,9 +51,9 @@ def assign_labels(inv: pd.DataFrame, roles: dict[str, str]) -> pd.DataFrame:
     labels, decisions = [], []
     unknown = set()
     for src, orig in zip(inv.source, inv.original_label):
-        if roles[src] == "ood_probe":
-            labels.append(f"{UNSUPPORTED_PREFIX}{src}")
-            decisions.append("ood_probe")
+        if roles[src] in ("ood_probe", "negative_pool"):
+            labels.append(NOT_SUGARCANE)
+            decisions.append(roles[src])
             continue
         r = mapping.get((src, orig))
         if r is None:
@@ -80,7 +86,7 @@ def group_split(df: pd.DataFrame) -> pd.Series:
 
 def _resize_copy(job: tuple[str, str]) -> bool:
     src, dst = job
-    img = cv2.imread(src, cv2.IMREAD_COLOR)
+    img = cv2.imdecode(np.fromfile(src, np.uint8), cv2.IMREAD_COLOR)  # imread cannot open non-ASCII paths on Windows
     if img is None:
         return False
     h, w = img.shape[:2]
@@ -98,8 +104,11 @@ def main() -> None:
     roles = {d["key"]: d["role"] for d in manifest}
     inv = pd.read_csv(METADATA / "inventory.csv")
     inv = inv[inv.readable.astype(bool)].copy()
-    inv = assign_labels(inv, roles)
     log: dict[str, int] = {"readable": len(inv)}
+    barred = {(d["key"], label) for d in manifest for label in d.get("exclude_labels", [])}
+    keep = [pair not in barred for pair in zip(inv.source, inv.original_label)]
+    log["excluded_look_alikes"] = len(inv) - sum(keep)
+    inv = assign_labels(inv[keep], roles)
 
     excluded = inv[inv.label.isna()]
     log["excluded_by_mapping"] = len(excluded)
@@ -111,7 +120,7 @@ def main() -> None:
     log["exact_duplicate_copies_dropped"] = before - len(inv)
 
     # label conflicts inside a duplicate group -> drop the group (supported labels only)
-    sup = inv[~inv.label.str.startswith(UNSUPPORTED_PREFIX)]
+    sup = inv[inv.label != NOT_SUGARCANE]
     conflict_groups = sup.groupby("dup_group").label.nunique()
     conflict_groups = set(conflict_groups[conflict_groups > 1].index)
     conflicts = inv[inv.dup_group.isin(conflict_groups)]
@@ -120,16 +129,24 @@ def main() -> None:
     log["label_conflict_images_dropped"] = len(conflicts)
 
     inv["role"] = inv.source.map(roles)
-    pool = inv[inv.role == "train_pool"].copy()
+    pool = inv[inv.role.isin(["train_pool", "negative_pool"])].copy()
     pool["split"] = group_split(pool)
 
-    ext = inv[inv.role == "external_test"].copy()
+    ext = inv[inv.role.isin(["external_test", "external_split"])].copy()
     leaked = ext.dup_group.isin(set(pool.dup_group))
     log["external_dropped_as_near_duplicate_of_train_pool"] = int(leaked.sum())
-    ext = ext[~leaked].assign(split="external")
+    ext = ext[~leaked]
+    ext["split"] = "external"
+    part = ext[ext.role == "external_split"]
+    if len(part):
+        thirds = [part.index[i] for _, i in StratifiedGroupKFold(n_splits=3, shuffle=True, random_state=SEED).split(part, part.label, part.dup_group)]
+        ext.loc[thirds[0], "split"] = "calibration"
+        train_labels = {label for d in manifest for label in d.get("train_labels", [])}
+        ext.loc[[i for i in thirds[1] if ext.label[i] in train_labels], "split"] = "train"
 
     probes = inv[inv.role == "ood_probe"].copy()
-    probes["split"] = "ood_" + probes.source
+    probes = probes[~probes.dup_group.isin(set(pool.dup_group))]
+    probes["split"] = "ood_" + probes.source.str.removeprefix("ood_")
 
     df = pd.concat([pool, ext, probes], ignore_index=True)
     out_paths, jobs = [], []
@@ -138,14 +155,14 @@ def main() -> None:
         name = f"{r.source}__{stem}.jpg"
         if r.split in ("train", "validation", "test"):
             dst = PROCESSED / r.split / r.label / name
-        elif r.split == "external":
+        elif r.split in ("external", "calibration"):
             dst = EXTERNAL / r.label / name
         else:
             dst = EXTERNAL / "ood_probes" / r.source / name
         out_paths.append(str(dst.relative_to(ROOT)))
         if not dst.exists():
             jobs.append((str(ROOT / r.path), str(dst)))
-    with ProcessPoolExecutor() as pool_ex:
+    with ProcessPoolExecutor(6) as pool_ex:
         ok = list(pool_ex.map(_resize_copy, jobs, chunksize=32))
     if not all(ok):
         raise SystemExit(f"{ok.count(False)} images failed to convert")
@@ -156,7 +173,8 @@ def main() -> None:
     }).sort_values(["split", "label", "path"])
     PROCESSED.mkdir(parents=True, exist_ok=True)
     splits.to_csv(PROCESSED / "splits.csv", index=False)
-    classes = sorted(splits[splits.split == "train"].label.unique())
+    classes = sorted(c for c in splits[splits.split == "train"].label.unique()
+                     if c != NOT_SUGARCANE and not c.startswith(UNSUPPORTED_PREFIX))
     (PROCESSED / "classes.json").write_text(json.dumps(classes, indent=2), encoding="utf-8")
     digest = hashlib.sha256(splits[["path", "label", "split"]].to_csv(index=False).encode()).hexdigest()[:12]
     (PROCESSED / "VERSION").write_text(f"{date.today()}-{digest}\n", encoding="utf-8")
@@ -164,7 +182,9 @@ def main() -> None:
     # leakage self-check: no duplicate group in more than one of train/validation/test
     inner = splits[splits.split.isin(["train", "validation", "test"])]
     assert (inner.groupby("dup_group").split.nunique() == 1).all(), "duplicate group leaked across splits"
-    assert not set(splits[splits.split == "external"].dup_group) & set(inner.dup_group), "external leaked"
+    outer = splits[splits.split.isin(["external", "calibration"])]
+    assert not set(outer.dup_group) & set(inner.dup_group), "external leaked"
+    assert (outer.groupby("dup_group").split.nunique() == 1).all(), "calibration source leaked into the external test"
 
     log["final_counts"] = splits.groupby("split").size().to_dict()
     log["classes"] = classes

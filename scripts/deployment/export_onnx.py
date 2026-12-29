@@ -73,8 +73,8 @@ def main() -> None:
 
     fp32 = OUT / "krishik_fp32.onnx"
     torch.onnx.export(Wrapped(model), torch.randn(1, 3, size, size), str(fp32), opset_version=17,
-                      input_names=["input"], output_names=["logits", "features"],
-                      dynamic_axes={"input": {0: "batch"}, "logits": {0: "batch"}, "features": {0: "batch"}})
+                      input_names=["input"], output_names=["logits", "domain", "features"],
+                      dynamic_axes={"input": {0: "batch"}, "logits": {0: "batch"}, "domain": {0: "batch"}, "features": {0: "batch"}})
     onnx.checker.check_model(str(fp32))
 
     from onnxconverter_common import float16

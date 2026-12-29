@@ -5,14 +5,15 @@ common:
   epochs: 12
   warmup_epochs: 1
   freeze_epochs: 1         # train only the new head first, then fine-tune the whole network
-  patience: 3              # early stopping on validation macro-F1
+  patience: 3              # early stopping on macro-F1 of field-varied validation photos
   weight_decay: 0.05
   head_lr_mult: 10         # new classifier head learns faster than the pretrained backbone
-  label_smoothing: 0.0     # keep raw confidences honest; calibration is done by temperature scaling
+  domain_weight: 1.0       # sugarcane / not-sugarcane loss relative to the disease loss
+  unfamiliar_weight: 0.5   # photos without a supported disease are pushed towards "no class stands out"
   class_weighting: inv_sqrt_freq
   seed: 42
   num_workers: 0       # measured faster than spawned workers on macOS arm64 / 8 GB unified memory
-  batch_size: auto         # cuda 64, mps 32, cpu 16
+  batch_size: auto         # cuda 64, mps / xpu 32, cpu 16
 
 archs:
   mobilenetv3:

@@ -48,7 +48,7 @@ def photos() -> None:
 
     p = Predictor(MODELS / "best_model")
     s = pd.read_csv(PROCESSED / "splits.csv")
-    test = s[s.split == "test"].groupby("label").sample(3, random_state=1)
+    test = s[s.split == "test"].groupby("label").sample(2, random_state=1)
     probes = s[s.split.str.startswith("ood_")].groupby("split").sample(4, random_state=1)
     out = SRC / "androidTest/assets/photos"
     shutil.rmtree(out, ignore_errors=True)
@@ -59,7 +59,7 @@ def photos() -> None:
         name, src = Path(r.path).name, ROOT / r.raw_path
         shutil.copy(src, out / name)
         a = p.predict(src.read_bytes(), explain=False)
-        expected.append({"file": name, "label": r.label, "status": a.status.upper(), "ood": a.ood_score,
+        expected.append({"file": name, "label": r.label, "status": a.status.upper(), "sugarcane": a.sugarcane_probability,
                          "matches": [[t["class"], t["probability"]] for t in a.top_k]})
     (out / "expected.json").write_text(json.dumps(expected, indent=1), encoding="utf-8")
     print(f"wrote {len(expected)} photos to {out.relative_to(ROOT)}")

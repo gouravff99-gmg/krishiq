@@ -1,14 +1,17 @@
 """Compare evaluated architectures, select the best on VALIDATION evidence, export the bundle.
 
-    python -m ml.benchmarking.compare
+    python -m ml.benchmarking.compare                       # benchmark report, choice, bundle
+    python -m ml.benchmarking.compare --final mobilenetv3   # bundle + report of the chosen model retrained on more data
 
-Selection rule (fixed before any V1 model was trained): among models whose FP32 weights fit the edge size
-budget, the highest validation macro-F1 wins; within 0.005 the lower validation AURC (better abstention
+Selection rule (set before EfficientNet-B0 and ConvNeXt were evaluated): among models whose FP32 weights fit the edge size
+budget, the highest selection score wins: the mean of macro-F1 on field-varied validation photos and on the
+calibration source (a farm none of the models trained on). Within 0.005 the lower validation AURC (better abstention
 ranking) wins. A model over the budget is chosen only if it leads by more than 0.02 validation macro-F1.
 Internal and external test numbers are reported, never used to choose.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import shutil
 from datetime import datetime
@@ -27,6 +30,13 @@ from ml.uncertainty import calibration as cal  # noqa: E402
 ARCHS = ["mobilenetv3", "efficientnet_b0", "convnext"]
 EDGE_MB = 30.0   # size target of the phone app
 EDGE_LEAD = 0.02  # validation macro-F1 an oversized model must gain to be worth shipping
+BENCHMARK_RULE = """Rule (set after the first MobileNetV3 results showed the drop on new farms, before EfficientNet-B0 and ConvNeXt were
+evaluated): highest mean of macro-F1 on field-varied validation photos and on the calibration photos among models whose FP32
+weights are ≤ {EDGE_MB:.0f} MB, AURC as tie-break within 0.005; a larger model wins only with a lead above {EDGE_LEAD}.
+Scores: {scores}."""
+FINAL_RULE = """The benchmark chose this architecture (`../benchmark/model_comparison.md`). It was then retrained with field photos of
+dried leaves added to the training data, because they caused most confident mistakes on the new farm."""
+PICK_ON = ("validation_field", "calibration")
 OUT = REPORTS / "evaluation"
 
 
@@ -42,27 +52,27 @@ def load() -> dict:
     return res
 
 
+def score(r: dict, key: str = "macro_f1") -> float:
+    return float(np.mean([r["eval"]["splits"][s][key] for s in PICK_ON]))
+
+
 def select(res: dict) -> str:
     small = {a: r for a, r in res.items() if r["eval"]["params_millions"] * 4 <= EDGE_MB}
     best = _best(res)
     if not small or best in small:
         return best
     edge = _best(small)
-    f1 = {a: res[a]["eval"]["splits"]["validation"]["macro_f1"] for a in (best, edge)}
+    f1 = {a: score(res[a]) for a in (best, edge)}
     return best if f1[best] - f1[edge] > EDGE_LEAD else edge
 
 
 def _best(res: dict) -> str:
-    def key(a):
-        v = res[a]["eval"]["splits"]["validation"]
-        return v["macro_f1"], -v["aurc"]
-    ranked = sorted(res, key=key, reverse=True)
-    best = ranked[0]
+    ranked = sorted(res, key=lambda a: (score(res[a]), -score(res[a], "aurc")), reverse=True)
     if len(ranked) > 1:
-        a, b = res[ranked[0]]["eval"]["splits"]["validation"], res[ranked[1]]["eval"]["splits"]["validation"]
-        if a["macro_f1"] - b["macro_f1"] < 0.005 and b["aurc"] < a["aurc"]:
-            best = ranked[1]
-    return best
+        a, b = res[ranked[0]], res[ranked[1]]
+        if score(a) - score(b) < 0.005 and score(b, "aurc") < score(a, "aurc"):
+            return ranked[1]
+    return ranked[0]
 
 
 def fmt(x, p=4):
@@ -73,7 +83,7 @@ def table(res: dict) -> str:
     rows = ["| Model | Split | n | Accuracy | Macro-F1 | Weighted-F1 | ECE raw → calibrated | AURC | Coverage @ op | Acc on accepted |",
             "|---|---|---|---|---|---|---|---|---|---|"]
     for a, r in res.items():
-        for s in ("validation", "test", "external"):
+        for s in ("validation", "validation_field", "calibration", "test", "external"):
             m = r["eval"]["splits"].get(s)
             if m:
                 sel = m["selective"]
@@ -96,12 +106,17 @@ def cost_table(res: dict) -> str:
     return "\n".join(rows)
 
 
-def ood_table(res: dict) -> str:
-    rows = ["| Model | Probe set | n | AUROC (vs validation) | Rejected by OOD gate | Rejected overall |", "|---|---|---|---|---|---|"]
+def outcome_table(res: dict) -> str:
+    """What the app says to photos that have no correct disease answer."""
+    rows = ["| Model | Photos | Set | n | Refused as not sugarcane | Uncertain | Reliable (harmful) | Former gate refused |", "|---|---|---|---|---|---|---|---|"]
     for a, r in res.items():
-        for name, p in r["eval"]["ood_probes"].items():
-            rows.append(f"| {a} | {name} | {p['n']} | {fmt(p['auroc_vs_val'],3)} | {fmt(p['rejected_by_ood_gate'],3)} | {fmt(p['rejected_overall'],3)} |")
-    return "\n".join(rows) if len(rows) > 2 else "_No OOD probe data available._"
+        for key in ("not_sugarcane", "unfamiliar_condition"):
+            for name, p in r["eval"][key].items():
+                for label, q in p.get("by_condition", {}).items():
+                    rows.append(f"| {a} | {label} | {name} | {q['n']} | {fmt(q['refused_not_sugarcane'],3)} | {fmt(q['uncertain'],3)} | {fmt(q['reliable'],3)} | |")
+                rows.append(f"| {a} | {key.replace('_', ' ')} | {name} | {p['n']} | {fmt(p['refused_not_sugarcane'],3)} | {fmt(p['uncertain'],3)} | "
+                            f"{fmt(p['reliable'],3)} | {fmt(p['old_gate_refused'],3)} |")
+    return "\n".join(rows)
 
 
 def plot_confusion(m: dict, title: str, path) -> None:
@@ -159,7 +174,6 @@ def export_bundle(best: str, r: dict) -> None:
     dst.mkdir(parents=True, exist_ok=True)
     ck = torch.load(r["dir"] / "best.pt", map_location="cpu", weights_only=True)
     torch.save(ck["state_dict"], dst / "model.pt")
-    shutil.copy(r["dir"] / "ood_stats.npz", dst / "ood_stats.npz")
     e = r["eval"]
     bundle = {
         "arch": best, "classes": e["classes"], "img_size": ck["meta"]["img_size"],
@@ -167,7 +181,9 @@ def export_bundle(best: str, r: dict) -> None:
         "model_version": f"{best}-{e['run']}", "dataset_version": ck["meta"].get("dataset_version"),
         "exported_at": datetime.now().isoformat(timespec="seconds"),
         "pilot": e["pilot"],
-        "metrics": {s: {k: m[k] for k in ("n", "accuracy", "macro_f1", "weighted_f1", "ece_calibrated")}
+        "metrics": {s: {k: m[k] for k in ("n", "accuracy", "macro_precision", "macro_recall", "macro_f1", "weighted_f1",
+                                          "ece_calibrated", "selective", "labels_present", "confusion_matrix")}
+                    | {"recall": {c: m["report"][c]["recall"] for c in m["labels_present"] if m["report"][c]["support"]}}
                     for s, m in e["splits"].items()},
         "external_validated": "external" in e["splits"],
     }
@@ -176,13 +192,20 @@ def export_bundle(best: str, r: dict) -> None:
 
 
 def main() -> None:
+    global OUT
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--final", metavar="ARCH", choices=ARCHS, help="use this architecture's latest run instead of choosing one")
+    final = ap.parse_args().final
+    OUT = OUT / ("final" if final else "benchmark")
     OUT.mkdir(parents=True, exist_ok=True)
     (REPORTS / "training").mkdir(parents=True, exist_ok=True)
     (MODELS / "model_reports").mkdir(parents=True, exist_ok=True)
     res = load()
     if not res:
         raise SystemExit("no evaluated models found; run ml.evaluation.evaluate first")
-    best = select(res)
+    if final:
+        res = {final: res[final]}
+    best = final or select(res)
     e = res[best]["eval"]
     plot_curves(res)
     plot_confusion(e["splits"]["test"], f"{best} – internal test (n={e['splits']['test']['n']})", OUT / "confusion_matrix.png")
@@ -199,9 +222,10 @@ def main() -> None:
     export_bundle(best, res[best])
 
     op = e["operating_point"]
-    missing = [a for a in ARCHS if a not in res]
+    missing = [] if final else [a for a in ARCHS if a not in res]
+    rule = FINAL_RULE if final else BENCHMARK_RULE.format(EDGE_MB=EDGE_MB, EDGE_LEAD=EDGE_LEAD, scores=", ".join(f"{a} {score(r):.4f}" for a, r in res.items()))
     pilot = any(r["eval"]["pilot"] for r in res.values())
-    md = f"""# Model comparison
+    md = f"""# {"Final model" if final else "Model comparison"}
 
 Generated {datetime.now():%Y-%m-%d %H:%M} by `python -m ml.benchmarking.compare`. All numbers are read from
 `experiments/<arch>/runs/<run>/eval.json`; nothing here is typed by hand.
@@ -211,8 +235,7 @@ Generated {datetime.now():%Y-%m-%d %H:%M} by `python -m ml.benchmarking.compare`
 
 ## Selected model: **{best}**
 
-Rule (fixed before training): highest **validation** macro-F1 among models whose FP32 weights are ≤ {EDGE_MB:.0f} MB,
-AURC as tie-break within 0.005; a larger model wins only with a lead above {EDGE_LEAD} macro-F1.
+{rule}
 Internal-test and external-test results below were not used for selection.
 
 ## Classification quality
@@ -220,9 +243,9 @@ Internal-test and external-test results below were not used for selection.
 {table(res)}
 
 * `test` = internal held-out split (same sources as training, duplicate-group aware).
-* `external` = images from independent datasets never used for training or selection. If absent,
-  **generalisation beyond the training sources is unverified**.
-* ECE = expected calibration error (15 bins). Calibrated = temperature scaling fitted on validation.
+* `external` = photos from Shikalgar and Kolase; none of these photos was used for training or selection.
+  {"Other photos of the Shikalgar farm set the thresholds" + (", and 157 of its dried leaves were trained on, so only the dried-leaf result is not farm-independent." if final else ".")}
+* ECE = expected calibration error (15 bins). Calibrated = temperature scaling, the more cautious of a fit on validation and on calibration photos.
 * AURC = area under the risk–coverage curve (lower is better abstention ranking).
 * Coverage / accuracy on accepted = behaviour at the deployed operating point below.
 
@@ -230,20 +253,22 @@ Internal-test and external-test results below were not used for selection.
 
 {cost_table(res)}
 
-## Out-of-distribution rejection
+## Photos without a correct disease answer
 
-{ood_table(res)}
+{outcome_table(res)}
 
 ## Deployed operating point ({best})
 
 * Temperature: **{e['temperature']:.3f}**
-* Confidence threshold: **{op['confidence_threshold']:.3f}**, chosen as the lowest threshold whose
-  validation selective error is ≤ {op['target_risk']:.0%} (validation coverage {op['val_coverage']:.1%},
-  achieved risk {op['val_selective_risk']:.2%}). Below it the app answers *uncertain*.
-* OOD threshold: **{op['ood_threshold']:.3f}** (Mahalanobis on penultimate features), the
-  {op['ood_val_tpr']:.0%} quantile of validation scores → ~{1-op['ood_val_tpr']:.0%} of in-distribution
-  images are deliberately sent to *unsupported*. Trade-off: a stricter gate rejects more unusual-but-valid
-  field photos; a looser one lets more non-sugarcane images through to the classifier.
+* Confidence threshold: **{op['confidence_threshold']:.3f}**, the stricter of two limits: at most {op['target_risk']:.0%} wrong
+  on validation ({op['threshold_validation']:.3f}) and at most {op['shifted_risk']:.0%} wrong on the calibration source
+  ({op['threshold_calibration_source']:.3f}). At this limit validation coverage is {op['val_coverage']:.1%} with
+  {op['val_selective_risk']:.2%} wrong; calibration source {op['calibration_coverage']:.1%} with
+  {op['calibration_selective_risk']:.2%} wrong (supported conditions; when setting the limits, a confident answer to a photo
+  with an unsupported condition also counts as wrong). Below it the app answers *uncertain*.
+* Sugarcane threshold: **{op['sugarcane_threshold']:.3f}** on the separate sugarcane head: at most
+  {op['max_sugarcane_lost']:.1%} of the calibration source's sugarcane may be refused, and never a photo the head finds more likely
+  sugarcane than not. The former Mahalanobis gate is only reported, it no longer decides anything.
 
 Figures: `confusion_matrix.png`, `confusion_matrix_external.png` (if external data exists),
 `training_curves.png`, `calibration_risk_coverage.png`. Per-class numbers: `classification_report.csv`.

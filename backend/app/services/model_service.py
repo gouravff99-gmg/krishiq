@@ -28,11 +28,12 @@ DISCLAIMER = ("KRISHIK is a decision-support tool, not a replacement for an agro
               "listed conditions and has been evaluated on public datasets, not yet in Karnataka field trials.")
 
 MESSAGES = {
-    "reliable": "The image matches a supported condition with sufficient calibrated confidence.",
-    "uncertain": ("The model cannot reliably tell which condition this is. Take a sharper, closer photo of the "
-                  "affected area in daylight, or photograph another affected leaf, and analyse again."),
-    "unsupported": ("This image is outside what KRISHIK was trained on. It may not be a sugarcane leaf, may show a "
-                    "condition KRISHIK does not cover, or was taken very differently from the training photos."),
+    "reliable": "The photo matches a supported condition with enough confidence.",
+    "uncertain": ("This looks like sugarcane, but the model cannot reliably tell which condition it is, or the leaf may "
+                  "have a condition KRISHIK does not cover. Compare the leading possibilities with your leaf, and "
+                  "photograph another affected leaf closer up in daylight."),
+    "unsupported": ("KRISHIK does not recognise sugarcane in this photo, so no disease was looked for. If it is "
+                    "sugarcane, fill more of the frame with one leaf and try again."),
     "invalid_image": "The image cannot be analysed reliably.",
 }
 
@@ -63,7 +64,13 @@ class ModelService:
         return self.predictor is not None
 
     def _cp(self, class_id: str, p: float) -> ClassProbability:
-        return ClassProbability(class_id=class_id, display_name=info(class_id)["name"], probability=p)
+        d = info(class_id)
+        return ClassProbability(class_id=class_id, display_name=d["name"], probability=p, summary=d["summary"])
+
+    def _track_record(self) -> str:
+        """How often answers at this level were right on independent sources; empty when that was never measured."""
+        right = self.bundle["metrics"].get("external", {}).get("selective", {}).get("accuracy_on_accepted")
+        return "" if right is None else f" In tests on photos from other farms, {right:.0%} of answers at this level were right."
 
     def predict(self, data: bytes) -> PredictResponse:
         with self._lock:
@@ -73,9 +80,6 @@ class ModelService:
         if r.status == "reliable":
             d = info(r.predicted_class)
             guidance = Guidance(title=d["name"], summary=d["summary"], next_steps=d["steps"], image_view=d["view"])
-        message = MESSAGES[r.status]
-        if r.status == "uncertain" and len(top) >= 2:
-            message += f" The closest matches were {top[0].display_name} and {top[1].display_name}."
         if r.gradcam_png_b64:
             expl = Explanation(available=True, gradcam_png_base64=r.gradcam_png_b64,
                                note="Highlighted regions influenced the model most. This is supporting evidence, not proof of diagnosis.")
@@ -83,12 +87,12 @@ class ModelService:
             expl = Explanation(available=False, note=r.gradcam_note or "No explanation is produced for images that were not analysed.")
         return PredictResponse(
             status=r.status,
-            message=message,
-            predicted_class=top[0] if r.status == "reliable" else None,
+            message=MESSAGES[r.status] + (self._track_record() if r.status == "reliable" else ""),
+            predicted_class=top[0] if r.status in ("reliable", "uncertain") else None,
             calibrated_confidence=r.confidence if r.status in ("reliable", "uncertain") else None,
-            alternatives=top[1:] if r.status == "reliable" else (top if r.status == "uncertain" else []),
-            uncertainty=Uncertainty(confidence_threshold=r.confidence_threshold, ood_score=r.ood_score,
-                                    ood_threshold=r.ood_threshold, quality_issues=r.quality_issues),
+            alternatives=top[1:] if r.status in ("reliable", "uncertain") else [],
+            uncertainty=Uncertainty(confidence_threshold=r.confidence_threshold, sugarcane_probability=r.sugarcane_probability,
+                                    sugarcane_threshold=r.sugarcane_threshold, quality_issues=r.quality_issues),
             explanation=expl,
             guidance=guidance,
             model_version=self.bundle["model_version"],
@@ -98,8 +102,8 @@ class ModelService:
     def model_info(self) -> ModelInfoResponse:
         b, op = self.bundle, self.bundle["operating_point"]
         limitations = [
-            "Trained on public datasets from Maharashtra, India (few farms, few phone models).",
-            "Recognises only the listed classes; anything else should be reported as unsupported or uncertain.",
+            "Trained on public photo collections from India (few farms, few phone models).",
+            "Recognises only the listed classes. Other sugarcane diseases should end as uncertain, but can be mistaken for a listed one.",
             "Not yet validated on field images from Karnataka.",
         ]
         if not b.get("external_validated"):
@@ -113,7 +117,7 @@ class ModelService:
             input_size=b["img_size"],
             temperature=b["temperature"],
             confidence_threshold=op["confidence_threshold"],
-            ood_threshold=op["ood_threshold"],
+            sugarcane_threshold=op["sugarcane_threshold"],
             validation_status={"metrics": b["metrics"], "external_validated": b.get("external_validated", False),
                                "dataset_version": b.get("dataset_version")},
             deployment={"runtime": "PyTorch (CPU)" if settings.device == "cpu" else f"PyTorch ({settings.device})",

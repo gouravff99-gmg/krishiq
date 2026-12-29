@@ -33,16 +33,23 @@ def test_reliable_prediction_with_gradcam(client):
     assert base64.b64decode(j["explanation"]["gradcam_png_base64"]).startswith(b"\x89PNG")
 
 
+def test_reliable_result_quotes_only_a_measured_track_record(client, monkeypatch):
+    assert "other farms" not in post(client, image_bytes()).json()["message"]  # never measured: say nothing
+    monkeypatch.setitem(service.bundle, "metrics", {"external": {"selective": {"accuracy_on_accepted": 0.873}}})
+    assert "87% of answers" in post(client, image_bytes()).json()["message"]
+
+
 def test_uncertain_when_below_confidence_threshold(client, monkeypatch):
     monkeypatch.setattr(service.predictor, "conf_thr", 1.01)
     j = post(client, image_bytes()).json()
     assert j["status"] == "uncertain"
-    assert j["predicted_class"] is None and j["guidance"] is None
-    assert len(j["alternatives"]) == 3
+    assert j["guidance"] is None  # no treatment advice on a guess
+    assert j["predicted_class"]["probability"] == j["calibrated_confidence"]
+    assert len(j["alternatives"]) == 2 and all(a["summary"] for a in j["alternatives"])
 
 
-def test_unsupported_when_ood(client, monkeypatch):
-    monkeypatch.setattr(service.predictor, "ood_thr", -1.0)
+def test_unsupported_when_not_sugarcane(client, monkeypatch):
+    monkeypatch.setattr(service.predictor, "cane_thr", 1.01)
     j = post(client, image_bytes()).json()
     assert j["status"] == "unsupported"
     assert j["predicted_class"] is None and j["calibrated_confidence"] is None

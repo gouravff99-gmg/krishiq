@@ -11,6 +11,7 @@ class ClassProbability(BaseModel):
     class_id: str
     display_name: str
     probability: float = Field(ge=0, le=1)
+    summary: str  # what the condition looks like, so an uncertain result can be compared with the leaf
 
 
 class Guidance(BaseModel):
@@ -22,8 +23,8 @@ class Guidance(BaseModel):
 
 class Uncertainty(BaseModel):
     confidence_threshold: float | None = None
-    ood_score: float | None = None
-    ood_threshold: float | None = None
+    sugarcane_probability: float | None = None
+    sugarcane_threshold: float | None = None
     quality_issues: list[str] = []
 
 
@@ -65,7 +66,7 @@ class ModelInfoResponse(BaseModel):
     input_size: int
     temperature: float
     confidence_threshold: float
-    ood_threshold: float
+    sugarcane_threshold: float
     validation_status: dict
     deployment: dict
     limitations: list[str]

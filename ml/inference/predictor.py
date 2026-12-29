@@ -2,9 +2,11 @@
 
 Decision order (first match wins):
   1. invalid_image  - undecodable, or fails the quality gate (blur / exposure / size)
-  2. unsupported    - feature-space OOD score above the validation-chosen threshold
-  3. uncertain      - calibrated confidence below the validation-chosen threshold
+  2. unsupported    - the sugarcane head says the photo does not show sugarcane
+  3. uncertain      - sugarcane, but calibrated confidence is below the validation-chosen threshold;
+                      the leading classes are still returned
   4. reliable       - otherwise
+An unusual-looking sugarcane photo is never refused for being unusual; at worst it is uncertain.
 The bundle (models/best_model/) carries everything the decision needs, all fitted on validation data.
 """
 from __future__ import annotations
@@ -24,7 +26,6 @@ from ml.data_preprocessing.transforms import eval_transform
 from ml.explainability.gradcam import heatmap, overlay
 from ml.training.models import build_model, logits_and_features
 from ml.uncertainty import calibration as cal
-from ml.uncertainty import ood
 from ml.uncertainty.quality import assess
 
 MAX_PIXELS = 40_000_000  # decompression-bomb guard
@@ -36,8 +37,8 @@ class Prediction:
     predicted_class: str | None = None
     confidence: float | None = None
     top_k: list[dict] = field(default_factory=list)
-    ood_score: float | None = None
-    ood_threshold: float | None = None
+    sugarcane_probability: float | None = None
+    sugarcane_threshold: float | None = None
     confidence_threshold: float | None = None
     quality_issues: list[str] = field(default_factory=list)
     quality_metrics: dict = field(default_factory=dict)
@@ -68,11 +69,9 @@ class Predictor:
         self.model = build_model(self.arch, len(self.classes), self.size, pretrained=False)
         self.model.load_state_dict(torch.load(bundle_dir / "model.pt", map_location="cpu", weights_only=True))
         self.model.eval().to(self.dev)
-        s = np.load(bundle_dir / "ood_stats.npz")
-        self.ood_stats = {"means": s["means"], "precision": s["precision"]}
         self.t = float(self.cfg["temperature"])
         self.conf_thr = float(self.cfg["operating_point"]["confidence_threshold"])
-        self.ood_thr = float(self.cfg["operating_point"]["ood_threshold"])
+        self.cane_thr = float(self.cfg["operating_point"]["sugarcane_threshold"])
         self.tf = eval_transform(self.size)
 
     def predict(self, data: bytes, explain: bool = True) -> Prediction:
@@ -86,18 +85,18 @@ class Predictor:
 
         x = self.tf(image=rgb)["image"].unsqueeze(0).to(self.dev)
         with torch.no_grad():
-            logits, feats = logits_and_features(self.model, x)
+            logits, domain, _ = logits_and_features(self.model, x)
         probs = cal.softmax(logits.cpu().numpy(), self.t)[0]
-        o = float(ood.score(feats.cpu().numpy(), self.ood_stats)[0])
+        cane = float(torch.sigmoid(domain)[0])
         order = np.argsort(-probs)
         top = [{"class": self.classes[i], "probability": float(probs[i])} for i in order[:3]]
-        base = dict(top_k=top, ood_score=o, ood_threshold=self.ood_thr, confidence_threshold=self.conf_thr,
+        base = dict(top_k=top, sugarcane_probability=cane, sugarcane_threshold=self.cane_thr, confidence_threshold=self.conf_thr,
                     quality_metrics=q.metrics)
-        if o > self.ood_thr:
+        if not cane >= self.cane_thr:  # also refuses NaN
             return Prediction("unsupported", **base)
         best = int(order[0])
         status = "reliable" if probs[best] >= self.conf_thr else "uncertain"
-        pred = Prediction(status, predicted_class=self.classes[best] if status == "reliable" else None,
+        pred = Prediction(status, predicted_class=self.classes[best],
                           confidence=float(probs[best]), **base)
         if explain:
             try:

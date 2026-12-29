@@ -1,0 +1,14 @@
+2026/12/29 11:11:39 INFO mlflow.tracking.fluent: Experiment with name 'krishik-convnext' does not exist. Creating a new experiment.
+{"epoch": 1, "train_loss": 2.1779060168409825, "val_acc": 0.687041564792176, "val_macro_f1": 0.6583832454861279, "val_domain_acc": 0.9580342352291552, "epoch_seconds": 221.83133697509766}
+{"epoch": 2, "train_loss": 1.0264751371930674, "val_acc": 0.8801955990220048, "val_macro_f1": 0.8604061079422007, "val_domain_acc": 0.9977912755383765, "epoch_seconds": 431.6052803993225}
+{"epoch": 3, "train_loss": 0.7462559923978155, "val_acc": 0.9339853300733496, "val_macro_f1": 0.9186757714812543, "val_domain_acc": 0.9994478188845941, "epoch_seconds": 409.7525374889374}
+{"epoch": 4, "train_loss": 0.6823852854129862, "val_acc": 0.9462102689486552, "val_macro_f1": 0.9360283506197883, "val_domain_acc": 0.9988956377691883, "epoch_seconds": 412.54241728782654}
+{"epoch": 5, "train_loss": 0.665739842681183, "val_acc": 0.9486552567237164, "val_macro_f1": 0.9431490883525839, "val_domain_acc": 0.9983434566537824, "epoch_seconds": 411.931200504303}
+{"epoch": 6, "train_loss": 0.6210268340182543, "val_acc": 0.960880195599022, "val_macro_f1": 0.9502845131308203, "val_domain_acc": 0.9988956377691883, "epoch_seconds": 411.82180762290955}
+{"epoch": 7, "train_loss": 0.6053168428283072, "val_acc": 0.9665851670741646, "val_macro_f1": 0.9638614685637568, "val_domain_acc": 1.0, "epoch_seconds": 411.24870777130127}
+{"epoch": 8, "train_loss": 0.5905351107036788, "val_acc": 0.9690301548492257, "val_macro_f1": 0.9614222416642585, "val_domain_acc": 0.9994478188845941, "epoch_seconds": 411.29075479507446}
+{"epoch": 9, "train_loss": 0.5787759085363369, "val_acc": 0.9731051344743277, "val_macro_f1": 0.9690861489886836, "val_domain_acc": 1.0, "epoch_seconds": 413.5207805633545}
+{"epoch": 10, "train_loss": 0.5769002749070675, "val_acc": 0.9796251018744906, "val_macro_f1": 0.979883661986393, "val_domain_acc": 1.0, "epoch_seconds": 415.49230575561523}
+{"epoch": 11, "train_loss": 0.5706785698997536, "val_acc": 0.980440097799511, "val_macro_f1": 0.9801830086866778, "val_domain_acc": 1.0, "epoch_seconds": 411.6576552391052}
+{"epoch": 12, "train_loss": 0.5697457909982738, "val_acc": 0.9796251018744906, "val_macro_f1": 0.979261548541031, "val_domain_acc": 1.0, "epoch_seconds": 411.0819580554962}
+best val macro-F1 0.9802 -> C:\Users\G M GOURAV\Desktop\krishiq-main\experiments\convnext\runs\20261229-111139\best.pt

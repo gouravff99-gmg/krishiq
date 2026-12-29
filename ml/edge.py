@@ -1,9 +1,9 @@
 """Self-contained deployment graph: everything the phone needs is computed inside the ONNX model.
 
 Outputs for a (B, 3, S, S) normalised input:
-  logits     (B, C)        raw classifier output
+  logits     (B, C)        raw disease output
   probs      (B, C)        temperature-calibrated softmax
-  ood_score  (B,)          min squared Mahalanobis distance (same maths as ml.uncertainty.ood.score)
+  sugarcane  (B,)          probability that the photo shows sugarcane (separate head)
   cams       (B, C, h, w)  un-rectified Grad-CAM map per class
 
 ONNX Runtime Mobile cannot run autograd, so Grad-CAM's channel weights (the gradient of each logit with
@@ -12,7 +12,6 @@ after the last feature map every supported network is global average pooling + a
 """
 from __future__ import annotations
 
-import numpy as np
 import torch
 from torch import nn
 
@@ -40,19 +39,15 @@ def head_gradient(model: nn.Module, arch: str, pooled: torch.Tensor) -> torch.Te
 
 
 class EdgeModel(nn.Module):
-    def __init__(self, model: nn.Module, arch: str, temperature: float, ood_stats: dict):
+    def __init__(self, model: nn.Module, arch: str, temperature: float):
         super().__init__()
         self.m, self.arch, self.t = model, arch, temperature
-        self.register_buffer("means", torch.from_numpy(np.asarray(ood_stats["means"], np.float32)))
-        self.register_buffer("precision", torch.from_numpy(np.asarray(ood_stats["precision"], np.float32)))
 
     def forward(self, x: torch.Tensor):
         fmap = self.m.forward_features(x)
         feats = self.m.forward_head(fmap, pre_logits=True)
-        logits = self.m.get_classifier()(feats)
-        f = feats / feats.norm(dim=1, keepdim=True).clamp(min=1e-12)
-        d = f[:, None] - self.means[None]
-        ood = ((d @ self.precision) * d).sum(2).min(1).values
-        g = head_gradient(self.m, self.arch, fmap.mean((2, 3)))
+        out = self.m.get_classifier()(feats)
+        logits = out[:, :-1]
+        g = head_gradient(self.m, self.arch, fmap.mean((2, 3)))[:, :-1]
         cams = (g @ fmap.flatten(2)).reshape(x.shape[0], -1, fmap.shape[2], fmap.shape[3])
-        return logits, torch.softmax(logits / self.t, 1), ood, cams
+        return logits, torch.softmax(logits / self.t, 1), torch.sigmoid(out[:, -1]), cams

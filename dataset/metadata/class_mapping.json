@@ -6,6 +6,7 @@
     "mosaic":           {"definition": "Sugarcane mosaic (SCMV/SrMV/SCSMV): mottled light/dark green pattern on the blade.", "image_view": "leaf"},
     "yellow_leaf":      {"definition": "Yellow leaf disease (ScYLV): yellowing starting along the abaxial midrib of older leaves.", "image_view": "leaf"},
     "red_rot":          {"definition": "Red rot (Colletotrichum falcatum): red lesions on midrib / reddened stalk tissue.", "image_view": "leaf midrib / stalk"},
+    "rust":             {"definition": "Any sugarcane leaf rust. Two of three training sources do not state the species (brown, Puccinia melanocephala, or orange, P. kuehnii), so the class does not claim one.", "image_view": "leaf"},
     "brown_rust":       {"definition": "Brown rust (Puccinia melanocephala): reddish-brown elongated pustules.", "image_view": "leaf"},
     "brown_spot":       {"definition": "Brown spot (Cercospora longipes): oval reddish-brown spots with yellow halo.", "image_view": "leaf"},
     "banded_chlorosis": {"definition": "Banded chlorosis: transverse pale bands, usually cold injury.", "image_view": "leaf"},
@@ -19,7 +20,7 @@
     {"source": "thite_dib2024", "original": "Dried",            "standard": "dried_leaf",       "decision": "map", "verification": "source expert-confirmed"},
     {"source": "thite_dib2024", "original": "Viral Disease",    "standard": "mosaic",           "decision": "map", "verification": "source paper Table 1 captions this class 'Mosale (Viral)' i.e. mosaic; folder name is generic. Needs expert spot-check."},
     {"source": "thite_dib2024", "original": "Yellow Leaf",      "standard": "yellow_leaf",      "decision": "map", "verification": "source expert-confirmed"},
-    {"source": "thite_dib2024", "original": "BrownRust",        "standard": "brown_rust",       "decision": "map", "verification": "source expert-confirmed"},
+    {"source": "thite_dib2024", "original": "BrownRust",        "standard": "rust",             "decision": "map", "verification": "source expert-confirmed as brown rust; brown rust is a rust, so the wider class is correct"},
     {"source": "thite_dib2024", "original": "Brown Spot",       "standard": "brown_spot",       "decision": "map", "verification": "source expert-confirmed"},
     {"source": "thite_dib2024", "original": "Banded Chlorosis", "standard": "banded_chlorosis", "decision": "map", "verification": "source expert-confirmed"},
     {"source": "thite_dib2024", "original": "Pokkah Boeng",     "standard": "pokkah_boeng",     "decision": "map", "verification": "source expert-confirmed"},
@@ -31,10 +32,33 @@
     {"source": "daphal_koli_2022", "original": "Mosaic",  "standard": "mosaic",      "decision": "map", "verification": "source label; no expert-validation statement in source"},
     {"source": "daphal_koli_2022", "original": "RedRot",  "standard": "red_rot",     "decision": "map", "verification": "source label; no expert-validation statement in source"},
     {"source": "daphal_koli_2022", "original": "Yellow",  "standard": "yellow_leaf", "decision": "map", "verification": "source calls it 'Yellow disease'; interpreted as yellow leaf disease. Yellowing can also be nutritional - needs expert spot-check."},
-    {"source": "daphal_koli_2022", "original": "Rust",    "standard": null,          "decision": "exclude", "verification": "Rust species not stated (brown vs orange rust). Not merged with brown_rust without expert review."},
+    {"source": "daphal_koli_2022", "original": "Rust",    "standard": "rust",        "decision": "map", "verification": "Rust species not stated (brown vs orange), so it maps to the species-neutral class, never to brown_rust."},
 
-    {"source": "kolase_2025", "original": "healthy",    "standard": "healthy", "decision": "map", "verification": "source label (manual labelling with agricultural reference guides)"},
-    {"source": "kolase_2025", "original": "red_rot",    "standard": "red_rot", "decision": "map", "verification": "source label"},
-    {"source": "kolase_2025", "original": "white_leaf", "standard": null,      "decision": "unsupported_probe", "verification": "White leaf (phytoplasma) is not in the supported taxonomy; used to measure rejection of unsupported sugarcane conditions."}
+    {"source": "kolase_2025", "original": "Normal leaf", "standard": "healthy", "decision": "map", "verification": "source label (manual labelling with agricultural reference guides)"},
+    {"source": "kolase_2025", "original": "Red rot", "standard": "red_rot", "decision": "map", "verification": "source label"},
+    {"source": "kolase_2025", "original": "White leaf", "standard": null, "decision": "unsupported_probe", "verification": "White leaf (phytoplasma) is not a supported class; probe for sugarcane with an unfamiliar condition."},
+
+    {"source": "shikalgar_2024", "original": "Healthy Leaves", "standard": "healthy", "decision": "map", "verification": "source label"},
+    {"source": "shikalgar_2024", "original": "Dried Leaves", "standard": "dried_leaf", "decision": "map", "verification": "source label"},
+    {"source": "shikalgar_2024", "original": "BrownRust", "standard": "rust", "decision": "map", "verification": "source label; mapped to the species-neutral class"},
+    {"source": "shikalgar_2024", "original": "YellowLeaf", "standard": "yellow_leaf", "decision": "map", "verification": "source label; yellowing can also be nutritional - needs expert spot-check"},
+    {"source": "shikalgar_2024", "original": "Mawa", "standard": null, "decision": "unsupported_probe", "verification": "Marathi trade name, probably woolly aphid ('lokari mawa'); not a supported class either way."},
+    {"source": "shikalgar_2024", "original": "Mites", "standard": null, "decision": "unsupported_probe", "verification": "Mite damage; not a supported class."},
+    {"source": "shikalgar_2024", "original": "RedSpot", "standard": null, "decision": "unsupported_probe", "verification": "Disease not named precisely by the source. Many photos show red midrib lesions that resemble red rot; NOT merged with red_rot (or any class) without expert review."},
+
+    {"source": "mangrule_2023", "original": "helathy jpeg", "standard": "healthy", "decision": "map", "verification": "source label"},
+    {"source": "mangrule_2023", "original": "helthy jpg", "standard": "healthy", "decision": "map", "verification": "source label"},
+    {"source": "mangrule_2023", "original": "red rot jpeg", "standard": "red_rot", "decision": "map", "verification": "source label"},
+    {"source": "mangrule_2023", "original": "red rot jpg", "standard": "red_rot", "decision": "map", "verification": "source label"},
+    {"source": "mangrule_2023", "original": "rust jpeg", "standard": null, "decision": "exclude", "verification": "Spot check 2026-12-29: most sampled photos show purple-edged young shoots or shaded leaves without rust pustules. Excluded until an expert confirms the labels."},
+    {"source": "mangrule_2023", "original": "rust jpg", "standard": "rust", "decision": "map", "verification": "source label; species not stated"},
+    {"source": "mangrule_2023", "original": "Early Shoot Borer", "standard": null, "decision": "unsupported_probe", "verification": "Insect pest; not a supported class."},
+    {"source": "mangrule_2023", "original": "wolly aphid.216", "standard": null, "decision": "unsupported_probe", "verification": "Insect pest; not a supported class."},
+
+    {"source": "sugarcaneld_bd", "original": "Healthy", "standard": "healthy", "decision": "map", "verification": "checked by plant pathologists, per the dataset page"},
+    {"source": "sugarcaneld_bd", "original": "RedRot", "standard": "red_rot", "decision": "map", "verification": "checked by plant pathologists, per the dataset page"},
+    {"source": "sugarcaneld_bd", "original": "RedLeafSpot", "standard": null, "decision": "unsupported_probe", "verification": "Dimeriella sacchari; not a supported class."},
+    {"source": "sugarcaneld_bd", "original": "RingSpot", "standard": null, "decision": "unsupported_probe", "verification": "Leptosphaeria sacchari; not a supported class."},
+    {"source": "sugarcaneld_bd", "original": "EyeSpot", "standard": null, "decision": "unsupported_probe", "verification": "Bipolaris sacchari; not a supported class."}
   ]
 }

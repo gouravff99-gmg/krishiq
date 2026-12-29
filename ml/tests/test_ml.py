@@ -92,7 +92,7 @@ def test_class_mapping_is_consistent():
 
 
 @pytest.mark.parametrize("name", ["brown_rust", "mosaic"])
-def test_brown_rust_and_generic_rust_are_not_merged(name):
+def test_unspecified_rust_is_never_called_brown_rust(name):
     m = json.loads((METADATA / "class_mapping.json").read_text(encoding="utf-8"))
     rust = [r for r in m["mappings"] if r["original"] == "Rust"]
     assert all(r["standard"] != "brown_rust" for r in rust)
@@ -101,7 +101,7 @@ def test_brown_rust_and_generic_rust_are_not_merged(name):
 
 @pytest.mark.parametrize("arch", ["mobilenetv3", "efficientnet_b0", "convnext"])
 def test_edge_graph_matches_python_inference(arch):
-    """Closed-form Grad-CAM, OOD score and calibration in the exported graph == the autograd/numpy versions."""
+    """Closed-form Grad-CAM, both heads and calibration in the exported graph == the autograd/numpy versions."""
     import torch
 
     from ml.edge import EdgeModel
@@ -112,14 +112,12 @@ def test_edge_graph_matches_python_inference(arch):
     model = build_model(arch, 4, 224, pretrained=False).eval()
     x = torch.randn(2, 3, 224, 224)
     with torch.no_grad():
-        logits, feats = logits_and_features(model, x)
-        d = feats.shape[1]
-        a = np.random.default_rng(1).normal(size=(d, d)).astype(np.float32)
-        stats = {"means": feats.numpy()[[0, 1, 0, 1]] * 0.5, "precision": a @ a.T / d}
-        out_logits, probs, score, cams = EdgeModel(model, arch, 1.7, stats)(x)
+        logits, domain, _ = logits_and_features(model, x)
+        out_logits, probs, cane, cams = EdgeModel(model, arch, 1.7)(x)
+    assert logits.shape == (2, 4) and cams.shape[1] == 4  # the sugarcane output is not a disease class
     np.testing.assert_allclose(out_logits, logits, atol=1e-5)
     np.testing.assert_allclose(probs, cal.softmax(logits.numpy(), 1.7), atol=1e-5)
-    np.testing.assert_allclose(score, ood.score(feats.numpy(), stats), rtol=1e-3)
+    np.testing.assert_allclose(cane, torch.sigmoid(domain), atol=1e-5)
     ref = heatmap(model, arch, x[:1].clone().requires_grad_(True), 2)
     cam = np.maximum(cams[0, 2].numpy(), 0)
     cam = cv2.resize(cam - cam.min(), (224, 224))
@@ -130,8 +128,39 @@ def test_model_selection_prefers_edge_size_unless_large_model_clearly_wins():
     from ml.benchmarking.compare import select
 
     def res(big_f1):
-        return {a: {"eval": {"params_millions": p, "splits": {"validation": {"macro_f1": f, "aurc": u}}}}
+        return {a: {"eval": {"params_millions": p, "splits": {s: {"macro_f1": f, "aurc": u} for s in ("validation_field", "calibration")}}}
                 for a, p, f, u in (("small_a", 4.2, 0.900, 0.02), ("small_b", 4.0, 0.898, 0.01), ("big", 28.0, big_f1, 0.01))}
 
     assert select(res(0.915)) == "small_b"  # tie inside 0.005 -> lower AURC; big leads by too little
     assert select(res(0.950)) == "big"
+
+
+def test_domain_threshold_never_refuses_likely_sugarcane():
+    assert cal.domain_threshold(np.full(1000, 0.99), 0.005) == 0.5  # clean separation: stay at the neutral 0.5
+    weak = np.linspace(0, 1, 1001)
+    thr = cal.domain_threshold(weak, 0.005)
+    assert thr < 0.5 and (weak < thr).mean() <= 0.005
+
+
+def test_two_head_loss_keeps_the_tasks_apart():
+    import torch
+
+    from ml.data_preprocessing.dataset import FOREIGN, UNFAMILIAR
+    from ml.training.train import two_head_loss
+
+    cfg, w = {"domain_weight": 1.0, "unfamiliar_weight": 0.5}, torch.ones(3)
+    y = torch.tensor([0, 2, UNFAMILIAR, FOREIGN])
+    good = torch.tensor([[9.0, 0, 0, 9], [0, 0, 9, 9], [0, 0, 0, 9], [0, 0, 0, -9]])
+    assert two_head_loss(good, y, w, cfg) < 0.4  # uniform targets keep their entropy, ln(3) * weight share
+    for row, bad in ((0, [0.0, 9, 0, 9]), (2, [9.0, 0, 0, 9]), (2, [0.0, 0, 0, -9]), (3, [0.0, 0, 0, 9])):
+        worse = good.clone()
+        worse[row] = torch.tensor(bad)
+        assert two_head_loss(worse, y, w, cfg) > two_head_loss(good, y, w, cfg) + 0.5
+    assert torch.isfinite(two_head_loss(good[2:], y[2:], w, cfg))  # a batch without any disease label
+
+
+def test_outcomes_unusual_sugarcane_is_uncertain_not_refused():
+    from ml.evaluation.evaluate import outcomes
+
+    p = {"logits": np.array([[9.0, 0], [0.1, 0], [9.0, 0]]), "sugarcane": np.array([0.9, 0.6, 0.1])}
+    assert outcomes(p, 1.0, {"confidence_threshold": 0.8, "sugarcane_threshold": 0.5}).tolist() == [0, -1, -2]

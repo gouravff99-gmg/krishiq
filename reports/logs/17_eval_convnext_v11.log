@@ -1,0 +1,28 @@
+calibration: 945 images
+external: 2266 images
+ood_dtd: 599 images
+ood_flowers102: 600 images
+ood_maize_cn: 400 images
+ood_millet: 400 images
+ood_people: 250 images
+ood_rice_bd: 383 images
+test: 1788 images
+train: 9596 images
+validation: 1811 images
+calibration: acc=0.6526 macroF1=0.6730 ECE 0.194->0.075 coverage=0.338
+external: acc=0.6460 macroF1=0.5961 ECE 0.190->0.065 coverage=0.330
+test: acc=0.9809 macroF1=0.9805 ECE 0.009->0.087 coverage=0.894
+train: acc=0.9966 macroF1=0.9972 ECE 0.003->0.078 coverage=0.950
+validation: acc=0.9853 macroF1=0.9853 ECE 0.006->0.092 coverage=0.900
+validation_field: acc=0.9707 macroF1=0.9626 ECE 0.010->0.113 coverage=0.826
+not_sugarcane ood_dtd: {'n': 599, 'refused_not_sugarcane': 0.9332220367278798, 'uncertain': 0.0651085141903172, 'reliable': 0.001669449081803005, 'old_gate_refused': 0.998330550918197, 'auroc_vs_validation_sugarcane': 0.9997358304709637}
+not_sugarcane ood_flowers102: {'n': 600, 'refused_not_sugarcane': 1.0, 'uncertain': 0.0, 'reliable': 0.0, 'old_gate_refused': 1.0, 'auroc_vs_validation_sugarcane': 1.0}
+not_sugarcane ood_maize_cn: {'n': 400, 'refused_not_sugarcane': 0.465, 'uncertain': 0.53, 'reliable': 0.005, 'old_gate_refused': 0.9675, 'auroc_vs_validation_sugarcane': 0.91565469348659}
+not_sugarcane ood_millet: {'n': 400, 'refused_not_sugarcane': 0.82, 'uncertain': 0.18, 'reliable': 0.0, 'old_gate_refused': 1.0, 'auroc_vs_validation_sugarcane': 0.9991963601532567}
+not_sugarcane ood_people: {'n': 250, 'refused_not_sugarcane': 1.0, 'uncertain': 0.0, 'reliable': 0.0, 'old_gate_refused': 1.0, 'auroc_vs_validation_sugarcane': 1.0}
+not_sugarcane ood_rice_bd: {'n': 383, 'refused_not_sugarcane': 0.40992167101827676, 'uncertain': 0.5848563968668408, 'reliable': 0.005221932114882507, 'old_gate_refused': 0.9973890339425587, 'auroc_vs_validation_sugarcane': 0.991694426937967}
+not_sugarcane test: {'n': 499, 'refused_not_sugarcane': 1.0, 'uncertain': 0.0, 'reliable': 0.0, 'old_gate_refused': 1.0, 'auroc_vs_validation_sugarcane': 1.0}
+unfamiliar_condition calibration: {'n': 306, 'refused_not_sugarcane': 0.0, 'uncertain': 0.5522875816993464, 'reliable': 0.4477124183006536, 'old_gate_refused': 0.3006535947712418}
+unfamiliar_condition external: {'n': 766, 'refused_not_sugarcane': 0.0026109660574412533, 'uncertain': 0.6057441253263708, 'reliable': 0.391644908616188, 'old_gate_refused': 0.412532637075718}
+unfamiliar_condition test: {'n': 87, 'refused_not_sugarcane': 0.0, 'uncertain': 1.0, 'reliable': 0.0, 'old_gate_refused': 0.5517241379310345}
+wrote C:\Users\G M GOURAV\Desktop\krishiq-main\experiments\convnext\runs\20261229-111139\eval.json

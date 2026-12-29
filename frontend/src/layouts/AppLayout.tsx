@@ -23,6 +23,9 @@ export function AppLayout() {
               <span className="sm:hidden">Model</span>
               <span className="hidden sm:inline">Model &amp; limits</span>
             </NavLink>
+            <NavLink to="/performance" className={link}>
+              Performance
+            </NavLink>
             <ServerStatus />
           </nav>
         </div>
@@ -33,7 +36,7 @@ export function AppLayout() {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-6 text-xs text-ink-mute sm:flex-row sm:justify-between">
           <p>KRISHIK · sugarcane disease detection · decision support, not a substitute for an agronomist.</p>
-          <p>Trained on public CC BY 4.0 datasets — see Model &amp; limits.</p>
+          <p>Trained on openly licensed public datasets — see Model &amp; limits.</p>
         </div>
       </footer>
     </div>

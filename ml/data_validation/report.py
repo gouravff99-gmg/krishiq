@@ -93,7 +93,7 @@ groups that are kept inside one split (see `ml/duplicate_detection/find_duplicat
     ct = pd.crosstab(splits.label, splits.split)
     order = [c for c in ["train", "validation", "test", "external"] if c in ct.columns] + [c for c in ct.columns if c.startswith("ood_")]
     ct = ct[order]
-    sup = ct.loc[[i for i in ct.index if not i.startswith("unsupported__")], [c for c in ("train", "validation", "test") if c in ct]]
+    sup = ct.loc[[i for i in ct.index if not i.startswith("unsupported__") and i != "not_sugarcane"], [c for c in ("train", "validation", "test") if c in ct]]
     imbalance = sup.sum(1)
     s = f"""# Dataset summary
 
@@ -105,9 +105,10 @@ Dataset version **{log['version']}** (`dataset/processed/VERSION`). Built by `py
 ## Images per class and split
 {md(ct)}
 
-* train / validation / test come only from `train_pool` sources, split by duplicate group (seed 42).
-* `external` comes only from independent sources; `unsupported__*` rows there are conditions the model
-  does not support and must be rejected. `ood_*` columns are non-sugarcane probe images.
+* train / validation / test come from the training sources, split by duplicate group (seed 42).
+* `external` comes only from independent sources the model never sees in training.
+* `unsupported__*` rows are sugarcane with a condition that is not a class: they should end as *uncertain*.
+* `not_sugarcane` rows train and test the separate sugarcane check; `ood_*` columns are sources it never trained on.
 * Class imbalance (train+val+test): largest/smallest = {imbalance.max() / max(1, imbalance.min()):.1f}×
   ({imbalance.idxmax()} {imbalance.max()} vs {imbalance.idxmin()} {imbalance.min()}). Handled with
   inverse-sqrt-frequency class weights in the loss and macro-F1 for model selection.
@@ -121,7 +122,7 @@ Dataset version **{log['version']}** (`dataset/processed/VERSION`). Built by `py
     ax.set_xlabel("Images"), ax.set_ylabel(""), ax.set_title("Supported classes: images per split")
     ax.grid(axis="x", alpha=0.3)
     fig.tight_layout(), fig.savefig(OUT / "class_distribution.png", dpi=150), plt.close(fig)
-    print(q, s, sep="\n")
+    print(f"wrote {OUT / 'data_quality_report.md'} and dataset_summary.md")  # a Windows console cannot print every symbol in them
 
 
 if __name__ == "__main__":

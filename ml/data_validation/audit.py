@@ -92,7 +92,7 @@ def main() -> None:
             if p.is_file() and p.suffix.lower() in IMG_EXT and "__MACOSX" not in p.parts and not p.name.startswith("._"):
                 jobs.append((manifest[src.name]["key"], str(p), str(ext)))
     print(f"auditing {len(jobs)} files")
-    with ProcessPoolExecutor() as pool:
+    with ProcessPoolExecutor(6) as pool:  # one worker per core exhausts a 16 GB laptop
         rows = list(pool.map(inspect, jobs, chunksize=32))
     df = pd.DataFrame(rows)
     df["flags"] = df.apply(flags, axis=1)

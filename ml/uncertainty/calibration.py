@@ -42,6 +42,12 @@ def risk_coverage(conf: np.ndarray, correct: np.ndarray) -> tuple[np.ndarray, np
     return coverage, risk, float(risk.mean())
 
 
+def domain_threshold(sugarcane_probs: np.ndarray, max_lost: float) -> float:
+    """Photos scoring below this are refused as "not sugarcane". At most `max_lost` of the given sugarcane photos may
+    fall below it, and never a photo the detector itself finds more likely sugarcane than not (0.5)."""
+    return float(min(0.5, np.quantile(sugarcane_probs, max_lost)))
+
+
 def threshold_for_risk(conf: np.ndarray, correct: np.ndarray, target_risk: float) -> tuple[float, float, float]:
     """Smallest confidence threshold whose accepted set has selective risk <= target (max coverage).
     Returns (threshold, coverage, achieved_risk). Falls back to the most confident sample's score."""

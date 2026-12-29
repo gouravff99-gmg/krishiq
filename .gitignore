@@ -18,8 +18,10 @@ dataset/metadata/raw_file_counts.json
 reports/dataset/*.csv
 !dataset/**/.gitkeep
 models/checkpoints/**
+models/archive/**
 models/best_model/**
 models/onnx/**
+models/edge/**
 !models/**/.gitkeep
 mlruns/
 mlflow.db

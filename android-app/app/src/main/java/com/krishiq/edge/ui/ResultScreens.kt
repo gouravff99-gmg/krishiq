@@ -85,9 +85,18 @@ fun ResultScreen(vm: AppViewModel, back: () -> Unit, go: (String) -> Unit) {
                 Status.RELIABLE -> {
                     Text(best?.name.orEmpty(), style = MaterialTheme.typography.headlineMedium)
                     Text(stringResource(R.string.confidence, percent(a.matches[0].probability)))
+                    // measured on independent sources; missing when it was never measured
+                    val right = (vm.model as? ModelState.Ready)?.classifier?.bundle?.metrics?.optJSONObject("external")
+                        ?.optJSONObject("selective")?.optDouble("accuracy_on_accepted") ?: Double.NaN
+                    if (!right.isNaN()) Text(stringResource(R.string.track_record, percent(right)), style = MaterialTheme.typography.bodySmall)
                     Text(stringResource(R.string.confidence_note), style = MaterialTheme.typography.bodySmall)
                 }
-                Status.UNCERTAIN -> Text(stringResource(R.string.explain_uncertain))
+                Status.UNCERTAIN -> {
+                    Text(stringResource(R.string.most_likely), style = MaterialTheme.typography.bodySmall)
+                    Text(best?.name.orEmpty(), style = MaterialTheme.typography.headlineMedium)
+                    Text(stringResource(R.string.confidence, percent(a.matches[0].probability)))
+                    Text(stringResource(R.string.explain_uncertain))
+                }
                 Status.UNSUPPORTED -> Text(stringResource(R.string.explain_unsupported))
                 Status.INVALID_IMAGE -> {
                     Text(stringResource(R.string.explain_invalid_image))
@@ -120,7 +129,7 @@ fun ResultScreen(vm: AppViewModel, back: () -> Unit, go: (String) -> Unit) {
         val others = if (a.status == Status.RELIABLE) a.matches.drop(1).filter { it.probability >= 0.01 } else a.matches
         if (others.isNotEmpty()) {
             Section(stringResource(if (a.status == Status.RELIABLE) R.string.other_matches else R.string.closest_matches)) {
-                others.forEach { MatchRow(it, vm.diseases[it.classId]) { go("disease:${it.classId}") } }
+                others.forEach { MatchRow(it, vm.diseases[it.classId], a.status == Status.UNCERTAIN) { go("disease:${it.classId}") } }
             }
         }
         Text(stringResource(R.string.disclaimer), style = MaterialTheme.typography.bodySmall)
@@ -133,9 +142,12 @@ fun ResultScreen(vm: AppViewModel, back: () -> Unit, go: (String) -> Unit) {
 }
 
 @Composable
-private fun MatchRow(m: Match, disease: Disease?, onClick: () -> Unit) {
+private fun MatchRow(m: Match, disease: Disease?, symptoms: Boolean, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().clickable(onClick = onClick).heightIn(min = 48.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-        Text(disease?.name ?: m.classId, Modifier.weight(1f))
+        Column(Modifier.weight(1f)) {
+            Text(disease?.name ?: m.classId)
+            if (symptoms && disease != null) Text(disease.summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
         Text("${percent(m.probability)}%")
     }
 }
@@ -199,29 +211,55 @@ fun HistoryScreen(vm: AppViewModel, back: () -> Unit, go: (String) -> Unit) {
 }
 
 @Composable
-fun ModelScreen(vm: AppViewModel, back: () -> Unit) = Page(stringResource(R.string.model_info), back) {
+fun ModelScreen(vm: AppViewModel, back: () -> Unit, go: (String) -> Unit) = Page(stringResource(R.string.model_info), back) {
     when (val m = vm.model) {
         is ModelState.Ready -> {
             val b = m.classifier.bundle
-            val test = b.metrics.getJSONObject("test")
-            Section(stringResource(R.string.model_measured)) {
-                Text(stringResource(R.string.model_accuracy, "%.1f%%".format(test.getDouble("accuracy") * 100), "%.2f".format(test.getDouble("macro_f1")), test.getInt("n")))
-            }
-            Section(stringResource(R.string.model_recall)) {
-                val recall = test.getJSONObject("recall")
-                b.labels.forEach { id ->
-                    Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
-                        Text(vm.diseases[id]?.name ?: id, Modifier.weight(1f))
-                        Text("%.0f%%".format(recall.getDouble(id) * 100))
-                    }
-                }
-            }
+            OutlinedButton({ go("performance") }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(R.string.performance)) }
             Section(stringResource(R.string.model_limits), MaterialTheme.colorScheme.tertiaryContainer) { Text(stringResource(R.string.model_limits_body)) }
             Text(stringResource(R.string.model_line, b.modelVersion), style = MaterialTheme.typography.bodySmall)
         }
         is ModelState.Failed -> Text(stringResource(m.problem.text()))
         ModelState.Loading -> Text(stringResource(R.string.model_loading))
     }
+}
+
+/** Measured results of the installed model; every number comes from metrics.json, written by the evaluation. */
+@Composable
+fun PerformanceScreen(vm: AppViewModel, back: () -> Unit) = Page(stringResource(R.string.performance), back) {
+    val b = (vm.model as? ModelState.Ready)?.classifier?.bundle ?: return@Page
+    fun name(id: String) = vm.diseases[id]?.name ?: id
+    fun share(p: Double) = "%.1f%%".format(p * 100)
+    Text(stringResource(R.string.performance_note))
+    for ((key, title) in listOf("test" to R.string.performance_test, "external" to R.string.performance_external)) {
+        val m = b.metrics.optJSONObject(key) ?: continue
+        Section(stringResource(title, m.getInt("n"))) {
+            for ((label, field) in listOf(R.string.metric_accuracy to "accuracy", R.string.metric_precision to "macro_precision",
+                R.string.metric_recall to "macro_recall", R.string.metric_f1 to "macro_f1")) ValueRow(stringResource(label), share(m.getDouble(field)))
+            HorizontalDivider()
+            Text(stringResource(R.string.model_recall), style = MaterialTheme.typography.titleSmall)
+            val recall = m.getJSONObject("recall")
+            b.labels.filter(recall::has).forEach { ValueRow(name(it), share(recall.getDouble(it))) }
+            HorizontalDivider()
+            Text(stringResource(R.string.performance_confusion), style = MaterialTheme.typography.titleSmall)
+            // a full matrix is unreadable on a phone: list each true condition with the answers it got
+            val ids = m.getJSONArray("labels_present")
+            val rows = m.getJSONArray("confusion_matrix")
+            for (i in 0 until ids.length()) {
+                val row = rows.getJSONArray(i)
+                val got = (0 until ids.length()).filter { row.getInt(it) > 0 }.sortedByDescending(row::getInt)
+                if (got.isNotEmpty()) Text(name(ids.getString(i)) + " → " + got.joinToString { "${name(ids.getString(it))} ${row.getInt(it)}" },
+                    style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    }
+    Text(stringResource(R.string.model_line, b.modelVersion), style = MaterialTheme.typography.bodySmall)
+}
+
+@Composable
+private fun ValueRow(label: String, value: String) = Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
+    Text(label, Modifier.weight(1f))
+    Text(value)
 }
 
 @Composable

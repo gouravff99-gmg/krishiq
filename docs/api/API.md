@@ -15,10 +15,10 @@ Response `200` (`PredictResponse`):
 |---|---|
 | `status` | `reliable` · `uncertain` · `unsupported` · `invalid_image` |
 | `message` | Plain-language explanation of the status |
-| `predicted_class` | `{class_id, display_name, probability}` — **only** when `reliable` |
+| `predicted_class` | `{class_id, display_name, probability, summary}` when `reliable`; when `uncertain` the most likely class, **not a diagnosis** |
 | `calibrated_confidence` | Temperature-scaled top-1 probability (`reliable`/`uncertain`), else `null` |
-| `alternatives` | Other likely classes (`reliable`) or closest matches (`uncertain`) |
-| `uncertainty` | `confidence_threshold`, `ood_score`, `ood_threshold`, `quality_issues[]` |
+| `alternatives` | The next two classes (`reliable`/`uncertain`) |
+| `uncertainty` | `confidence_threshold`, `sugarcane_probability`, `sugarcane_threshold`, `quality_issues[]` |
 | `explanation` | `{available, gradcam_png_base64, note}`; `available=false` with a reason when not produced |
 | `guidance` | `{title, summary, next_steps[], image_view}` for reliable predictions |
 | `model_version`, `disclaimer` | Provenance and scope statement |
@@ -31,4 +31,4 @@ bytes) · `503` model not loaded · `500` generic message (details only in serve
 
 ## `GET /api/v1/model-info`
 Architecture, version, supported classes (with recommended photo view), input size, temperature,
-thresholds, validation metrics per split, whether external validation exists, and limitations.
+thresholds, metrics per split (accuracy, macro precision/recall/F1, recall per class, confusion matrix), whether external validation exists, and limitations.

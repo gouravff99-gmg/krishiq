@@ -1,39 +1,50 @@
 # Dataset summary
 
-Dataset version **2026-12-29-6f8313af1a05** (`dataset/processed/VERSION`). Built by `python -m ml.data_preprocessing.build_splits`.
+Dataset version **2026-12-29-a3168024ce89** (`dataset/processed/VERSION`). Built by `python -m ml.data_preprocessing.build_splits`.
 
 ## Pipeline counts
 |                                                  | count                   |
 |:-------------------------------------------------|:------------------------|
-| readable                                         | 7948                    |
-| excluded_by_mapping                              | 0                       |
-| exact_duplicate_copies_dropped                   | 1053                    |
-| label_conflict_images_dropped                    | 177                     |
+| readable                                         | 21460                   |
+| excluded_look_alikes                             | 86                      |
+| excluded_by_mapping                              | 237                     |
+| exact_duplicate_copies_dropped                   | 1905                    |
+| label_conflict_images_dropped                    | 181                     |
 | external_dropped_as_near_duplicate_of_train_pool | 0                       |
-| version                                          | 2026-12-29-6f8313af1a05 |
+| version                                          | 2026-12-29-a3168024ce89 |
 
 ## Images per class and split
-| label                       |   train |   validation |   test |   ood_ood_dtd |   ood_ood_flowers102 |
-|:----------------------------|--------:|-------------:|-------:|--------------:|---------------------:|
-| banded_chlorosis            |     265 |           61 |     62 |             0 |                    0 |
-| brown_rust                  |     131 |           25 |     28 |             0 |                    0 |
-| brown_spot                  |     969 |          200 |    230 |             0 |                    0 |
-| dried_leaf                  |     207 |           31 |     31 |             0 |                    0 |
-| grassy_shoot                |     254 |           55 |     37 |             0 |                    0 |
-| healthy                     |     279 |           93 |     49 |             0 |                    0 |
-| mosaic                      |     375 |           67 |     69 |             0 |                    0 |
-| pokkah_boeng                |     215 |           30 |     47 |             0 |                    0 |
-| sett_rot                    |     475 |          106 |     71 |             0 |                    0 |
-| smut                        |     121 |           43 |     42 |             0 |                    0 |
-| unsupported__ood_dtd        |       0 |            0 |      0 |           600 |                    0 |
-| unsupported__ood_flowers102 |       0 |            0 |      0 |             0 |                  600 |
-| yellow_leaf                 |     627 |          132 |     91 |             0 |                    0 |
+| label                          |   train |   validation |   test |   external |   ood_dtd |   ood_flowers102 |   ood_maize_cn |   ood_millet |   ood_people |   ood_rice_bd |
+|:-------------------------------|--------:|-------------:|-------:|-----------:|----------:|-----------------:|---------------:|-------------:|-------------:|--------------:|
+| banded_chlorosis               |     288 |           58 |     42 |          0 |         0 |                0 |              0 |            0 |            0 |             0 |
+| brown_spot                     |    1085 |          148 |    166 |          0 |         0 |                0 |              0 |            0 |            0 |             0 |
+| dried_leaf                     |     353 |           43 |     30 |        160 |         0 |                0 |              0 |            0 |            0 |             0 |
+| grassy_shoot                   |     228 |           63 |     55 |          0 |         0 |                0 |              0 |            0 |            0 |             0 |
+| healthy                        |    1102 |          197 |    203 |        349 |         0 |                0 |              0 |            0 |            0 |             0 |
+| mosaic                         |     614 |          146 |    127 |          0 |         0 |                0 |              0 |            0 |            0 |             0 |
+| not_sugarcane                  |    2491 |          506 |    499 |          0 |       599 |              600 |            400 |          400 |          250 |           383 |
+| pokkah_boeng                   |     212 |           43 |     37 |          0 |         0 |                0 |              0 |            0 |            0 |             0 |
+| red_rot                        |     790 |          154 |    158 |        132 |         0 |                0 |              0 |            0 |            0 |             0 |
+| rust                           |     533 |           87 |    102 |        340 |         0 |                0 |              0 |            0 |            0 |             0 |
+| sett_rot                       |     485 |           83 |     84 |          0 |         0 |                0 |              0 |            0 |            0 |             0 |
+| smut                           |     156 |           22 |     28 |          0 |         0 |                0 |              0 |            0 |            0 |             0 |
+| unsupported__Early Shoot Borer |     143 |           27 |     28 |          0 |         0 |                0 |              0 |            0 |            0 |             0 |
+| unsupported__EyeSpot           |      55 |           11 |      9 |          0 |         0 |                0 |              0 |            0 |            0 |             0 |
+| unsupported__Mawa              |       0 |            0 |      0 |         35 |         0 |                0 |              0 |            0 |            0 |             0 |
+| unsupported__Mites             |       0 |            0 |      0 |        268 |         0 |                0 |              0 |            0 |            0 |             0 |
+| unsupported__RedLeafSpot       |      33 |            5 |      5 |          0 |         0 |                0 |              0 |            0 |            0 |             0 |
+| unsupported__RedSpot           |       0 |            0 |      0 |        406 |         0 |                0 |              0 |            0 |            0 |             0 |
+| unsupported__RingSpot          |      58 |           11 |     14 |          0 |         0 |                0 |              0 |            0 |            0 |             0 |
+| unsupported__White leaf        |       0 |            0 |      0 |         57 |         0 |                0 |              0 |            0 |            0 |             0 |
+| unsupported__wolly aphid.216   |     136 |           24 |     31 |          0 |         0 |                0 |              0 |            0 |            0 |             0 |
+| yellow_leaf                    |     991 |          183 |    170 |        362 |         0 |                0 |              0 |            0 |            0 |             0 |
 
-* train / validation / test come only from `train_pool` sources, split by duplicate group (seed 42).
-* `external` comes only from independent sources; `unsupported__*` rows there are conditions the model
-  does not support and must be rejected. `ood_*` columns are non-sugarcane probe images.
-* Class imbalance (train+val+test): largest/smallest = 7.6×
-  (brown_spot 1399 vs brown_rust 184). Handled with
+* train / validation / test come from the training sources, split by duplicate group (seed 42).
+* `external` comes only from independent sources the model never sees in training.
+* `unsupported__*` rows are sugarcane with a condition that is not a class: they should end as *uncertain*.
+* `not_sugarcane` rows train and test the separate sugarcane check; `ood_*` columns are sources it never trained on.
+* Class imbalance (train+val+test): largest/smallest = 7.3×
+  (healthy 1502 vs smut 206). Handled with
   inverse-sqrt-frequency class weights in the loss and macro-F1 for model selection.
 
 ![class distribution](class_distribution.png)

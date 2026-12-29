@@ -4,9 +4,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { ServerStatus } from "../components/ServerStatus";
 import { ResultPanel } from "../components/ResultPanel";
 import { DiagnosePage } from "../pages/DiagnosePage";
+import { PerformancePage } from "../pages/PerformancePage";
 import { api } from "../services/api";
 import { checkFile } from "../utils/format";
-import { invalid, reliable, uncertain } from "./fixtures";
+import { invalid, modelInfo, reliable, uncertain } from "./fixtures";
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -29,16 +30,30 @@ describe("ResultPanel", () => {
     expect(screen.getByRole("button", { name: "Grad-CAM" })).toBeInTheDocument();
   });
 
-  it("never shows a diagnosis for an uncertain result", () => {
+  it("marks the leading class of an uncertain result as unconfirmed and gives no advice", () => {
     render(<ResultPanel result={uncertain} previewUrl="blob:x" />);
-    expect(screen.queryByTestId("predicted-class")).not.toBeInTheDocument();
-    expect(screen.getByText("Closest matches (not a diagnosis)")).toBeInTheDocument();
+    expect(screen.getByTestId("predicted-class")).toHaveTextContent("Most likely, not confirmed");
+    expect(screen.getByText("Leading possibilities (not a diagnosis)")).toBeInTheDocument();
+    expect(screen.getByText("Oval spots")).toBeInTheDocument();
+    expect(screen.queryByText("What to do next")).not.toBeInTheDocument();
   });
 
   it("lists quality problems for an invalid image and hides the heatmap section", () => {
     render(<ResultPanel result={invalid} previewUrl="blob:x" />);
     expect(screen.getByText("Image is too blurry.")).toBeInTheDocument();
     expect(screen.queryByText("Where the model looked")).not.toBeInTheDocument();
+  });
+});
+
+describe("PerformancePage", () => {
+  it("shows internal and external results separately, with recall and confusion counts", async () => {
+    vi.spyOn(api, "modelInfo").mockResolvedValue(modelInfo);
+    render(<PerformancePage />);
+    expect(await screen.findByRole("heading", { name: "External test" })).toBeInTheDocument();
+    expect(screen.getByText("90.0%")).toBeInTheDocument();
+    expect(screen.getByText("61.0%")).toBeInTheDocument();
+    expect(screen.getAllByText("75.0%")).toHaveLength(2);
+    expect(screen.getAllByRole("cell", { name: "15" })).toHaveLength(2);
   });
 });
 

@@ -1,0 +1,75 @@
+auditing 21460 files
+source            original_label                    
+daphal_koli_2022  Healthy                                597
+                  Mosaic                                 462
+                  RedRot                                 592
+                  Rust                                   589
+                  Yellow                                 505
+kolase_2025       Normal leaf                             49
+                  Red rot                                197
+                  White leaf                              57
+mangrule_2023     Early Shoot Borer                      293
+                  helathy jpeg                           246
+                  helthy jpg                              71
+                  red rot jpeg                            25
+                  red rot jpg                            266
+                  rust jpeg                              237
+                  rust jpg                                19
+                  wolly aphid.216                        191
+neg_maize         health                                 114
+                  healthy                                191
+                  mild                                   325
+                  moderate                               121
+                  serious                                149
+neg_openimages    neg_openimages                        1270
+neg_rice          Bacterialblight                        205
+                  Brownspot                              208
+                  Leafsmut                               187
+neg_sorghum       Anthracnose and Red Rot                  4
+                  Cereal Grain molds                     278
+                  Covered Kernel smut                     60
+                  Head Smut                               95
+                  Rust                                    82
+                  loose smut                             381
+ood_dtd           ood_dtd                                600
+ood_flowers102    ood_flowers102                         600
+ood_maize_cn      Bipolaris_Maydis                        74
+                  Common_Rust                             62
+                  Curvularia_Lunata(wakker)boed_Spot      70
+                  Northern-Leaf-Blight                    68
+                  Own-Spot                                55
+                  Sheath-Blight                           71
+ood_millet        Healthy                                 28
+                  blast                                  224
+                  rust                                   148
+ood_people        ood_people                             250
+ood_rice_bd       bacterial_leaf_blight                   65
+                  brown_spot                              97
+                  healthy                                 54
+                  leaf_blast                              64
+                  leaf_scald                              56
+                  narrow_brown_spot                       64
+shikalgar_2024    BrownRust                              509
+                  Dried Leaves                           473
+                  Healthy Leaves                         456
+                  Mawa                                   433
+                  Mites                                  363
+                  RedSpot                                601
+                  YellowLeaf                             523
+sugarcaneld_bd    EyeSpot                                 75
+                  Healthy                                213
+                  RedLeafSpot                             43
+                  RedRot                                 224
+                  RingSpot                                83
+thite_dib2024     Banded Chlorosis                       471
+                  Brown Spot                            1722
+                  BrownRust                              314
+                  Dried                                  343
+                  Grassy shoot                           346
+                  Healthy                                430
+                  Pokkah Boeng                           297
+                  Sett Rot                               652
+                  Smut                                   316
+                  Viral Disease                          663
+                  Yellow Leaf                           1194
+flag counts: {'': 18137, 'blurry': 3263, 'dark': 46, 'overexposed': 19}

@@ -1,5 +1,7 @@
 """Model factory (all via timm, ImageNet-pretrained).
 
+Every network has two heads on one backbone: C disease outputs (softmax) and, as the last output, one
+sugarcane / not-sugarcane logit (sigmoid). They are trained with separate losses and decided separately.
 The V1 edge benchmark is mobilenetv3 / efficientnet_b0 / convnext; efficientnet (B3) and dinov2 remain usable.
 """
 from __future__ import annotations
@@ -52,14 +54,15 @@ def _mps_conv_guard(model: nn.Module) -> nn.Module:
 
 def build_model(arch: str, num_classes: int, img_size: int, pretrained: bool = True) -> nn.Module:
     kwargs = {"img_size": img_size} if arch == "dinov2" else {}  # interpolates DINOv2's 518px pos-embed
-    model = timm.create_model(ARCHS[arch], pretrained=pretrained, num_classes=num_classes, **kwargs)
+    model = timm.create_model(ARCHS[arch], pretrained=pretrained, num_classes=num_classes + 1, **kwargs)  # + domain
     return _mps_conv_guard(model)
 
 
-def logits_and_features(model: nn.Module, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-    """Penultimate (pooled, pre-classifier) features are reused for OOD scoring."""
+def logits_and_features(model: nn.Module, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Disease logits (B, C), sugarcane logit (B,) and penultimate features."""
     feats = model.forward_head(model.forward_features(x), pre_logits=True)
-    return model.get_classifier()(feats), feats
+    out = model.get_classifier()(feats)
+    return out[:, :-1], out[:, -1], feats
 
 
 def gradcam_target_layers(model: nn.Module, arch: str) -> list[nn.Module]:
@@ -77,6 +80,8 @@ def gradcam_target_layers(model: nn.Module, arch: str) -> list[nn.Module]:
 def device() -> torch.device:
     if torch.cuda.is_available():
         return torch.device("cuda")
+    if torch.xpu.is_available():  # Intel Arc; needs the XPU build of PyTorch
+        return torch.device("xpu")
     if torch.backends.mps.is_available():
         return torch.device("mps")
     return torch.device("cpu")

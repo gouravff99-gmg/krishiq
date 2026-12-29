@@ -19,8 +19,8 @@ android {
         applicationId = "com.krishiq.edge"
         minSdk = 28 // ImageDecoder: applies EXIF rotation and reads JPEG/PNG/WebP/HEIC
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -46,7 +46,7 @@ android {
 
     buildFeatures { compose = true; buildConfig = true }
     // The trained model is packaged straight from the ML export, so app and evaluation use the same files.
-    sourceSets["main"].assets.srcDir("../../models/edge/v1.0.0")
+    sourceSets["main"].assets.srcDir("../../models/edge/v1.1.0")
     androidResources { noCompress += "onnx" }
 }
 

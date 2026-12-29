@@ -55,7 +55,7 @@ class DeviceTest {
             val sameTop = a.matches.isEmpty() || a.matches[0].classId == top.getJSONArray(0).getString(0) &&
                 kotlin.math.abs(a.matches[0].probability - top.getJSONArray(0).getDouble(1)) < 0.05
             if (a.status.name != e.getString("status") || !sameTop) {
-                wrong += "${e.getString("label")}: phone ${a.status} ${a.matches.firstOrNull()} ood ${a.oodScore}, python $e"
+                wrong += "${e.getString("label")}: phone ${a.status} ${a.matches.firstOrNull()} sugarcane ${a.sugarcane}, python $e"
             }
         }
         report("parity: ${expected.length() - wrong.size}/${expected.length()} photos identical")

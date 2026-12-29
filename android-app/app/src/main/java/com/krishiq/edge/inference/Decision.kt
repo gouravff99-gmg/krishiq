@@ -6,18 +6,20 @@ data class Match(val classId: String, val probability: Double)
 
 class Analysis(
     val status: Status,
-    /** Best matches first; empty unless the photo was inside the model's scope. */
+    /** Best matches first; empty unless the photo shows sugarcane. */
     val matches: List<Match> = emptyList(),
     val issues: List<QualityIssue> = emptyList(),
     /** Square heatmap (0..1, row by row) of the best match, or null when there is none to show. */
     val heatmap: FloatArray? = null,
-    val oodScore: Double? = null,
+    /** Probability from the separate sugarcane check. */
+    val sugarcane: Double? = null,
     val inferenceMs: Long = 0,
 )
 
-/** Same order of checks as ml/inference/predictor.py: scope first, then calibrated confidence. */
-fun decide(probs: FloatArray, oodScore: Double, b: ModelBundle): Status = when {
-    !oodScore.isFinite() || oodScore > b.oodThreshold -> Status.UNSUPPORTED
+/** Same order of checks as ml/inference/predictor.py: is it sugarcane, then calibrated confidence. */
+fun decide(probs: FloatArray, sugarcane: Double, b: ModelBundle): Status = when {
+    !(sugarcane >= b.sugarcaneThreshold) -> // also refuses NaN
+        Status.UNSUPPORTED
     probs.max() >= b.confidenceThreshold -> Status.RELIABLE
     else -> Status.UNCERTAIN
 }

@@ -1,4 +1,5 @@
-"""Out-of-distribution scoring on penultimate features.
+"""Out-of-distribution scoring on penultimate features. EVALUATION ONLY since V1.1: as a gate it refused genuine
+sugarcane photographed differently from the training set (documentation/OOD_AND_CALIBRATION_REPORT.md).
 
 Calibrated softmax says how sure the model is *among the supported classes*; it says nothing about
 whether the image belongs to that world at all. We therefore also score the distance of the image's

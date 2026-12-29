@@ -5,8 +5,8 @@ import { usePrediction } from "../hooks/usePrediction";
 
 const OUTCOMES = [
   ["Reliable", "A supported condition, with calibrated confidence and next steps."],
-  ["Uncertain", "Too close to call — KRISHIK asks for a better photo instead of guessing."],
-  ["Unsupported", "Not something KRISHIK was trained to recognise."],
+  ["Uncertain", "Too close to call — KRISHIK shows the leading possibilities and says so."],
+  ["Not sugarcane", "KRISHIK does not recognise sugarcane in the photo."],
   ["Unusable", "Too blurry, dark or small to analyse."],
 ] as const;
 
@@ -36,7 +36,7 @@ export function DiagnosePage() {
         </h1>
         <p className="mt-4 text-base leading-relaxed text-ink-soft">
           KRISHIK identifies common sugarcane leaf diseases and tells you honestly when it is not sure.
-          It will ask for a better photo rather than force a diagnosis.
+          When it is unsure, it shows the leading possibilities instead of a diagnosis.
         </p>
       </div>
 

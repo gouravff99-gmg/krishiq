@@ -2,7 +2,7 @@
 
     python scripts/deployment/export_edge.py --version v1.0.0 [--format fp32|fp16|int8] [--force]
 
-Builds FP32, FP16 and static-INT8 variants of the self-contained graph (ml/edge.py), runs all of them on
+Builds FP32, FP16-weights and static-INT8 variants of the self-contained graph (ml/edge.py), runs all of them on
 the whole internal test split and writes reports/deployment/edge_report.md. A variant is ACCEPTED only
 if it gives the same final answer as PyTorch (status and class) on >= 99% of test images and no class
 loses more than 0.01 F1. --format picks which accepted variant is shipped.
@@ -22,7 +22,7 @@ import onnx
 import onnxruntime as ort
 import pandas as pd
 import torch
-from sklearn.metrics import f1_score, recall_score
+from sklearn.metrics import f1_score
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "backend")]
@@ -33,8 +33,8 @@ from ml.paths import MODELS, PROCESSED, REPORTS  # noqa: E402
 from ml.training.models import build_model  # noqa: E402
 from ml.uncertainty import quality  # noqa: E402
 
-SCHEMA = 1  # must equal ModelBundle.SCHEMA in the Android app
-OUTPUTS = ["logits", "probs", "ood_score", "cams"]
+SCHEMA = 2  # must equal ModelBundle.SCHEMA in the Android app
+OUTPUTS = ["logits", "probs", "sugarcane", "cams"]
 
 
 def batches(df: pd.DataFrame, size: int, n: int = 32):
@@ -49,10 +49,10 @@ def run_all(fn, df: pd.DataFrame, size: int) -> list[np.ndarray]:
 
 
 def answers(out: list[np.ndarray], op: dict) -> np.ndarray:
-    """Final app answer per image: -2 unsupported, -1 uncertain, else class index."""
-    _, probs, ood, _ = out
+    """Final app answer per image: -2 not sugarcane, -1 uncertain, else class index."""
+    _, probs, cane, _ = out
     best = np.where(probs.max(1) >= op["confidence_threshold"], probs.argmax(1), -1)
-    return np.where(ood > op["ood_threshold"], -2, best)
+    return np.where(cane < op["sugarcane_threshold"], -2, best)
 
 
 def session(path: Path) -> ort.InferenceSession:
@@ -69,8 +69,22 @@ def latency_ms(s: ort.InferenceSession, size: int, runs: int = 40) -> float:
     return float(np.median(times[5:]))
 
 
+def store_weights_as_fp16(model: onnx.ModelProto) -> onnx.ModelProto:
+    """Half the file size, full speed: weights are saved in 16 bits and ONNX Runtime expands them once, while loading.
+    Running the whole graph in FP16 was about ten times slower on a CPU."""
+    g, casts = model.graph, []
+    for w in g.initializer:
+        if w.data_type == onnx.TensorProto.FLOAT and np.prod(w.dims) > 1024:
+            name = w.name
+            w.CopyFrom(onnx.numpy_helper.from_array(onnx.numpy_helper.to_array(w).astype(np.float16), f"{name}_fp16"))
+            casts.append(onnx.helper.make_node("Cast", [f"{name}_fp16"], [name], to=onnx.TensorProto.FLOAT))
+    for node in reversed(casts):
+        g.node.insert(0, node)
+    onnx.checker.check_model(model)
+    return model
+
+
 def build_variants(edge: EdgeModel, size: int, out: Path, calib: pd.DataFrame) -> dict[str, Path]:
-    from onnxconverter_common import float16
     from onnxruntime.quantization import CalibrationDataReader, QuantFormat, QuantType, quantize_static
     from onnxruntime.quantization.shape_inference import quant_pre_process
 
@@ -80,7 +94,7 @@ def build_variants(edge: EdgeModel, size: int, out: Path, calib: pd.DataFrame) -
     onnx.checker.check_model(str(fp32))
 
     fp16 = out / "fp16.onnx"
-    onnx.save(float16.convert_float_to_float16(onnx.load(str(fp32)), keep_io_types=True), str(fp16))
+    onnx.save(store_weights_as_fp16(onnx.load(str(fp32))), str(fp16))
 
     class Reader(CalibrationDataReader):
         def __init__(self):
@@ -91,7 +105,7 @@ def build_variants(edge: EdgeModel, size: int, out: Path, calib: pd.DataFrame) -
 
     pre, int8 = out / "pre.onnx", out / "int8.onnx"
     quant_pre_process(str(fp32), str(pre))
-    # Quantise the convolutional backbone only: 8-bit rounding would ruin the Mahalanobis and Grad-CAM matrices.
+    # Quantise the convolutional backbone only: 8-bit rounding would ruin the Grad-CAM matrices.
     quantize_static(str(pre), str(int8), Reader(), quant_format=QuantFormat.QDQ, per_channel=True,
                     weight_type=QuantType.QInt8, activation_type=QuantType.QUInt8, op_types_to_quantize=["Conv"])
     pre.unlink()
@@ -101,7 +115,7 @@ def build_variants(edge: EdgeModel, size: int, out: Path, calib: pd.DataFrame) -
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", default="v1.0.0")
-    ap.add_argument("--format", choices=["fp32", "fp16", "int8"], default="fp32")
+    ap.add_argument("--format", choices=["fp32", "fp16", "int8"], default="fp16")
     ap.add_argument("--force", action="store_true", help="replace an existing bundle of this version")
     a = ap.parse_args()
     dst = MODELS / "edge" / a.version
@@ -116,11 +130,11 @@ def main() -> None:
         raise SystemExit(f"no guidance text for {missing}")
     model = build_model(b["arch"], len(classes), size, pretrained=False)
     model.load_state_dict(torch.load(src / "model.pt", map_location="cpu", weights_only=True))
-    edge = EdgeModel(model, b["arch"], b["temperature"], np.load(src / "ood_stats.npz")).eval()
+    edge = EdgeModel(model, b["arch"], b["temperature"]).eval()
 
     splits = pd.read_csv(PROCESSED / "splits.csv")
-    test = splits[splits.split == "test"].reset_index(drop=True)
-    calib = splits[splits.split == "train"].groupby("label").sample(15, random_state=42).reset_index(drop=True)
+    test = splits[(splits.split == "test") & splits.label.isin(classes)].reset_index(drop=True)
+    calib = splits[splits.split == "train"].groupby("label").sample(12, random_state=42).reset_index(drop=True)
     work = MODELS / "onnx"
     work.mkdir(parents=True, exist_ok=True)
     variants = build_variants(edge, size, work, calib)
@@ -138,7 +152,7 @@ def main() -> None:
         agree, drop = float((answers(out, op) == ref_ans).mean()), float((ref_f1 - f1(out[1])).max())
         rows.append({"variant": name, "size_mb": path.stat().st_size / 1e6, "same_final_answer": agree,
                      "max_prob_diff": float(np.abs(out[1] - ref[1]).max()),
-                     "max_rel_ood_diff": float((np.abs(out[2] - ref[2]) / ref[2]).max()),
+                     "max_sugarcane_diff": float(np.abs(out[2] - ref[2]).max()),
                      "accuracy": float((out[1].argmax(1) == y).mean()), "macro_f1": float(f1(out[1]).mean()),
                      "worst_class_f1_drop": drop, "desktop_ms": latency_ms(s, size),
                      "accepted": "ACCEPTED" if agree >= 0.99 and drop <= 0.01 else "REJECTED"})
@@ -148,14 +162,12 @@ def main() -> None:
         raise SystemExit(f"{a.format} failed the acceptance rule; not exported")
 
     ev = json.loads((MODELS / "model_reports" / f"{b['arch']}_eval.json").read_text(encoding="utf-8"))
-    recall = recall_score(y, ref[1].argmax(1), average=None, labels=range(len(classes)), zero_division=0)
-    m = ev["splits"]["test"]
     files = {
         "bundle.json": {"schema_version": SCHEMA, "model_version": f"{a.version}-{b['model_version']}", "architecture": b["arch"],
                         "format": a.format, "dataset_version": b["dataset_version"], "pilot": b["pilot"], "temperature": b["temperature"],
                         "operating_point": op, "input": {"name": "input", "shape": [1, 3, size, size], "type": "float32"},
                         "outputs": {"probs": "calibrated class probabilities, order of labels.json",
-                                    "ood_score": "squared Mahalanobis distance; above ood_threshold = unsupported",
+                                    "sugarcane": "probability that the photo shows sugarcane; below sugarcane_threshold = not sugarcane",
                                     "cams": "Grad-CAM per class; apply max(0, x), then scale to 0..1",
                                     "logits": "uncalibrated classifier output"}},
         "labels.json": {"labels": classes},
@@ -164,9 +176,7 @@ def main() -> None:
                                "quality": {"long_side": 512, "min_side": quality.MIN_SIDE, "blur_min": quality.BLUR_MIN,
                                            "dark_max_mean": quality.DARK_MAX_MEAN, "bright_min_mean": quality.BRIGHT_MIN_MEAN,
                                            "clip_fraction": quality.CLIP_FRACTION}},
-        "metrics.json": {"test": {"n": m["n"], "accuracy": m["accuracy"], "macro_f1": m["macro_f1"], "ece_calibrated": m["ece_calibrated"],
-                                  "selective": m["selective"], "recall": dict(zip(classes, map(float, recall)))},
-                         "ood_probes": ev["ood_probes"], "export": chosen},
+        "metrics.json": b["metrics"] | {"not_sugarcane": ev["not_sugarcane"], "unfamiliar_condition": ev["unfamiliar_condition"], "export": chosen},
         "diseases.json": {c: DISEASES[c] for c in classes},
     }
     dst.mkdir(parents=True, exist_ok=True)

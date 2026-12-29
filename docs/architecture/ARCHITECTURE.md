@@ -9,25 +9,25 @@
                                          ml.inference.predictor.Predictor  (single code path)
                                          1. decode + EXIF orientation + pixel-bomb guard
                                          2. quality gate        (ml/uncertainty/quality.py)   → invalid_image
-                                         3. CNN/ViT forward     (ml/training/models.py)
-                                         4. OOD distance        (ml/uncertainty/ood.py)        → unsupported
+                                         3. CNN forward, 2 heads (ml/training/models.py)
+                                         4. sugarcane head      (separate sigmoid output)      → unsupported
                                          5. temperature softmax (ml/uncertainty/calibration.py)→ uncertain / reliable
                                          6. Grad-CAM            (ml/explainability/gradcam.py)
                                                               │
-                         models/best_model/{model.pt, bundle.json, ood_stats.npz}
+                         models/best_model/{model.pt, bundle.json}
                          (written by ml.benchmarking.compare from the evaluated winner)
 ```
 
-Every threshold in `bundle.json` (temperature, confidence threshold, OOD threshold) is fitted on the
-**validation** split by `ml/evaluation/evaluate.py`. The backend never invents numbers; the frontend
+Every threshold in `bundle.json` (temperature, confidence threshold, sugarcane threshold) is fitted by
+`ml/evaluation/evaluate.py` on the validation split and on calibration photos from another farm. The backend never invents numbers; the frontend
 never invents predictions.
 
 ## Offline pipeline
 
 ```
 datasets.yaml ─► download ─► verify (sha256) ─► extract ─► audit ─► dedupe (pHash groups)
-   ─► class_mapping.json ─► build_splits (group-aware 70/15/15 + external + OOD probes)
-   ─► train ×3 (MLflow) ─► evaluate ×3 (val-fitted calibration/abstention, test, external, OOD)
+   ─► class_mapping.json ─► build_splits (group-aware 70/15/15 + calibration + external + not-sugarcane probes)
+   ─► train ×3 (MLflow) ─► evaluate ×3 (fitted thresholds, test, external, photos without an answer)
    ─► compare (select on validation, export bundle) ─► ONNX export + FP16/INT8 acceptance
 ```
 Driver: `scripts/training/run_pipeline.py`; optional DVC mirror: `dvc.yaml`.
@@ -51,7 +51,7 @@ Driver: `scripts/training/run_pipeline.py`; optional DVC mirror: `dvc.yaml`.
 | `ml/training/` | Model factory, trainer. |
 | `ml/evaluation/` | Per-architecture evaluation. |
 | `ml/benchmarking/` | Cross-architecture comparison, model selection, bundle export. |
-| `ml/uncertainty/` | Quality gate, calibration, OOD scoring. |
+| `ml/uncertainty/` | Quality gate, calibration; the former OOD score, for comparison in evaluation only. |
 | `ml/explainability/` | Grad-CAM. |
 | `ml/inference/` | `Predictor` used by the API. |
 | `dataset/raw/<source>/` | Downloaded archives + extracted originals + `SOURCE.json` provenance. **Read-only.** |
@@ -68,8 +68,9 @@ Driver: `scripts/training/run_pipeline.py`; optional DVC mirror: `dvc.yaml`.
 
 * **One inference path.** Evaluation, API and ONNX validation all use `ml/` code, so reported
   metrics describe the deployed behaviour.
-* **Abstention is layered.** Quality gate → feature-space OOD gate → calibrated confidence. Softmax
-  alone cannot detect out-of-scope images.
+* **Abstention is layered.** Quality gate → is it sugarcane → calibrated confidence. The two questions have separate
+  heads and losses. A feature-distance gate was removed: it refused every sugarcane photo from a new farm
+  (`documentation/OOD_AND_CALIBRATION_REPORT.md`).
 * **Leakage control.** Near-duplicate groups never cross train/val/test; external images that are
   near-duplicates of the training pool are dropped.
 * **Fair benchmark.** Same splits, input size (224), augmentation, schedule, early stopping and

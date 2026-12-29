@@ -25,14 +25,15 @@ import torch
 import yaml
 from sklearn.metrics import f1_score
 from torch import nn
+from torch.nn import functional as F
 from torch.utils.data import DataLoader
 
-from ml.data_preprocessing.dataset import ManifestDataset
-from ml.data_preprocessing.transforms import eval_transform, train_transform
+from ml.data_preprocessing.dataset import FOREIGN, ManifestDataset
+from ml.data_preprocessing.transforms import train_transform
 from ml.paths import EXPERIMENTS, PROCESSED, ROOT
 from ml.training.models import ARCHS, build_model, device
 
-BATCH = {"cuda": 64, "mps": 32, "cpu": 16}
+BATCH = {"cuda": 64, "xpu": 32, "mps": 32, "cpu": 16}
 
 
 def seed_all(seed: int) -> None:
@@ -47,16 +48,29 @@ def load_split(split: str) -> tuple[pd.DataFrame, list[str]]:
     return df[df.split == split].reset_index(drop=True), classes
 
 
+def two_head_loss(out: torch.Tensor, y: torch.Tensor, class_w: torch.Tensor, cfg: dict) -> torch.Tensor:
+    """Disease loss + domain loss. Photos without a supported disease label (y < 0) get a uniform disease target
+    (outlier exposure, Hendrycks et al. 2019), so an unfamiliar condition ends in low confidence, not a wrong diagnosis."""
+    logp, known = F.log_softmax(out[:, :-1], 1), y >= 0
+    n = logp.shape[1]
+    target = torch.where(known[:, None], F.one_hot(y.clamp(min=0), n).to(logp.dtype), 1 / n)
+    w = torch.where(known, class_w[y.clamp(min=0)], cfg["unfamiliar_weight"])
+    disease = (-(target * logp).sum(1) * w).sum() / w.sum()
+    return disease + cfg["domain_weight"] * F.binary_cross_entropy_with_logits(out[:, -1], (y != FOREIGN).to(out.dtype))
+
+
 @torch.no_grad()
 def predict(model: nn.Module, loader: DataLoader, dev: torch.device, max_batches: int | None = None):
+    """Labels, predicted disease and sugarcane logit."""
     model.eval()
-    ys, ps = [], []
+    ys, ps, ds = [], [], []
     for b, (x, y) in enumerate(loader):
         if max_batches and b >= max_batches:
             break
-        ps.append(model(x.to(dev)).argmax(1).cpu())
+        out = model(x.to(dev)).float().cpu()
+        ps.append(out[:, :-1].argmax(1)), ds.append(out[:, -1])
         ys.append(y)
-    return torch.cat(ys).numpy(), torch.cat(ps).numpy()
+    return torch.cat(ys).numpy(), torch.cat(ps).numpy(), torch.cat(ds).numpy()
 
 
 def main() -> None:
@@ -80,16 +94,16 @@ def main() -> None:
     val_df, _ = load_split("validation")
     size = cfg["img_size"]
     train_ds = ManifestDataset(train_df, classes, train_transform(size, cfg["seed"]))
-    val_ds = ManifestDataset(val_df, classes, eval_transform(size))
+    # validate on field-varied copies: robustness is what the epoch and the model are chosen for
+    val_ds = ManifestDataset(val_df, classes, train_transform(size, cfg["seed"]))
     dl = dict(num_workers=cfg["num_workers"], persistent_workers=cfg["num_workers"] > 0)
     shuffle_rng = torch.Generator()
     train_loader = DataLoader(train_ds, bs, shuffle=True, drop_last=True, generator=shuffle_rng, **dl)
     val_loader = DataLoader(val_ds, bs * 2, shuffle=False, **dl)
 
-    counts = np.bincount(train_ds.labels.numpy(), minlength=len(classes)).astype(float)
+    counts = np.bincount(train_ds.labels[train_ds.labels >= 0].numpy(), minlength=len(classes)).astype(float)
     w = 1 / np.sqrt(np.maximum(counts, 1))
     w = torch.tensor(w / w.mean(), dtype=torch.float32, device=dev)
-    criterion = nn.CrossEntropyLoss(weight=w, label_smoothing=cfg["label_smoothing"])
 
     model = build_model(args.arch, len(classes), size).to(dev)
     head = set(map(id, model.get_classifier().parameters()))
@@ -149,8 +163,8 @@ def main() -> None:
                 if args.max_batches and b >= args.max_batches:
                     break
                 x, y = x.to(dev), y.to(dev)
-                with torch.autocast(dev.type, enabled=dev.type == "cuda"):
-                    loss = criterion(model(x), y)
+                with torch.autocast(dev.type, enabled=dev.type in ("cuda", "xpu")):  # xpu defaults to bfloat16: no loss scaling needed
+                    loss = two_head_loss(model(x), y, w, cfg)
                 opt.zero_grad(set_to_none=True)
                 scaler.scale(loss).backward()
                 scaler.step(opt)
@@ -158,10 +172,14 @@ def main() -> None:
                 sched.step()
                 tl += loss.item() * len(y)
                 n += len(y)
-            yt, yp = predict(model, val_loader, dev, args.max_batches)
+            val_ds.transform.set_random_seed(cfg["seed"])  # the same variations every epoch
+            yt, yp, yd = predict(model, val_loader, dev, args.max_batches)
+            sugarcane, known = yt != FOREIGN, yt >= 0
+            yt, yp = yt[known], yp[known]
             rec = {
                 "epoch": epoch, "train_loss": tl / n, "val_acc": float((yt == yp).mean()),
                 "val_macro_f1": float(f1_score(yt, yp, average="macro")),
+                "val_domain_acc": float(((yd > 0) == sugarcane).mean()),
                 "epoch_seconds": time.time() - te,
             }
             history.append(rec)

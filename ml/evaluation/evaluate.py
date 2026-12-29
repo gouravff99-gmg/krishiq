@@ -2,8 +2,13 @@
 
     python -m ml.evaluation.evaluate --arch convnext [--run <run_id>]
 
-* Temperature, confidence threshold and OOD threshold are fitted on VALIDATION only.
+* Temperature is the larger (more cautious) of two fits: VALIDATION, clean plus field-varied copies (light, colour, framing,
+  rotation), and the CALIBRATION photos below. The confidence a user sees should be right on a new farm, not on ours.
+* "Reliable" must hold twice: on validation and on CALIBRATION photos from a farm the model never trained on. Limits taken
+  from the training farms alone proved far too optimistic elsewhere. Confident answers to photos with an unsupported
+  condition count as wrong. The sugarcane limit comes from those photos too.
 * Internal test and external test are scored with those frozen settings.
+* The former Mahalanobis gate is still scored ("old_gate") to show what it would have refused. It decides nothing.
 * Writes experiments/<arch>/runs/<run>/eval.json (+ preds_<split>.npz with logits/features).
 """
 from __future__ import annotations
@@ -18,15 +23,20 @@ import torch
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score, precision_score, recall_score
 from torch.utils.data import DataLoader
 
-from ml.data_preprocessing.dataset import ManifestDataset
-from ml.data_preprocessing.transforms import eval_transform
+from ml.data_preprocessing.dataset import FOREIGN, UNFAMILIAR, ManifestDataset
+from ml.data_preprocessing.transforms import eval_transform, train_transform
 from ml.paths import EXPERIMENTS, PROCESSED
 from ml.training.models import build_model, device, logits_and_features
 from ml.uncertainty import calibration as cal
 from ml.uncertainty import ood
 
-TARGET_RISK = 0.02  # accept a prediction as "reliable" only where validation error rate is <= 2%
-OOD_TPR = 0.95      # 95% of in-distribution validation images must pass the OOD gate
+TARGET_RISK = 0.02   # "reliable" answers may be wrong at most this often on validation ...
+SHIFTED_RISK = 0.10  # ... and at most this often on the calibration photos (a new farm)
+MAX_LOST = 0.02      # share of the calibration photos (all sugarcane) that may be refused as "not sugarcane"
+# Shikalgar's "RedSpot": many photos look like red rot on the midrib, but nobody has confirmed it. Neither answer can be
+# called right or wrong, so these photos do not set the limit. They are always reported on their own.
+UNDECIDED = "unsupported__RedSpot"
+FIELD_SEED = 7      # fixed variations, different from the ones used to pick the epoch
 
 
 def load_run(arch: str, run: str | None):
@@ -39,13 +49,25 @@ def load_run(arch: str, run: str | None):
 
 
 @torch.no_grad()
-def infer(model, df: pd.DataFrame, classes, size: int, dev) -> dict:
-    loader = DataLoader(ManifestDataset(df, classes, eval_transform(size)), 32, num_workers=0)
-    L, F, Y = [], [], []
+def infer(model, df: pd.DataFrame, classes, tf, dev) -> dict:
+    loader = DataLoader(ManifestDataset(df, classes, tf), 32, num_workers=0)
+    L, S, F, Y = [], [], [], []
     for x, y in loader:
-        logit, feat = logits_and_features(model, x.to(dev))
-        L.append(logit.float().cpu()), F.append(feat.float().cpu()), Y.append(y)
-    return {"logits": torch.cat(L).numpy(), "features": torch.cat(F).numpy(), "labels": torch.cat(Y).numpy()}
+        logit, domain, feat = logits_and_features(model, x.to(dev))
+        L.append(logit.float().cpu()), S.append(torch.sigmoid(domain.float()).cpu()), F.append(feat.float().cpu()), Y.append(y)
+    return {"logits": torch.cat(L).numpy(), "sugarcane": torch.cat(S).numpy(), "features": torch.cat(F).numpy(), "labels": torch.cat(Y).numpy()}
+
+
+def predictions(run_dir, name: str, df: pd.DataFrame, compute) -> dict:
+    """Model outputs for one split, reused from an earlier run when it covered exactly the same photos."""
+    f, paths = run_dir / f"preds_{name}.npz", df.path.to_numpy(str)
+    if f.exists():
+        old = dict(np.load(f))
+        if "path" in old and np.array_equal(old["path"], paths):
+            return old
+    p = compute() | {"source": df.source.to_numpy(str), "path": paths}
+    np.savez_compressed(f, **p)
+    return p
 
 
 def metrics(p: dict, classes: list[str], t: float) -> dict:
@@ -53,15 +75,16 @@ def metrics(p: dict, classes: list[str], t: float) -> dict:
     y, logits = p["labels"][keep], p["logits"][keep]
     probs = cal.softmax(logits, t)
     pred = probs.argmax(1)
-    present = sorted(set(y) | set(pred))
+    present = sorted(set(y) | set(pred))  # rows of the confusion matrix
+    true = sorted(set(y))  # averages run over classes that really occur in this split
     names = [classes[i] for i in present]
     _, _, aurc = cal.risk_coverage(probs.max(1), pred == y)
     return {
         "n": int(len(y)),
         "accuracy": float(accuracy_score(y, pred)),
-        "macro_f1": float(f1_score(y, pred, average="macro", labels=present)),
-        "macro_precision": float(precision_score(y, pred, average="macro", labels=present, zero_division=0)),
-        "macro_recall": float(recall_score(y, pred, average="macro", labels=present, zero_division=0)),
+        "macro_f1": float(f1_score(y, pred, average="macro", labels=true)),
+        "macro_precision": float(precision_score(y, pred, average="macro", labels=true, zero_division=0)),
+        "macro_recall": float(recall_score(y, pred, average="macro", labels=true, zero_division=0)),
         "weighted_f1": float(f1_score(y, pred, average="weighted", labels=present)),
         "ece_raw": cal.ece(cal.softmax(logits), y),
         "ece_calibrated": cal.ece(probs, y),
@@ -72,6 +95,22 @@ def metrics(p: dict, classes: list[str], t: float) -> dict:
         "confusion_matrix": confusion_matrix(y, pred, labels=present).tolist(),
         "report": classification_report(y, pred, labels=present, target_names=names, output_dict=True, zero_division=0),
     }
+
+
+def outcomes(p: dict, t: float, op: dict) -> np.ndarray:
+    """What the app answers per photo: -2 not sugarcane, -1 uncertain, else the class index of a reliable result."""
+    probs = cal.softmax(p["logits"], t)
+    best = np.where(probs.max(1) >= op["confidence_threshold"], probs.argmax(1), -1)
+    return np.where(p["sugarcane"] < op["sugarcane_threshold"], -2, best)
+
+
+def rates(o: np.ndarray) -> dict:
+    return {"n": int(len(o)), "refused_not_sugarcane": float((o == -2).mean()), "uncertain": float((o == -1).mean()),
+            "reliable": float((o >= 0).mean())}
+
+
+def pick(p: dict, mask: np.ndarray) -> dict:
+    return {k: v[mask] for k, v in p.items()}
 
 
 def latency_ms(model, size: int, dev, runs: int = 30) -> float:
@@ -102,28 +141,53 @@ def main() -> None:
     splits = pd.read_csv(PROCESSED / "splits.csv")
     preds = {}
     for name, df in splits.groupby("split"):
-        preds[name] = infer(model, df.reset_index(drop=True), classes, size, dev)
-        np.savez_compressed(run_dir / f"preds_{name}.npz", **preds[name])
+        df = df.reset_index(drop=True)
+        preds[name] = predictions(run_dir, name, df, lambda: infer(model, df, classes, eval_transform(size), dev))
+        if name == "validation":
+            field = predictions(run_dir, "validation_field", df,
+                                lambda: infer(model, df, classes, train_transform(size, FIELD_SEED), dev))
         print(f"{name}: {len(df)} images")
 
-    val = preds["validation"]
-    t = cal.fit_temperature(val["logits"], val["labels"])
-    vp = cal.softmax(val["logits"], t)
-    conf_thr, cov, risk = cal.threshold_for_risk(vp.max(1), vp.argmax(1) == val["labels"], TARGET_RISK)
+    both = {k: np.concatenate([preds["validation"][k], field[k]]) for k in field}
+    preds["validation_field"] = field
+    val = pick(both, both["labels"] >= 0)
+    new = pick(preds["calibration"], preds["calibration"]["labels"] >= 0)
+    t = max(cal.fit_temperature(val["logits"], val["labels"]), cal.fit_temperature(new["logits"], new["labels"]))
+    cane_thr = cal.domain_threshold(preds["calibration"]["sugarcane"], MAX_LOST)
+    label_of = splits.set_index("path").label
 
-    train = preds["train"]
+    def limit(p: dict, risk: float) -> float:
+        """Lowest confidence that keeps errors <= risk. A confident answer to a photo without a supported condition is an error."""
+        p = pick(p, (p["sugarcane"] >= cane_thr) & (label_of.loc[p["path"]].to_numpy() != UNDECIDED))
+        probs = cal.softmax(p["logits"], t)
+        return cal.threshold_for_risk(probs.max(1), probs.argmax(1) == p["labels"], risk)[0]
+
+    familiar_thr, shifted_thr = limit(both, TARGET_RISK), limit(preds["calibration"], SHIFTED_RISK)
+    conf_thr = max(familiar_thr, shifted_thr)
+
+    def at_limit(p: dict) -> tuple[float, float]:
+        """Share of supported photos answered with confidence, and how many of those answers are wrong."""
+        probs = cal.softmax(p["logits"], t)
+        sure = probs.max(1) >= conf_thr
+        return float(sure.mean()), float((probs.argmax(1) != p["labels"])[sure].mean())
+
+    (val_cov, val_risk), (new_cov, new_risk) = at_limit(val), at_limit(new)
+    op = {"target_risk": TARGET_RISK, "shifted_risk": SHIFTED_RISK, "confidence_threshold": conf_thr,
+          "threshold_validation": familiar_thr, "threshold_calibration_source": shifted_thr,
+          "val_coverage": val_cov, "val_selective_risk": val_risk,
+          "calibration_coverage": new_cov, "calibration_selective_risk": new_risk,
+          "sugarcane_threshold": cane_thr, "max_sugarcane_lost": MAX_LOST}
+
+    train = pick(preds["train"], preds["train"]["labels"] >= 0)
     stats = ood.fit(train["features"], train["labels"], len(classes))
-    id_val = ood.score(val["features"], stats)
-    ood_thr = ood.threshold_at_tpr(id_val, OOD_TPR)
-    np.savez_compressed(run_dir / "ood_stats.npz", **stats)
+    clean = pick(preds["validation"], preds["validation"]["labels"] >= 0)
+    old_thr = ood.threshold_at_tpr(ood.score(clean["features"], stats), 0.95)  # exactly the former rule
 
     result = {
         "arch": args.arch, "run": run_dir.name, "best_epoch": epoch, "classes": classes,
         "pilot": meta.get("pilot", False),
         "temperature": t,
-        "operating_point": {"target_risk": TARGET_RISK, "confidence_threshold": conf_thr,
-                            "val_coverage": cov, "val_selective_risk": risk,
-                            "ood_threshold": ood_thr, "ood_val_tpr": OOD_TPR},
+        "operating_point": op,
         "params_millions": sum(p.numel() for p in model.parameters()) / 1e6,
         "checkpoint_mb": (run_dir / "best.pt").stat().st_size / 1e6,
         f"latency_ms_{dev.type}_bs1": latency_ms(model, size, dev),
@@ -133,33 +197,39 @@ def main() -> None:
     for name, p in preds.items():
         if not (p["labels"] >= 0).any():
             continue
+        p = pick(p, p["labels"] >= 0)
         m = metrics(p, classes, t)
         # selective prediction at the frozen validation operating point
-        keep = p["labels"] >= 0
-        probs = cal.softmax(p["logits"][keep], t)
-        ok_ood = ood.score(p["features"][keep], stats) <= ood_thr
-        accepted = (probs.max(1) >= conf_thr) & ok_ood
-        correct = probs.argmax(1) == p["labels"][keep]
+        o = outcomes(p, t, op)
+        accepted = o >= 0
         m["selective"] = {"coverage": float(accepted.mean()),
-                          "accuracy_on_accepted": float(correct[accepted].mean()) if accepted.any() else None,
-                          "ood_pass_rate": float(ok_ood.mean())}
+                          "accuracy_on_accepted": float((o == p["labels"])[accepted].mean()) if accepted.any() else None,
+                          "sugarcane_pass_rate": float((o != -2).mean()),
+                          "old_gate_pass_rate": float((ood.score(p["features"], stats) <= old_thr).mean())}
+        if name in ("test", "external"):
+            m["by_source"] = {s: metrics(pick(p, p["source"] == s), classes, t) | {"outcomes": rates(o[p["source"] == s])}
+                              for s in sorted(set(p["source"]))}
         result["splits"][name] = m
         print(f"{name}: acc={m['accuracy']:.4f} macroF1={m['macro_f1']:.4f} ECE {m['ece_raw']:.3f}->{m['ece_calibrated']:.3f} "
               f"coverage={m['selective']['coverage']:.3f}")
-    # OOD probes = rows whose label is outside the supported taxonomy (other datasets / unsupported
-    # sugarcane conditions). Every one of them should be rejected.
-    result["ood_probes"] = {}
-    for name, p in preds.items():
-        probe = p["labels"] < 0
-        if probe.any():
-            s = ood.score(p["features"][probe], stats)
-            conf = cal.softmax(p["logits"][probe], t).max(1)
-            result["ood_probes"][name] = {
-                "n": int(probe.sum()), "auroc_vs_val": ood.auroc(id_val, s),
-                "rejected_by_ood_gate": float((s > ood_thr).mean()),
-                "rejected_overall": float(((s > ood_thr) | (conf < conf_thr)).mean()),
-            }
-            print(f"OOD probe {name}: {result['ood_probes'][name]}")
+    # Photos without a correct disease answer. Not sugarcane should be refused; sugarcane with an unfamiliar
+    # condition should be called sugarcane but uncertain. "reliable" is the harmful outcome for both.
+    cane = both["sugarcane"][both["labels"] != FOREIGN]
+    for key, code in (("not_sugarcane", FOREIGN), ("unfamiliar_condition", UNFAMILIAR)):
+        result[key] = {}
+        for name, p in preds.items():
+            q = pick(p, p["labels"] == code)
+            if name in ("train", "validation", "validation_field") or not len(q["labels"]):
+                continue
+            o = outcomes(q, t, op)
+            r = rates(o) | {"old_gate_refused": float((ood.score(q["features"], stats) > old_thr).mean())}
+            if code == FOREIGN:
+                r["auroc_vs_validation_sugarcane"] = 1 - ood.auroc(cane, q["sugarcane"])
+            print(f"{key} {name}: {r}")
+            if code == UNFAMILIAR:
+                names = label_of.loc[q["path"]].to_numpy()
+                r["by_condition"] = {c.removeprefix("unsupported__"): rates(o[names == c]) for c in sorted(set(names))}
+            result[key][name] = r
     (run_dir / "eval.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(f"wrote {run_dir / 'eval.json'}")
 

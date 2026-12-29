@@ -28,7 +28,7 @@ def main() -> None:
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--n", type=int, default=600)
     args = ap.parse_args()
-    for d in yaml.safe_load((ROOT / "ml/configs/datasets.yaml").read_text())["datasets"]:
+    for d in yaml.safe_load((ROOT / "ml/configs/datasets.yaml").read_text(encoding="utf-8"))["datasets"]:
         if d["provider"] != "torchvision" or (args.only and d["key"] not in args.only):
             continue
         base = RAW / d["folder"]

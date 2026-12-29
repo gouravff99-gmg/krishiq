@@ -133,7 +133,7 @@ def main() -> int:
     ap.add_argument("--only", nargs="*", help="dataset keys to download")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    manifest = yaml.safe_load(MANIFEST.read_text())["datasets"]
+    manifest = yaml.safe_load(MANIFEST.read_text(encoding="utf-8"))["datasets"]
     failed = False
     for ds in manifest:
         if ds["role"] == "skip" or ds["provider"] not in ("huggingface", "mendeley") or (args.only and ds["key"] not in args.only):

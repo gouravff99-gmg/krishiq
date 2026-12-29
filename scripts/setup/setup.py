@@ -67,8 +67,9 @@ def main() -> int:
     else:
         run([str(PY), "-m", "pip", "install", *reqs])
 
-    if shutil.which("npm"):
-        run(["npm", "install"], cwd=ROOT / "frontend")
+    npm = shutil.which("npm")  # resolves npm.cmd on Windows, which subprocess cannot find by bare name
+    if npm:
+        run([npm, "install"], cwd=ROOT / "frontend")
     else:
         print("npm not found: install Node.js 20+ to run the frontend.")
     for f in (ROOT / ".env.example", ROOT / "frontend" / ".env.example"):

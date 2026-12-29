@@ -91,4 +91,13 @@ def test_degraded_health_without_model(monkeypatch, tmp_path):
     with TestClient(app) as c:
         h = c.get("/api/v1/health").json()
         assert h["status"] == "degraded" and str(tmp_path) not in str(h)
+        assert "missing" in h["detail"]
         assert post(c, image_bytes()).status_code == 503
+
+
+def test_load_failures_are_told_apart():
+    from app.services.model_service import load_failure
+
+    causes = [ModuleNotFoundError("No module named 'cv2'"), FileNotFoundError("C:/secret/bundle.json"), RuntimeError("bad C:/secret")]
+    texts = [load_failure(c) for c in causes]
+    assert len(set(texts)) == 3 and not any("secret" in t for t in texts)

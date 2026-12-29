@@ -64,7 +64,7 @@ def latency(path: Path, size: int, runs: int = 30) -> float:
 
 
 def main() -> None:
-    b = json.loads((MODELS / "best_model" / "bundle.json").read_text())
+    b = json.loads((MODELS / "best_model" / "bundle.json").read_text(encoding="utf-8"))
     classes, size = b["classes"], b["img_size"]
     model = build_model(b["arch"], len(classes), size, pretrained=False)
     model.load_state_dict(torch.load(MODELS / "best_model" / "model.pt", map_location="cpu", weights_only=True))
@@ -135,7 +135,7 @@ the target phone.
   `ai-edge-torch` conversion that must be re-validated with this same script's acceptance rule.
 * Ship the variant marked ACCEPTED with the smallest size; never ship a REJECTED one.
 """
-    (REPORTS / "deployment" / "onnx_report.md").write_text(md)
+    (REPORTS / "deployment" / "onnx_report.md").write_text(md, encoding="utf-8")
     print(md)
 
 

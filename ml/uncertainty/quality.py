@@ -7,10 +7,10 @@ import cv2
 import numpy as np
 
 MIN_SIDE = 160
-# Blur threshold is on var(Laplacian) of a 512px-long-side grayscale copy. It is set well below the
+# Blur threshold is on var(Laplacian) of a 512px-long-side grayscale copy. It is set just below the
 # 1st percentile of the curated training images (see reports/dataset/data_quality_report.md) so
 # that only clearly defocused / motion-smeared photos are rejected.
-BLUR_MIN = 25.0
+BLUR_MIN = 6.0  # 1st percentile is 6.4; the former 25 rejected 11% of the expert-labelled photos (20% of brown spot)
 DARK_MAX_MEAN, BRIGHT_MIN_MEAN = 25.0, 235.0
 CLIP_FRACTION = 0.5
 

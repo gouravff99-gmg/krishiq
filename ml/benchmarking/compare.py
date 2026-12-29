@@ -2,9 +2,10 @@
 
     python -m ml.benchmarking.compare
 
-Selection rule (decided before seeing test results): highest validation macro-F1; if two models
-are within 0.005, the lower validation AURC (better abstention ranking) wins. Internal and external
-test numbers are reported, never used to choose.
+Selection rule (fixed before any V1 model was trained): among models whose FP32 weights fit the edge size
+budget, the highest validation macro-F1 wins; within 0.005 the lower validation AURC (better abstention
+ranking) wins. A model over the budget is chosen only if it leads by more than 0.02 validation macro-F1.
+Internal and external test numbers are reported, never used to choose.
 """
 from __future__ import annotations
 
@@ -23,7 +24,9 @@ import torch  # noqa: E402
 from ml.paths import EXPERIMENTS, MODELS, PROCESSED, REPORTS  # noqa: E402
 from ml.uncertainty import calibration as cal  # noqa: E402
 
-ARCHS = ["convnext", "dinov2", "efficientnet"]
+ARCHS = ["mobilenetv3", "efficientnet_b0", "convnext"]
+EDGE_MB = 30.0   # size target of the phone app
+EDGE_LEAD = 0.02  # validation macro-F1 an oversized model must gain to be worth shipping
 OUT = REPORTS / "evaluation"
 
 
@@ -32,14 +35,24 @@ def load() -> dict:
     for a in ARCHS:
         latest = EXPERIMENTS / a / "LATEST"
         if latest.exists():
-            run = EXPERIMENTS / a / "runs" / latest.read_text().strip()
+            run = EXPERIMENTS / a / "runs" / latest.read_text(encoding="utf-8").strip()
             if (run / "eval.json").exists():
-                res[a] = {"eval": json.loads((run / "eval.json").read_text()),
-                          "history": json.loads((run / "history.json").read_text()), "dir": run}
+                res[a] = {"eval": json.loads((run / "eval.json").read_text(encoding="utf-8")),
+                          "history": json.loads((run / "history.json").read_text(encoding="utf-8")), "dir": run}
     return res
 
 
 def select(res: dict) -> str:
+    small = {a: r for a, r in res.items() if r["eval"]["params_millions"] * 4 <= EDGE_MB}
+    best = _best(res)
+    if not small or best in small:
+        return best
+    edge = _best(small)
+    f1 = {a: res[a]["eval"]["splits"]["validation"]["macro_f1"] for a in (best, edge)}
+    return best if f1[best] - f1[edge] > EDGE_LEAD else edge
+
+
+def _best(res: dict) -> str:
     def key(a):
         v = res[a]["eval"]["splits"]["validation"]
         return v["macro_f1"], -v["aurc"]
@@ -158,7 +171,7 @@ def export_bundle(best: str, r: dict) -> None:
                     for s, m in e["splits"].items()},
         "external_validated": "external" in e["splits"],
     }
-    (dst / "bundle.json").write_text(json.dumps(bundle, indent=2))
+    (dst / "bundle.json").write_text(json.dumps(bundle, indent=2), encoding="utf-8")
     shutil.copy(r["dir"] / "eval.json", MODELS / "model_reports" / f"{best}_eval.json")
 
 
@@ -198,7 +211,8 @@ Generated {datetime.now():%Y-%m-%d %H:%M} by `python -m ml.benchmarking.compare`
 
 ## Selected model: **{best}**
 
-Rule (fixed before looking at test data): highest **validation** macro-F1, AURC as tie-break within 0.005.
+Rule (fixed before training): highest **validation** macro-F1 among models whose FP32 weights are ≤ {EDGE_MB:.0f} MB,
+AURC as tie-break within 0.005; a larger model wins only with a lead above {EDGE_LEAD} macro-F1.
 Internal-test and external-test results below were not used for selection.
 
 ## Classification quality
@@ -234,7 +248,7 @@ Internal-test and external-test results below were not used for selection.
 Figures: `confusion_matrix.png`, `confusion_matrix_external.png` (if external data exists),
 `training_curves.png`, `calibration_risk_coverage.png`. Per-class numbers: `classification_report.csv`.
 """
-    (OUT / "model_comparison.md").write_text(md)
+    (OUT / "model_comparison.md").write_text(md, encoding="utf-8")
     print(md)
 
 

@@ -1,6 +1,7 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { ServerStatus } from "../components/ServerStatus";
 import { ResultPanel } from "../components/ResultPanel";
 import { DiagnosePage } from "../pages/DiagnosePage";
 import { api } from "../services/api";
@@ -72,5 +73,20 @@ describe("DiagnosePage upload flow", () => {
     await user.upload(screen.getByTestId("file-input"), jpeg());
     await user.click(screen.getByRole("button", { name: "Analyse photo" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Cannot reach the KRISHIK server.");
+  });
+});
+
+describe("ServerStatus", () => {
+  it("recovers on its own once the backend comes up", async () => {
+    vi.useFakeTimers();
+    vi.spyOn(api, "health")
+      .mockRejectedValueOnce(new Error("down"))
+      .mockResolvedValue({ status: "ok", model_loaded: true, detail: null });
+    render(<ServerStatus />);
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(screen.getByRole("status")).toHaveTextContent("Server offline");
+    await act(() => vi.advanceTimersByTimeAsync(10_000));
+    expect(screen.getByRole("status")).toHaveTextContent("Model ready");
+    vi.useRealTimers();
   });
 });

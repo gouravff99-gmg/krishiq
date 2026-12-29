@@ -14,7 +14,7 @@ def health() -> HealthResponse:
         return HealthResponse(status="ok", model_loaded=True)
     # report the failure class only, never paths or stack traces
     return HealthResponse(status="degraded", model_loaded=False,
-                          detail="Model bundle not available. Train and export a model (see README).")
+                          detail=service.error)
 
 
 @router.get("/model-info", response_model=ModelInfoResponse)

@@ -1,4 +1,7 @@
-"""Model factory for the three benchmarked architectures (all via timm, ImageNet-pretrained)."""
+"""Model factory (all via timm, ImageNet-pretrained).
+
+The V1 edge benchmark is mobilenetv3 / efficientnet_b0 / convnext; efficientnet (B3) and dinov2 remain usable.
+"""
 from __future__ import annotations
 
 import timm
@@ -7,6 +10,8 @@ from torch import nn
 
 # timm weight tags. DINOv2 uses ViT-S/14: ViT-B/14 does not fit fine-tuning in 8 GB unified memory.
 ARCHS = {
+    "mobilenetv3": "mobilenetv3_large_100.ra_in1k",
+    "efficientnet_b0": "efficientnet_b0.ra_in1k",
     "convnext": "convnext_tiny.fb_in22k_ft_in1k",
     "efficientnet": "efficientnet_b3.ra2_in1k",
     "dinov2": "vit_small_patch14_dinov2.lvd142m",
@@ -60,8 +65,10 @@ def logits_and_features(model: nn.Module, x: torch.Tensor) -> tuple[torch.Tensor
 def gradcam_target_layers(model: nn.Module, arch: str) -> list[nn.Module]:
     if arch == "convnext":
         return [model.stages[-1]]
-    if arch == "efficientnet":
-        return [model.conv_head]
+    if arch in ("efficientnet", "efficientnet_b0"):
+        return [model.bn2]  # last spatial map (norm + activation), right before pooling
+    if arch == "mobilenetv3":
+        return [model.blocks[-1]]  # conv_head sits after pooling here, so it has no spatial map
     if arch == "dinov2":
         return [model.blocks[-1].norm1]
     raise ValueError(arch)

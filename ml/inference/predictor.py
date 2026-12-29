@@ -60,7 +60,7 @@ def png_b64(rgb: np.ndarray) -> str:
 
 class Predictor:
     def __init__(self, bundle_dir: Path, dev: str = "cpu"):
-        self.cfg = json.loads((bundle_dir / "bundle.json").read_text())
+        self.cfg = json.loads((bundle_dir / "bundle.json").read_text(encoding="utf-8"))
         self.classes: list[str] = self.cfg["classes"]
         self.arch: str = self.cfg["arch"]
         self.size: int = self.cfg["img_size"]

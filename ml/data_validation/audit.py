@@ -82,7 +82,7 @@ def flags(r: pd.Series) -> str:
 
 
 def main() -> None:
-    manifest = {d["folder"]: d for d in yaml.safe_load((ROOT / "ml/configs/datasets.yaml").read_text())["datasets"]}
+    manifest = {d["folder"]: d for d in yaml.safe_load((ROOT / "ml/configs/datasets.yaml").read_text(encoding="utf-8"))["datasets"]}
     jobs = []
     for src in sorted(RAW.iterdir()):
         ext = src / "extracted"

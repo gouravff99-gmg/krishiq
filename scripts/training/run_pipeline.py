@@ -25,7 +25,7 @@ def step(*args: str) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", choices=["data", "train", "onnx", "all"], default="all")
-    ap.add_argument("--archs", nargs="*", default=["convnext", "efficientnet", "dinov2"])
+    ap.add_argument("--archs", nargs="*", default=["mobilenetv3", "efficientnet_b0", "convnext"])
     ap.add_argument("--pilot", action="store_true", help="2 epochs x 30 batches per arch; NOT a final result")
     a = ap.parse_args()
     if a.stage in ("data", "all"):

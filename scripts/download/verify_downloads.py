@@ -16,7 +16,7 @@ from download_datasets import RAW, sha256  # noqa: E402
 def main() -> int:
     bad = 0
     for src in sorted(RAW.glob("*/SOURCE.json")):
-        meta = json.loads(src.read_text())
+        meta = json.loads(src.read_text(encoding="utf-8"))
         for f in meta["files"]:
             p = src.parent / "archives" / f["filename"]
             if not p.exists() and f.get("status") == "MANUAL_DOWNLOAD_REQUIRED":

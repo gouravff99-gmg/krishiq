@@ -17,7 +17,7 @@ MEAN = (0.485, 0.456, 0.406)
 STD = (0.229, 0.224, 0.225)
 
 
-def train_transform(size: int) -> A.Compose:
+def train_transform(size: int, seed: int | None = None) -> A.Compose:
     return A.Compose(
         [
             A.RandomResizedCrop(size=(size, size), scale=(0.5, 1.0), ratio=(0.6, 1.67)),
@@ -32,7 +32,8 @@ def train_transform(size: int) -> A.Compose:
             A.ImageCompression(quality_range=(55, 95), p=0.3),
             A.Normalize(MEAN, STD),
             ToTensorV2(),
-        ]
+        ],
+        seed=seed,
     )
 
 

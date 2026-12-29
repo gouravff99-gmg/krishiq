@@ -26,7 +26,7 @@ def main() -> None:
     inv = pd.read_csv(METADATA / "inventory.csv")
     dup = pd.read_csv(OUT / "duplicate_report.csv") if (OUT / "duplicate_report.csv").exists() else pd.DataFrame()
     splits = pd.read_csv(PROCESSED / "splits.csv")
-    log = json.loads((METADATA / "split_log.json").read_text())
+    log = json.loads((METADATA / "split_log.json").read_text(encoding="utf-8"))
     ok = inv[inv.readable.astype(bool)]
 
     flagged = inv[inv["flags"].fillna("") != ""][["path", "source", "original_label", "flags", "blur", "brightness", "width", "height"]]
@@ -88,7 +88,7 @@ groups that are kept inside one split (see `ml/duplicate_detection/find_duplicat
 * Images excluded by the class mapping (ambiguous labels, e.g. unspecified "Rust"): {log.get('excluded_by_mapping', 0)}.
 * Missing labels (file not inside a class folder): {int((inv.original_label.fillna('') == '').sum())}.
 """
-    (OUT / "data_quality_report.md").write_text(q)
+    (OUT / "data_quality_report.md").write_text(q, encoding="utf-8")
 
     ct = pd.crosstab(splits.label, splits.split)
     order = [c for c in ["train", "validation", "test", "external"] if c in ct.columns] + [c for c in ct.columns if c.startswith("ood_")]
@@ -114,7 +114,7 @@ Dataset version **{log['version']}** (`dataset/processed/VERSION`). Built by `py
 
 ![class distribution](class_distribution.png)
 """
-    (OUT / "dataset_summary.md").write_text(s)
+    (OUT / "dataset_summary.md").write_text(s, encoding="utf-8")
 
     fig, ax = plt.subplots(figsize=(10, 5))
     sup.sort_values("train").plot.barh(stacked=True, ax=ax, color=["#285c35", "#8fbf7f", "#c9ddc1"][: len(sup.columns)])

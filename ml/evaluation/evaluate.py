@@ -15,7 +15,7 @@ import time
 import numpy as np
 import pandas as pd
 import torch
-from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score, precision_score, recall_score
 from torch.utils.data import DataLoader
 
 from ml.data_preprocessing.dataset import ManifestDataset
@@ -30,7 +30,7 @@ OOD_TPR = 0.95      # 95% of in-distribution validation images must pass the OOD
 
 
 def load_run(arch: str, run: str | None):
-    run = run or (EXPERIMENTS / arch / "LATEST").read_text().strip()
+    run = run or (EXPERIMENTS / arch / "LATEST").read_text(encoding="utf-8").strip()
     ckpt = torch.load(EXPERIMENTS / arch / "runs" / run / "best.pt", map_location="cpu", weights_only=True)
     meta = ckpt["meta"]
     model = build_model(arch, len(meta["classes"]), meta["img_size"], pretrained=False)
@@ -40,7 +40,7 @@ def load_run(arch: str, run: str | None):
 
 @torch.no_grad()
 def infer(model, df: pd.DataFrame, classes, size: int, dev) -> dict:
-    loader = DataLoader(ManifestDataset(df, classes, eval_transform(size)), 32, num_workers=4)
+    loader = DataLoader(ManifestDataset(df, classes, eval_transform(size)), 32, num_workers=0)
     L, F, Y = [], [], []
     for x, y in loader:
         logit, feat = logits_and_features(model, x.to(dev))
@@ -60,6 +60,8 @@ def metrics(p: dict, classes: list[str], t: float) -> dict:
         "n": int(len(y)),
         "accuracy": float(accuracy_score(y, pred)),
         "macro_f1": float(f1_score(y, pred, average="macro", labels=present)),
+        "macro_precision": float(precision_score(y, pred, average="macro", labels=present, zero_division=0)),
+        "macro_recall": float(recall_score(y, pred, average="macro", labels=present, zero_division=0)),
         "weighted_f1": float(f1_score(y, pred, average="weighted", labels=present)),
         "ece_raw": cal.ece(cal.softmax(logits), y),
         "ece_calibrated": cal.ece(probs, y),
@@ -158,7 +160,7 @@ def main() -> None:
                 "rejected_overall": float(((s > ood_thr) | (conf < conf_thr)).mean()),
             }
             print(f"OOD probe {name}: {result['ood_probes'][name]}")
-    (run_dir / "eval.json").write_text(json.dumps(result, indent=2))
+    (run_dir / "eval.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(f"wrote {run_dir / 'eval.json'}")
 
 

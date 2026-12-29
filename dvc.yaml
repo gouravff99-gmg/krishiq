@@ -14,7 +14,7 @@ stages:
     deps: [dataset/metadata/inventory.csv, dataset/metadata/class_mapping.json, ml/data_preprocessing/build_splits.py]
     outs: [dataset/processed, dataset/external_test]
   train:
-    foreach: [convnext, efficientnet, dinov2]
+    foreach: [mobilenetv3, efficientnet_b0, convnext]
     do:
       cmd: python -m ml.training.train --arch ${item} && python -m ml.evaluation.evaluate --arch ${item}
       deps: [dataset/processed, ml/configs/train.yaml, ml/training, ml/evaluation]

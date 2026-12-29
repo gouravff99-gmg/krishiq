@@ -8,6 +8,7 @@ Originals in archives/ are never modified.
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -35,14 +36,20 @@ def extract_zip(archive: Path, out: Path) -> None:
         z.extractall(out)
 
 
+def bsdtar() -> str | None:
+    """libarchive's tar reads RAR; Windows 10+ ships it as System32\\tar.exe (Git Bash's `tar` is GNU tar)."""
+    win = Path(os.environ.get("SystemRoot", "C:/Windows")) / "System32" / "tar.exe"
+    return shutil.which("bsdtar") or (str(win) if win.exists() else None)
+
+
 def extract_with_bsdtar(archive: Path, out: Path) -> None:
-    listing = subprocess.run(["bsdtar", "-tf", str(archive)], check=True, capture_output=True, text=True).stdout
+    listing = subprocess.run([bsdtar(), "-tf", str(archive)], check=True, capture_output=True, text=True).stdout
     for name in listing.splitlines():
         if not safe_member(name):
             raise ValueError(f"unsafe path in {archive.name}: {name}")
     out.mkdir(parents=True, exist_ok=True)
     # -P is NOT passed, so bsdtar additionally strips absolute paths / '..'
-    subprocess.run(["bsdtar", "-xf", str(archive), "-C", str(out)], check=True)
+    subprocess.run([bsdtar(), "-xf", str(archive), "-C", str(out)], check=True)
 
 
 def extract_parquet(archive: Path, out: Path) -> None:
@@ -71,7 +78,7 @@ EXTRACTORS = {".zip": extract_zip, ".rar": extract_with_bsdtar, ".parquet": extr
 
 
 def main() -> int:
-    if not shutil.which("bsdtar"):
+    if not bsdtar():
         print("warning: bsdtar not found; RAR archives will be skipped")
     summary = {}
     for src in sorted(p for p in RAW.iterdir() if (p / "archives").is_dir()):
@@ -89,7 +96,7 @@ def main() -> int:
         n = sum(1 for p in out_root.rglob("*") if p.suffix.lower() in IMG and "__MACOSX" not in p.parts)
         summary[src.name] = n
         print(f"{src.name}: {n} image files")
-    (RAW.parent / "metadata" / "raw_file_counts.json").write_text(json.dumps(summary, indent=2))
+    (RAW.parent / "metadata" / "raw_file_counts.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     return 0
 
 

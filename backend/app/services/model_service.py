@@ -13,6 +13,17 @@ from app.schemas.prediction import (
 
 log = logging.getLogger("krishik.model")
 
+
+def load_failure(e: Exception) -> str:
+    """User-safe reason (no paths or stack traces); the full error goes to the server log only."""
+    if isinstance(e, ImportError):
+        return "Python packages needed by the model are not installed. Run scripts/setup/setup.py."
+    if isinstance(e, FileNotFoundError):
+        return "Model files are missing. Train and export a model (see README)."
+    if isinstance(e, MemoryError):
+        return "Not enough memory to load the model."
+    return "The model files are invalid or do not match this version of KRISHIK. See the server log."
+
 DISCLAIMER = ("KRISHIK is a decision-support tool, not a replacement for an agronomist. It recognises only the "
               "listed conditions and has been evaluated on public datasets, not yet in Karnataka field trials.")
 
@@ -36,15 +47,16 @@ class ModelService:
         try:
             from ml.inference.predictor import Predictor
 
+            self.error = None
             self.predictor = Predictor(settings.model_dir, settings.device)
-            self.bundle = json.loads((settings.model_dir / "bundle.json").read_text())
+            self.bundle = json.loads((settings.model_dir / "bundle.json").read_text(encoding="utf-8"))
             missing = [c for c in self.predictor.classes if c not in DISEASES]
             if missing:
                 raise RuntimeError(f"no guidance text for classes: {missing}")
             log.info("model loaded: %s", self.bundle["model_version"])
         except Exception as e:  # keep the API up so /health can report why
-            self.predictor, self.error = None, f"{type(e).__name__}: {e}"
-            log.error("model not loaded: %s", self.error)
+            self.predictor, self.error = None, load_failure(e)
+            log.error("model not loaded: %s: %s", type(e).__name__, e)
 
     @property
     def ready(self) -> bool:

@@ -36,7 +36,7 @@ UNSUPPORTED_PREFIX = "unsupported__"
 
 
 def load_mapping() -> dict[tuple[str, str], dict]:
-    m = json.loads((METADATA / "class_mapping.json").read_text())
+    m = json.loads((METADATA / "class_mapping.json").read_text(encoding="utf-8"))
     return {(r["source"], r["original"]): r for r in m["mappings"]}
 
 
@@ -94,7 +94,7 @@ def _resize_copy(job: tuple[str, str]) -> bool:
 
 
 def main() -> None:
-    manifest = yaml.safe_load((ROOT / "ml/configs/datasets.yaml").read_text())["datasets"]
+    manifest = yaml.safe_load((ROOT / "ml/configs/datasets.yaml").read_text(encoding="utf-8"))["datasets"]
     roles = {d["key"]: d["role"] for d in manifest}
     inv = pd.read_csv(METADATA / "inventory.csv")
     inv = inv[inv.readable.astype(bool)].copy()
@@ -157,9 +157,9 @@ def main() -> None:
     PROCESSED.mkdir(parents=True, exist_ok=True)
     splits.to_csv(PROCESSED / "splits.csv", index=False)
     classes = sorted(splits[splits.split == "train"].label.unique())
-    (PROCESSED / "classes.json").write_text(json.dumps(classes, indent=2))
+    (PROCESSED / "classes.json").write_text(json.dumps(classes, indent=2), encoding="utf-8")
     digest = hashlib.sha256(splits[["path", "label", "split"]].to_csv(index=False).encode()).hexdigest()[:12]
-    (PROCESSED / "VERSION").write_text(f"{date.today()}-{digest}\n")
+    (PROCESSED / "VERSION").write_text(f"{date.today()}-{digest}\n", encoding="utf-8")
 
     # leakage self-check: no duplicate group in more than one of train/validation/test
     inner = splits[splits.split.isin(["train", "validation", "test"])]
@@ -168,8 +168,8 @@ def main() -> None:
 
     log["final_counts"] = splits.groupby("split").size().to_dict()
     log["classes"] = classes
-    log["version"] = (PROCESSED / "VERSION").read_text().strip()
-    (METADATA / "split_log.json").write_text(json.dumps(log, indent=2, default=int))
+    log["version"] = (PROCESSED / "VERSION").read_text(encoding="utf-8").strip()
+    (METADATA / "split_log.json").write_text(json.dumps(log, indent=2, default=int), encoding="utf-8")
     print(json.dumps(log, indent=2, default=int))
     print(pd.crosstab(splits.label, splits.split).to_string())
 

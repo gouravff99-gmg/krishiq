@@ -67,7 +67,7 @@ def load_env_file() -> dict[str, str]:
     f = ROOT / ".env"
     if not f.exists():
         return {}
-    pairs = (l.split("=", 1) for l in f.read_text().splitlines() if "=" in l and not l.lstrip().startswith("#"))
+    pairs = (l.split("=", 1) for l in f.read_text(encoding="utf-8").splitlines() if "=" in l and not l.lstrip().startswith("#"))
     return {k.strip(): v.strip() for k, v in pairs if k.strip() not in os.environ}
 
 

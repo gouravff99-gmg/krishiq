@@ -68,7 +68,7 @@ export function DiagnosePage() {
             )}
             {state.phase === "error" && (
               <div role="alert" className="rounded-lg bg-alert-100 p-4 text-sm text-alert-700">
-                <p className="font-semibold">Analysis failed</p>
+                <p className="font-semibold">{state.title}</p>
                 <p className="mt-1">{state.message}</p>
               </div>
             )}

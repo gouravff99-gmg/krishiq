@@ -63,6 +63,23 @@ describe("DiagnosePage upload flow", () => {
     expect(screen.getByRole("button", { name: "Analyse photo" })).toBeDisabled();
   });
 
+  it.each([
+    ["network", undefined, "Server unavailable"],
+    ["http", 503, "Model not loaded"],
+    ["http", 415, "Invalid image"],
+    ["http", 500, "Analysis failed"],
+  ] as const)("names the cause of a %s %s failure", async (kind, status, title) => {
+    globalThis.URL.createObjectURL = vi.fn(() => "blob:preview");
+    globalThis.URL.revokeObjectURL = vi.fn();
+    const { ApiError } = await import("../services/api");
+    vi.spyOn(api, "predict").mockRejectedValue(new ApiError("details", kind, status));
+    const user = userEvent.setup();
+    render(<DiagnosePage />);
+    await user.upload(screen.getByTestId("file-input"), jpeg());
+    await user.click(screen.getByRole("button", { name: "Analyse photo" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(title);
+  });
+
   it("shows a readable error when the server is unreachable", async () => {
     globalThis.URL.createObjectURL = vi.fn(() => "blob:preview");
     globalThis.URL.revokeObjectURL = vi.fn();
@@ -85,7 +102,7 @@ describe("ServerStatus", () => {
     render(<ServerStatus />);
     await act(() => vi.advanceTimersByTimeAsync(0));
     expect(screen.getByRole("status")).toHaveTextContent("Server offline");
-    await act(() => vi.advanceTimersByTimeAsync(10_000));
+    await act(() => vi.advanceTimersByTimeAsync(5_000));
     expect(screen.getByRole("status")).toHaveTextContent("Model ready");
     vi.useRealTimers();
   });

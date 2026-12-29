@@ -16,6 +16,7 @@ DISEASES: dict[str, dict] = {
         "summary": "No disease pattern from the supported list was detected on this leaf.",
         "steps": ["Keep monitoring the field weekly, especially after rain or humid spells.",
                   "Photograph several leaves from different plants; one healthy leaf does not clear a whole field."],
+        "sources": [],
     },
     "dried_leaf": {
         "name": "Dried / senescent leaf",
@@ -24,15 +25,18 @@ DISEASES: dict[str, dict] = {
         "steps": ["Check whether drying is limited to old lower leaves (often normal) or affects young upper leaves (investigate).",
                   "Check irrigation and soil moisture.",
                   "If young leaves are drying, photograph a younger leaf showing early symptoms and analyse again."],
+        "sources": [],
     },
     "mosaic": {
         "name": "Mosaic (viral)",
         "view": "Leaf",
         "summary": "Mottled pattern of light and dark green patches on the leaf blade, typical of sugarcane mosaic viruses spread by aphids and infected setts.",
-        "steps": ["Use healthy, certified seed cane; do not take setts from affected clumps.",
+        "steps": ["Prefer resistant varieties; they are the most effective control.",
+                  "Use healthy, certified seed cane; do not take setts from affected clumps.",
                   "Rogue out clearly infected clumps early.",
                   "Control weed hosts and monitor aphid populations.",
                   CONFIRM],
+        "sources": ["Palm Beach County Extension (UF/IFAS SC009): https://discover.pbc.gov/coextension/agriculture/SugarCane/Diseases.aspx", "LSU AgCenter: https://www.lsuagcenter.com/portals/communications/publications/management_guides/plant_disease_guide/field-crops-sugarcane"],
     },
     "yellow_leaf": {
         "name": "Yellow leaf disease",
@@ -42,6 +46,7 @@ DISEASES: dict[str, dict] = {
                   "Avoid ratooning heavily affected fields.",
                   "Nutrient deficiency and water stress also cause yellowing - check those first.",
                   CONFIRM],
+        "sources": ["TNAU Agritech Portal: https://agritech.tnau.ac.in/crop_protection/sugarcane_diseases/sugarcane_d1.html"],
     },
     "red_rot": {
         "name": "Red rot",
@@ -52,14 +57,17 @@ DISEASES: dict[str, dict] = {
                   "Avoid water-logging and do not move water from affected to healthy fields.",
                   "Prefer red-rot resistant varieties recommended for your area.",
                   CONFIRM],
+        "sources": ["TNAU Agritech Portal: https://agritech.tnau.ac.in/crop_protection/sugarcane_diseases/sugarcane_d4.html"],
     },
     "brown_rust": {
         "name": "Brown rust",
         "view": "Leaf",
         "summary": "Small elongated reddish-brown pustules mostly on the underside of leaves (Puccinia melanocephala).",
         "steps": ["Check the leaf underside for powdery brown pustules that rub off on your finger.",
-                  "Avoid excess nitrogen; prefer tolerant varieties.",
+                  "Grow rust-resistant varieties recommended for your area.",
+                  "Remove badly affected leaves; fields that recently received mill mud are more prone to rust.",
                   CONFIRM],
+        "sources": ["Palm Beach County Extension (UF/IFAS): https://discover.pbc.gov/coextension/agriculture/SugarCane/Diseases.aspx", "TNAU Agritech Portal: https://agritech.tnau.ac.in/crop_protection/sugarcane_diseases/sugarcane_d3.html"],
     },
     "rust": {
         "name": "Rust (species not determined)",
@@ -68,14 +76,16 @@ DISEASES: dict[str, dict] = {
         "steps": ["Check the leaf underside for powdery pustules.",
                   "Ask an expert to identify the rust species; management depends on it.",
                   CONFIRM],
+        "sources": ["TNAU Agritech Portal: https://agritech.tnau.ac.in/crop_protection/sugarcane_diseases/sugarcane_d3.html"],
     },
     "brown_spot": {
         "name": "Brown spot",
         "view": "Leaf",
         "summary": "Small oval reddish-brown spots, often with a yellow halo, scattered on the leaf blade (fungal).",
-        "steps": ["Remove heavily spotted old leaves; improve field sanitation.",
-                  "Avoid nutrient stress, especially potassium deficiency.",
+        "steps": ["Watch the field closely in rainy, humid weather, which favours this disease.",
+                  "Choose resistant varieties for the next planting.",
                   CONFIRM],
+        "sources": ["Sugar Research Australia field guide: https://sugarresearch.com.au/wp-content/uploads/2026/02/Diseases-of-Australian-Sugarcane-Field-Guide.pdf"],
     },
     "banded_chlorosis": {
         "name": "Banded chlorosis",
@@ -84,6 +94,7 @@ DISEASES: dict[str, dict] = {
         "steps": ["Note recent cold nights; young leaves emerging later are usually normal.",
                   "No chemical treatment is normally needed; keep the crop well nourished.",
                   CONFIRM],
+        "sources": ["Texas Plant Disease Handbook: https://plantdiseasehandbook.tamu.edu/industry-specialty/sugar-crops/sugarcane/"],
     },
     "pokkah_boeng": {
         "name": "Pokkah boeng",
@@ -92,6 +103,7 @@ DISEASES: dict[str, dict] = {
         "steps": ["Inspect the spindle (top whorl) of several plants for twisting and knife-cut lesions.",
                   "Remove severely affected tops.",
                   CONFIRM],
+        "sources": ["TNAU Agritech Portal: https://agritech.tnau.ac.in/crop_protection/sugarcane_diseases/sugarcane_pokkah_boeng.html"],
     },
     "grassy_shoot": {
         "name": "Grassy shoot",
@@ -101,6 +113,7 @@ DISEASES: dict[str, dict] = {
                   "Rogue out affected clumps and never use them as seed.",
                   "Use healthy seed (e.g. heat-treated or tissue-culture).",
                   CONFIRM],
+        "sources": ["TNAU Agritech Portal: https://agritech.tnau.ac.in/crop_protection/sugarcane_diseases/sugarcane_d8.html"],
     },
     "smut": {
         "name": "Smut",
@@ -109,6 +122,7 @@ DISEASES: dict[str, dict] = {
         "steps": ["Cover the whip with a bag before cutting so spores do not spread, then destroy the clump.",
                   "Do not ratoon heavily affected fields; use healthy seed of resistant varieties.",
                   CONFIRM],
+        "sources": ["TNAU Agritech Portal: https://agritech.tnau.ac.in/crop_protection/sugarcane_diseases/sugarcane_d2.html"],
     },
     "sett_rot": {
         "name": "Sett rot (pineapple disease)",
@@ -117,6 +131,7 @@ DISEASES: dict[str, dict] = {
         "steps": ["Check germination gaps and dig up a sett: blackened inside with a pineapple-like smell supports sett rot.",
                   "Use healthy setts, avoid planting in water-logged soil.",
                   CONFIRM],
+        "sources": ["TNAU Agritech Portal: https://agritech.tnau.ac.in/crop_protection/sugarcane_diseases/sugarcane_d7.html"],
     },
 }
 

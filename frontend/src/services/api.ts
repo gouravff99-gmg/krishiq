@@ -14,6 +14,15 @@ export class ApiError extends Error {
   }
 }
 
+/** Heading for a failed analysis, so users can tell whose problem it is. */
+export function errorTitle(e: unknown): string {
+  if (!(e instanceof ApiError)) return "Analysis failed";
+  if (e.kind === "network") return "Server unavailable";
+  if (e.status === 503) return "Model not loaded";
+  if (e.status === 400 || e.status === 413 || e.status === 415) return "Invalid image";
+  return "Analysis failed";
+}
+
 async function request<S extends z.ZodTypeAny>(path: string, schema: S, init?: RequestInit): Promise<z.infer<S>> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
@@ -24,7 +33,7 @@ async function request<S extends z.ZodTypeAny>(path: string, schema: S, init?: R
     if (e instanceof DOMException && e.name === "AbortError") {
       throw new ApiError("The analysis took too long. Please try again.", "timeout");
     }
-    throw new ApiError("Cannot reach the KRISHIK server. Check that the backend is running.", "network");
+    throw new ApiError("Cannot reach the KRISHIK server. Check that the backend is running. If it was just started, wait a few seconds and try again.", "network");
   } finally {
     clearTimeout(timer);
   }

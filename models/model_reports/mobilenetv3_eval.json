@@ -1,0 +1,818 @@
+{
+  "arch": "mobilenetv3",
+  "run": "interim-epoch3",
+  "best_epoch": 3,
+  "classes": [
+    "banded_chlorosis",
+    "brown_rust",
+    "brown_spot",
+    "dried_leaf",
+    "grassy_shoot",
+    "healthy",
+    "mosaic",
+    "pokkah_boeng",
+    "sett_rot",
+    "smut",
+    "yellow_leaf"
+  ],
+  "pilot": false,
+  "temperature": 1.6693652977647098,
+  "operating_point": {
+    "target_risk": 0.02,
+    "confidence_threshold": 0.9533237218856812,
+    "val_coverage": 0.5836298932384342,
+    "val_selective_risk": 0.018292682926829267,
+    "ood_threshold": 5918.137255859373,
+    "ood_val_tpr": 0.95
+  },
+  "params_millions": 4.216123,
+  "checkpoint_mb": 17.053262,
+  "latency_ms_cpu_bs1": 84.27165999892168,
+  "splits": {
+    "test": {
+      "n": 757,
+      "accuracy": 0.9220607661822986,
+      "macro_f1": 0.9126466940625609,
+      "macro_precision": 0.9046577677383308,
+      "macro_recall": 0.9315392457728944,
+      "weighted_f1": 0.9221227054441162,
+      "ece_raw": 0.035266464342371795,
+      "ece_calibrated": 0.030947851693771917,
+      "nll_raw": 0.28487956523895264,
+      "nll_calibrated": 0.2675747871398926,
+      "aurc": 0.014977894483020662,
+      "labels_present": [
+        "banded_chlorosis",
+        "brown_rust",
+        "brown_spot",
+        "dried_leaf",
+        "grassy_shoot",
+        "healthy",
+        "mosaic",
+        "pokkah_boeng",
+        "sett_rot",
+        "smut",
+        "yellow_leaf"
+      ],
+      "confusion_matrix": [
+        [
+          55,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          27,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          5,
+          0,
+          223,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          31,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          37,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          49,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          2,
+          65,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          47,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          67,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          3,
+          0,
+          0,
+          37,
+          0
+        ],
+        [
+          19,
+          0,
+          0,
+          4,
+          3,
+          0,
+          0,
+          0,
+          0,
+          5,
+          60
+        ]
+      ],
+      "report": {
+        "banded_chlorosis": {
+          "precision": 0.6962025316455697,
+          "recall": 0.8870967741935484,
+          "f1-score": 0.7801418439716312,
+          "support": 62.0
+        },
+        "brown_rust": {
+          "precision": 0.9,
+          "recall": 0.9642857142857143,
+          "f1-score": 0.9310344827586207,
+          "support": 28.0
+        },
+        "brown_spot": {
+          "precision": 0.9955357142857143,
+          "recall": 0.9695652173913043,
+          "f1-score": 0.9823788546255506,
+          "support": 230.0
+        },
+        "dried_leaf": {
+          "precision": 0.8611111111111112,
+          "recall": 1.0,
+          "f1-score": 0.9253731343283582,
+          "support": 31.0
+        },
+        "grassy_shoot": {
+          "precision": 0.9024390243902439,
+          "recall": 1.0,
+          "f1-score": 0.9487179487179487,
+          "support": 37.0
+        },
+        "healthy": {
+          "precision": 0.9607843137254902,
+          "recall": 1.0,
+          "f1-score": 0.98,
+          "support": 49.0
+        },
+        "mosaic": {
+          "precision": 0.9558823529411765,
+          "recall": 0.9420289855072463,
+          "f1-score": 0.948905109489051,
+          "support": 69.0
+        },
+        "pokkah_boeng": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 47.0
+        },
+        "sett_rot": {
+          "precision": 1.0,
+          "recall": 0.9436619718309859,
+          "f1-score": 0.9710144927536232,
+          "support": 71.0
+        },
+        "smut": {
+          "precision": 0.7115384615384616,
+          "recall": 0.8809523809523809,
+          "f1-score": 0.7872340425531915,
+          "support": 42.0
+        },
+        "yellow_leaf": {
+          "precision": 0.967741935483871,
+          "recall": 0.6593406593406593,
+          "f1-score": 0.7843137254901961,
+          "support": 91.0
+        },
+        "accuracy": 0.9220607661822986,
+        "macro avg": {
+          "precision": 0.9046577677383308,
+          "recall": 0.9315392457728944,
+          "f1-score": 0.9126466940625609,
+          "support": 757.0
+        },
+        "weighted avg": {
+          "precision": 0.9331649997803977,
+          "recall": 0.9220607661822986,
+          "f1-score": 0.9221227054441162,
+          "support": 757.0
+        }
+      },
+      "selective": {
+        "coverage": 0.5640686922060766,
+        "accuracy_on_accepted": 0.990632318501171,
+        "ood_pass_rate": 0.9445178335535006
+      }
+    },
+    "train": {
+      "n": 3918,
+      "accuracy": 0.9361919346605411,
+      "macro_f1": 0.9249837954644883,
+      "macro_precision": 0.9048543901437757,
+      "macro_recall": 0.9553813813799962,
+      "weighted_f1": 0.937731812027262,
+      "ece_raw": 0.024120447486867175,
+      "ece_calibrated": 0.02111917229073579,
+      "nll_raw": 0.17669528722763062,
+      "nll_calibrated": 0.1804121732711792,
+      "aurc": 0.006952256251560801,
+      "labels_present": [
+        "banded_chlorosis",
+        "brown_rust",
+        "brown_spot",
+        "dried_leaf",
+        "grassy_shoot",
+        "healthy",
+        "mosaic",
+        "pokkah_boeng",
+        "sett_rot",
+        "smut",
+        "yellow_leaf"
+      ],
+      "confusion_matrix": [
+        [
+          261,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          119,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          8,
+          28,
+          894,
+          12,
+          0,
+          2,
+          6,
+          1,
+          0,
+          7,
+          11
+        ],
+        [
+          5,
+          0,
+          0,
+          202,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          252,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          279,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          5,
+          0,
+          0,
+          0,
+          8,
+          353,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          215,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          458,
+          16,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          121,
+          0
+        ],
+        [
+          56,
+          6,
+          0,
+          36,
+          1,
+          0,
+          0,
+          2,
+          0,
+          12,
+          514
+        ]
+      ],
+      "report": {
+        "banded_chlorosis": {
+          "precision": 0.7699115044247787,
+          "recall": 0.9849056603773585,
+          "f1-score": 0.8642384105960265,
+          "support": 265.0
+        },
+        "brown_rust": {
+          "precision": 0.7345679012345679,
+          "recall": 0.9083969465648855,
+          "f1-score": 0.8122866894197952,
+          "support": 131.0
+        },
+        "brown_spot": {
+          "precision": 0.9988826815642458,
+          "recall": 0.9226006191950464,
+          "f1-score": 0.9592274678111588,
+          "support": 969.0
+        },
+        "dried_leaf": {
+          "precision": 0.808,
+          "recall": 0.9758454106280193,
+          "f1-score": 0.8840262582056893,
+          "support": 207.0
+        },
+        "grassy_shoot": {
+          "precision": 0.9921259842519685,
+          "recall": 0.9921259842519685,
+          "f1-score": 0.9921259842519685,
+          "support": 254.0
+        },
+        "healthy": {
+          "precision": 0.9653979238754326,
+          "recall": 1.0,
+          "f1-score": 0.9823943661971831,
+          "support": 279.0
+        },
+        "mosaic": {
+          "precision": 0.9805555555555555,
+          "recall": 0.9413333333333334,
+          "f1-score": 0.9605442176870749,
+          "support": 375.0
+        },
+        "pokkah_boeng": {
+          "precision": 0.9862385321100917,
+          "recall": 1.0,
+          "f1-score": 0.9930715935334873,
+          "support": 215.0
+        },
+        "sett_rot": {
+          "precision": 1.0,
+          "recall": 0.9642105263157895,
+          "f1-score": 0.9817792068595927,
+          "support": 475.0
+        },
+        "smut": {
+          "precision": 0.7515527950310559,
+          "recall": 1.0,
+          "f1-score": 0.8581560283687943,
+          "support": 121.0
+        },
+        "yellow_leaf": {
+          "precision": 0.9661654135338346,
+          "recall": 0.8197767145135566,
+          "f1-score": 0.8869715271786023,
+          "support": 627.0
+        },
+        "accuracy": 0.9361919346605411,
+        "macro avg": {
+          "precision": 0.9048543901437757,
+          "recall": 0.9553813813799962,
+          "f1-score": 0.9249837954644883,
+          "support": 3918.0
+        },
+        "weighted avg": {
+          "precision": 0.9464643959042291,
+          "recall": 0.9361919346605411,
+          "f1-score": 0.937731812027262,
+          "support": 3918.0
+        }
+      },
+      "selective": {
+        "coverage": 0.6651352730985196,
+        "accuracy_on_accepted": 0.998848810437452,
+        "ood_pass_rate": 1.0
+      }
+    },
+    "validation": {
+      "n": 843,
+      "accuracy": 0.8979833926453143,
+      "macro_f1": 0.8742672236702865,
+      "macro_precision": 0.8577081506890653,
+      "macro_recall": 0.904355429774728,
+      "weighted_f1": 0.8972430085866632,
+      "ece_raw": 0.05598159107873445,
+      "ece_calibrated": 0.016479232804772453,
+      "nll_raw": 0.4119088649749756,
+      "nll_calibrated": 0.3386891484260559,
+      "aurc": 0.02071020945545939,
+      "labels_present": [
+        "banded_chlorosis",
+        "brown_rust",
+        "brown_spot",
+        "dried_leaf",
+        "grassy_shoot",
+        "healthy",
+        "mosaic",
+        "pokkah_boeng",
+        "sett_rot",
+        "smut",
+        "yellow_leaf"
+      ],
+      "confusion_matrix": [
+        [
+          60,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6
+        ],
+        [
+          6,
+          5,
+          178,
+          1,
+          0,
+          6,
+          0,
+          2,
+          0,
+          1,
+          1
+        ],
+        [
+          4,
+          0,
+          0,
+          27,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          55,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          91,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          64,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          29,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          104,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          43,
+          0
+        ],
+        [
+          7,
+          2,
+          0,
+          14,
+          13,
+          0,
+          0,
+          2,
+          0,
+          4,
+          90
+        ]
+      ],
+      "report": {
+        "banded_chlorosis": {
+          "precision": 0.759493670886076,
+          "recall": 0.9836065573770492,
+          "f1-score": 0.8571428571428571,
+          "support": 61.0
+        },
+        "brown_rust": {
+          "precision": 0.6956521739130435,
+          "recall": 0.64,
+          "f1-score": 0.6666666666666666,
+          "support": 25.0
+        },
+        "brown_spot": {
+          "precision": 0.978021978021978,
+          "recall": 0.89,
+          "f1-score": 0.9319371727748691,
+          "support": 200.0
+        },
+        "dried_leaf": {
+          "precision": 0.627906976744186,
+          "recall": 0.8709677419354839,
+          "f1-score": 0.7297297297297297,
+          "support": 31.0
+        },
+        "grassy_shoot": {
+          "precision": 0.8088235294117647,
+          "recall": 1.0,
+          "f1-score": 0.8943089430894309,
+          "support": 55.0
+        },
+        "healthy": {
+          "precision": 0.9285714285714286,
+          "recall": 0.978494623655914,
+          "f1-score": 0.9528795811518325,
+          "support": 93.0
+        },
+        "mosaic": {
+          "precision": 0.9696969696969697,
+          "recall": 0.9552238805970149,
+          "f1-score": 0.9624060150375939,
+          "support": 67.0
+        },
+        "pokkah_boeng": {
+          "precision": 0.8787878787878788,
+          "recall": 0.9666666666666667,
+          "f1-score": 0.9206349206349206,
+          "support": 30.0
+        },
+        "sett_rot": {
+          "precision": 1.0,
+          "recall": 0.9811320754716981,
+          "f1-score": 0.9904761904761905,
+          "support": 106.0
+        },
+        "smut": {
+          "precision": 0.86,
+          "recall": 1.0,
+          "f1-score": 0.9247311827956989,
+          "support": 43.0
+        },
+        "yellow_leaf": {
+          "precision": 0.9278350515463918,
+          "recall": 0.6818181818181818,
+          "f1-score": 0.7860262008733624,
+          "support": 132.0
+        },
+        "accuracy": 0.8979833926453143,
+        "macro avg": {
+          "precision": 0.8577081506890653,
+          "recall": 0.904355429774728,
+          "f1-score": 0.8742672236702865,
+          "support": 843.0
+        },
+        "weighted avg": {
+          "precision": 0.9091576835914461,
+          "recall": 0.8979833926453143,
+          "f1-score": 0.8972430085866632,
+          "support": 843.0
+        }
+      },
+      "selective": {
+        "coverage": 0.5670225385527876,
+        "accuracy_on_accepted": 0.9811715481171548,
+        "ood_pass_rate": 0.9489916963226572
+      }
+    }
+  },
+  "ood_probes": {
+    "ood_ood_dtd": {
+      "n": 600,
+      "auroc_vs_val": 0.9998853301700277,
+      "rejected_by_ood_gate": 1.0,
+      "rejected_overall": 1.0
+    },
+    "ood_ood_flowers102": {
+      "n": 600,
+      "auroc_vs_val": 0.9999723210755239,
+      "rejected_by_ood_gate": 1.0,
+      "rejected_overall": 1.0
+    }
+  }
+}

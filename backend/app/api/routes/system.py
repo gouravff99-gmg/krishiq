@@ -20,5 +20,5 @@ def health() -> HealthResponse:
 @router.get("/model-info", response_model=ModelInfoResponse)
 def model_info() -> ModelInfoResponse:
     if not service.ready:
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Model is not loaded.")
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, service.error or "Model is not loaded.")
     return service.model_info()

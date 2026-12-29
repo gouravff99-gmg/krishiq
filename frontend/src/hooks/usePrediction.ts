@@ -1,12 +1,12 @@
 import { useCallback, useRef, useState } from "react";
-import { ApiError, api } from "../services/api";
+import { ApiError, api, errorTitle } from "../services/api";
 import type { PredictResponse } from "../types/api";
 
 type State =
   | { phase: "idle" }
   | { phase: "loading" }
   | { phase: "done"; result: PredictResponse }
-  | { phase: "error"; message: string };
+  | { phase: "error"; title: string; message: string };
 
 export function usePrediction() {
   const [state, setState] = useState<State>({ phase: "idle" });
@@ -20,7 +20,7 @@ export function usePrediction() {
       if (id === requestId.current) setState({ phase: "done", result });
     } catch (e) {
       if (id === requestId.current) {
-        setState({ phase: "error", message: e instanceof ApiError ? e.message : "Something went wrong." });
+        setState({ phase: "error", title: errorTitle(e), message: e instanceof ApiError ? e.message : "Something went wrong." });
       }
     }
   }, []);

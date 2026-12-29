@@ -101,3 +101,14 @@ def test_load_failures_are_told_apart():
     causes = [ModuleNotFoundError("No module named 'cv2'"), FileNotFoundError("C:/secret/bundle.json"), RuntimeError("bad C:/secret")]
     texts = [load_failure(c) for c in causes]
     assert len(set(texts)) == 3 and not any("secret" in t for t in texts)
+
+
+def test_internal_error_stays_readable_for_the_browser(client, monkeypatch):
+    def boom(_):
+        raise RuntimeError("secret detail")
+
+    monkeypatch.setattr(service.predictor, "predict", boom)
+    origin = "http://localhost:5173"
+    r = client.post("/api/v1/predict", files={"file": ("a.jpg", image_bytes(), "image/jpeg")}, headers={"Origin": origin})
+    assert r.status_code == 500 and r.headers["access-control-allow-origin"] == origin
+    assert "secret" not in r.text

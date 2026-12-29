@@ -24,13 +24,20 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(title="KRISHIK API", version="0.1.0", lifespan=lifespan,
               description="Sugarcane disease detection with calibrated abstention and Grad-CAM.")
+
+
+@app.middleware("http")
+async def unhandled(request: Request, call_next):
+    # Must sit inside CORSMiddleware (added after it): a 500 without CORS headers is hidden by the
+    # browser, and the UI would then report a running server as unreachable.
+    try:
+        return await call_next(request)
+    except Exception:
+        log.exception("unhandled error")  # details to server log only
+        return JSONResponse(status_code=500, content={"detail": "Internal error while processing the request."})
+
+
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_methods=["GET", "POST"],
                    allow_headers=["*"])
 app.include_router(system.router, prefix="/api/v1", tags=["system"])
 app.include_router(predict.router, prefix="/api/v1", tags=["prediction"])
-
-
-@app.exception_handler(Exception)
-async def unhandled(_: Request, exc: Exception) -> JSONResponse:
-    log.exception("unhandled error")  # details to server log only
-    return JSONResponse(status_code=500, content={"detail": "Internal error while processing the request."})

@@ -18,7 +18,7 @@ log = logging.getLogger("krishik.api")
              responses={413: {"model": ErrorResponse}, 415: {"model": ErrorResponse}, 503: {"model": ErrorResponse}})
 async def predict(file: UploadFile = File(..., description="Sugarcane leaf / plant photo (JPEG, PNG or WebP)")) -> PredictResponse:
     if not service.ready:
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Model is not loaded. See /api/v1/health.")
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, service.error or "Model is not loaded.")
     data = await read_image(file, settings.max_upload_mb)
     result = await run_in_threadpool(service.predict, data)
     log.info("predict status=%s class=%s conf=%s", result.status,

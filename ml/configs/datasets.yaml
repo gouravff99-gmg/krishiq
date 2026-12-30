@@ -175,7 +175,7 @@ datasets:
     authors: Rushizzz (GitHub)
     licence: none stated
     role: skip
-    skip_reason: Blind test only. 2,900 original phone photos (HEIC), March 2024.
+    skip_reason: Blind test only. 2,899 files, of which 1,712 repeat this project's own data and about 150 are web search thumbnails; 370 camera photos count.
 
   - key: alikhan_2022
     folder: source_13_alikhan

@@ -29,12 +29,32 @@ A stricter sugarcane limit (0.9 instead of 0.5) would cut millet from 24 to 5 an
 ## New sources checked
 | Source | Finding | Use |
 |---|---|---|
-| Rushizzz, GitHub, 2,900 phone photos | red rot 699, rust 305, mosaic 546, healthy 582; **no licence stated** | blind test only |
-| Ali Khan, Kaggle, over 900 photos | red rot and healthy; **licence unknown** | blind test only |
+| Rushizzz, GitHub, 2,899 photos | **1,712 repeat our own data**, about 150 are web search thumbnails; 370 new camera photos remain; **no licence stated** | blind test only |
+| Ali Khan, Kaggle, 979 photos | red rot 491, healthy 488; none repeats our data; **licence unknown** | blind test only |
 | Roshita B, Kaggle, Apache 2.0 | **1,394 of 1,769 files match our training photos** (Daphal & Koli) | rejected |
 | Kalhoro et al., Pakistan (10.17632/rzh99cj2rj), CC BY 4.0 | leaf scald, mosaic, grassy shoot; red rot folder is empty in the listing | needs a browser download; useful for mosaic and grassy shoot |
 | Other Kaggle, GitHub and Zenodo sets | augmented copies or mixtures of sources in use, by their own descriptions | not used |
 | GBIF and iNaturalist, *Colletotrichum falcatum* | 33 records, nearly all herbarium specimens; 10 observations | too few |
+
+## Blind test of the shipped model
+Photos no model of this project was trained, tuned or chosen on. The rules were committed before the first score (`f92eac5`). Exact phone files, `models/edge/v1.2.0`. In brackets: 95 % interval.
+
+| | Ali Khan | Rushizzz, camera photos only |
+|---|---|---|
+| Photos / scenes | 979 / 957 | 370 / 78 |
+| **Accuracy** | **91.8 %** (90.0–93.5) | **54.1 %** (44.8–63.6) |
+| Red rot found | 94.3 % (92.1–96.3) of 491 | 60.3 % (51.3–70.9) of 121 |
+| Healthy | 89.3 % of 488 | 68.3 % of 60, only 8 scenes |
+| Rust found | – | 73.3 % of 105, only 13 scenes |
+| Mosaic found | – | **10.7 %** of 84 |
+| Confident answers / of those right | 86 % / 96 % | 33 % / 76 % |
+| Not sugarcane, refused | – | 495 of 496 |
+
+* **Red rot is recognised well on another farm when the leaf shows red rot alone.** Ali Khan's leaves are mostly clean, and the set has only two conditions, so it is the easier test.
+* The low score is repeated where conditions look mixed: 32 of the 48 missed red rot photos at Rushizzz were called rust, as at Kolase.
+* **New weakness: mosaic.** Half of the mosaic photos were called healthy. The outside test had no mosaic, so this was not known.
+* Nobody has checked the labels of either set. The photos of one set probably come from few fields, so the true uncertainty is larger than the brackets.
+* From now on these sets are no longer unseen. They stay out of training and tuning, but a final claim needs new photos.
 
 ## The new approach
 1. One yes/no per condition instead of one choice (`--head multi`), so "red rot" and "rust" can both be true.

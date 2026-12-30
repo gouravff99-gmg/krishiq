@@ -1,0 +1,154 @@
+{
+  "bundle_v1.2.0": {
+    "model": "bundle_v1.2.0",
+    "threshold": 0.7858763337135315,
+    "sources": {
+      "alikhan": {
+        "photos": 979,
+        "scenes": 957,
+        "accuracy": 0.9182839632277835,
+        "accuracy_95ci": [
+          0.9002057089336452,
+          0.9353846153846154
+        ],
+        "balanced_accuracy": 0.9182080731862041,
+        "confident": 0.8631256384065373,
+        "confident_right": 0.9609467455621302,
+        "classes": {
+          "healthy": {
+            "photos": 488,
+            "scenes": 473,
+            "recall": 0.8934426229508197,
+            "recall_95ci": [
+              0.8667964410744943,
+              0.9205037963680985
+            ],
+            "precision": 0.9954853273137697,
+            "answered": {
+              "healthy": 436,
+              "mosaic": 19,
+              "red_rot": 17,
+              "refused": 7,
+              "rust": 7,
+              "dried_leaf": 2
+            }
+          },
+          "red_rot": {
+            "photos": 491,
+            "scenes": 484,
+            "recall": 0.9429735234215886,
+            "recall_95ci": [
+              0.9205662122282722,
+              0.963192062100914
+            ],
+            "precision": 0.9625779625779626,
+            "answered": {
+              "red_rot": 463,
+              "rust": 24,
+              "dried_leaf": 2,
+              "healthy": 2
+            }
+          }
+        }
+      },
+      "rushizzz": {
+        "photos": 370,
+        "scenes": 78,
+        "accuracy": 0.5405405405405406,
+        "accuracy_95ci": [
+          0.44794797174212464,
+          0.6361442394239424
+        ],
+        "balanced_accuracy": 0.5317788272333727,
+        "confident": 0.32972972972972975,
+        "confident_right": 0.7622950819672131,
+        "classes": {
+          "healthy": {
+            "photos": 60,
+            "scenes": 8,
+            "recall": 0.6833333333333333,
+            "recall_95ci": [
+              0.4,
+              0.8041293142088749
+            ],
+            "precision": 0.39814814814814814,
+            "answered": {
+              "healthy": 41,
+              "mosaic": 11,
+              "yellow_leaf": 2,
+              "refused": 2,
+              "brown_spot": 2,
+              "rust": 1,
+              "red_rot": 1
+            }
+          },
+          "mosaic": {
+            "photos": 84,
+            "scenes": 24,
+            "recall": 0.10714285714285714,
+            "recall_95ci": [
+              0.029411764705882353,
+              0.16831943720687859
+            ],
+            "precision": 0.36,
+            "answered": {
+              "healthy": 44,
+              "rust": 20,
+              "mosaic": 9,
+              "red_rot": 6,
+              "banded_chlorosis": 2,
+              "refused": 1,
+              "pokkah_boeng": 1,
+              "yellow_leaf": 1
+            }
+          },
+          "red_rot": {
+            "photos": 121,
+            "scenes": 33,
+            "recall": 0.6033057851239669,
+            "recall_95ci": [
+              0.5126050420168067,
+              0.7090909090909091
+            ],
+            "precision": 0.8588235294117647,
+            "answered": {
+              "red_rot": 73,
+              "rust": 32,
+              "healthy": 7,
+              "dried_leaf": 3,
+              "yellow_leaf": 2,
+              "brown_spot": 2,
+              "pokkah_boeng": 1,
+              "mosaic": 1
+            }
+          },
+          "rust": {
+            "photos": 105,
+            "scenes": 13,
+            "recall": 0.7333333333333333,
+            "recall_95ci": [
+              0.5629991666087922,
+              0.8939486326681448
+            ],
+            "precision": 0.5954198473282443,
+            "answered": {
+              "rust": 77,
+              "healthy": 13,
+              "red_rot": 5,
+              "mosaic": 3,
+              "pokkah_boeng": 2,
+              "refused": 2,
+              "dried_leaf": 2,
+              "yellow_leaf": 1
+            }
+          }
+        },
+        "not_sugarcane": {
+          "photos": 496,
+          "refused": 0.998,
+          "uncertain": 0.002
+        }
+      }
+    }
+  }
+}

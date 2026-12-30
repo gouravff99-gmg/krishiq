@@ -72,12 +72,15 @@ datasets:
     title: Sugarcane Disease Image Dataset
     authors: Jadhav D., Kolase K.
     licence: CC BY 4.0
-    role: calibration  # sets temperature and limits, never trained on
+    role: train_and_calibration  # the only leaves with red rot and spots together: half trains, half sets temperature and limits
+    mixed_labels: true
     note: 2.8 GB. Healthy / Red Rot / White Leaf. White Leaf is not a supported class -> used as an "unsupported condition" probe.
 
   - key: thite_v2023
     folder: source_x_thite_v2023
-    provider: mendeley
+    provider: huggingface
+    hf_repo: InriaXagriscienceFM/sugarcane_leaf_classification
+    hf_path: data
     mendeley_id: 9twjtv92vk
     version: 1
     origin_doi: 10.17632/9twjtv92vk.1
@@ -86,7 +89,7 @@ datasets:
     authors: Thite S., Suryawanshi Y., Patil K., Chumchu P.
     licence: CC BY 4.0
     role: skip
-    skip_reason: Same authors/farm as thite_dib2024 (Healthy/Dried archives are byte-identical by sha256). Mixing both releases would duplicate images across splits. Candidate replacement for source_1 only.
+    skip_reason: Nothing new. All 6,096 photos of the Hugging Face copy are byte-identical to thite_dib2024 (checked by sha256 on 31 December 2026).
 
   - key: mangrule_2023
     folder: source_5_mangrule

@@ -27,7 +27,7 @@ from sklearn.metrics import f1_score
 from torch import nn
 from torch.nn import functional as F
 from timm.utils import ModelEmaV2
-from torch.utils.data import DataLoader
+from torch.utils.data import DataLoader, WeightedRandomSampler
 
 from ml.data_preprocessing.dataset import FOREIGN, ManifestDataset, MultiConditionDataset
 from ml.data_preprocessing.transforms import train_transform
@@ -47,6 +47,17 @@ def load_split(split: str) -> tuple[pd.DataFrame, list[str]]:
     df = pd.read_csv(PROCESSED / "splits.csv")
     classes = json.loads((PROCESSED / "classes.json").read_text(encoding="utf-8"))
     return df[df.split == split].reset_index(drop=True), classes
+
+
+def balanced_weights(df: pd.DataFrame, classes: list[str], per_class: int) -> tuple[torch.Tensor, int]:
+    """Sampling weights and epoch length: every disease is drawn `per_class` times, spread evenly over its scenes, so forty shots
+    of one leaf do not count forty times. Photos without a supported disease keep their natural share.
+    This gives varied views of the same photos, not new photos: it balances the diseases, it cannot replace field data."""
+    known = df.label.isin(classes)
+    scene = df.groupby(["label", "dup_group"]).path.transform("size")
+    share = 1 / scene
+    w = (per_class * share / share.groupby(df.label).transform("sum")).where(known, 1.0)
+    return torch.tensor(w.to_numpy(), dtype=torch.double), int(per_class * known.groupby(df.label).any().sum() + (~known).sum())
 
 
 def two_head_loss(out: torch.Tensor, y: torch.Tensor, class_w: torch.Tensor, cfg: dict) -> torch.Tensor:
@@ -89,6 +100,7 @@ def main() -> None:
     ap.add_argument("--arch", required=True, choices=list(ARCHS))
     ap.add_argument("--resume", metavar="RUN_ID", help="continue an interrupted run from its last.pt")
     ap.add_argument("--head", choices=("single", "multi"), default="single", help="multi: several conditions can be present on one leaf")
+    ap.add_argument("--views", type=int, help="show every disease this often over the whole training, in varied views (e.g. 10000)")
     ap.add_argument("--epochs", type=int)
     ap.add_argument("--max-batches", type=int, help="cap batches per epoch (pilot/smoke runs only)")
     ap.add_argument("--batch-size", type=int)
@@ -111,11 +123,16 @@ def main() -> None:
     val_ds = ManifestDataset(val_df, classes, train_transform(size, cfg["seed"]))
     dl = dict(num_workers=cfg["num_workers"])  # new workers every epoch, so they pick up the per-epoch seed set below
     shuffle_rng = torch.Generator()
-    train_loader = DataLoader(train_ds, bs, shuffle=True, drop_last=True, generator=shuffle_rng, **dl)
+    if args.views:
+        weights, n = balanced_weights(train_df, classes, round(args.views / cfg["epochs"]))
+        order = {"sampler": WeightedRandomSampler(weights, n, replacement=True, generator=shuffle_rng)}
+    else:
+        order = {"shuffle": True, "generator": shuffle_rng}
+    train_loader = DataLoader(train_ds, bs, drop_last=True, **order, **dl)
     val_loader = DataLoader(val_ds, bs * 2, shuffle=False, **dl)
 
     counts = np.bincount(train_ds.labels[train_ds.labels >= 0].numpy(), minlength=len(classes)).astype(float)
-    w = 1 / np.sqrt(np.maximum(counts, 1))
+    w = np.ones(len(classes)) if args.views else 1 / np.sqrt(np.maximum(counts, 1))  # balanced sampling needs no loss weights
     w = torch.tensor(w / w.mean(), dtype=torch.float32, device=dev)
 
     model = build_model(args.arch, len(classes), size).to(dev)
@@ -139,7 +156,7 @@ def main() -> None:
     if not args.resume:
         out.mkdir(parents=True)
     meta = {
-        "arch": args.arch, "head": args.head, "classes": classes, "batch_size": bs, "device": dev.type,
+        "arch": args.arch, "head": args.head, "views_per_disease": args.views, "classes": classes, "batch_size": bs, "device": dev.type,
         "train_images": len(train_ds), "val_images": len(val_ds),
         "dataset_version": (PROCESSED / "VERSION").read_text(encoding="utf-8").strip() if (PROCESSED / "VERSION").exists() else None,
         "pilot": bool(args.max_batches), "torch": str(torch.__version__), "python": platform.python_version(),

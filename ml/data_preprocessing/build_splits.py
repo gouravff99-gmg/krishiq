@@ -13,7 +13,7 @@ Rules
   domain detector only and never count as a disease class.
 * external_split source -> a seeded, group-aware third becomes "calibration" (sets the thresholds), the rest "external".
   Never trained on, except the labels in `train_labels`: of those, a third goes to training and a third to each of the others.
-* calibration sources -> "calibration" split as a whole.
+* calibration sources -> "calibration" split as a whole. train_and_calibration -> half to training, half to calibration, by group.
 * external_test sources -> "external" split; images near-duplicate to anything in the train pool are
   dropped so external numbers stay independent. Unsupported-condition probes stay in "external" with
   their own label (sugarcane that must not get a confident diagnosis).
@@ -133,11 +133,15 @@ def main() -> None:
     pool = inv[inv.role.isin(["train_pool", "negative_pool"])].copy()
     pool["split"] = group_split(pool)
 
-    ext = inv[inv.role.isin(["external_test", "external_split", "calibration"])].copy()
+    ext = inv[inv.role.isin(["external_test", "external_split", "calibration", "train_and_calibration"])].copy()
     leaked = ext.dup_group.isin(set(pool.dup_group))
     log["external_dropped_as_near_duplicate_of_train_pool"] = int(leaked.sum())
     ext = ext[~leaked]
     ext["split"] = np.where(ext.role == "calibration", "calibration", "external")
+    half = ext[ext.role == "train_and_calibration"]
+    if len(half):
+        a, b = next(StratifiedGroupKFold(n_splits=2, shuffle=True, random_state=SEED).split(half, half.label, half.dup_group))
+        ext.loc[half.index[a], "split"], ext.loc[half.index[b], "split"] = "train", "calibration"
     part = ext[ext.role == "external_split"]
     if len(part):
         thirds = [part.index[i] for _, i in StratifiedGroupKFold(n_splits=3, shuffle=True, random_state=SEED).split(part, part.label, part.dup_group)]

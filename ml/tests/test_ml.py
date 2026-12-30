@@ -205,3 +205,14 @@ def test_multi_condition_targets_and_loss():
     assert multi_condition_loss(good, y, t, w, cfg) < 0.01
     assert torch.isclose(multi_condition_loss(good, y, t, w, cfg), multi_condition_loss(unknown_differs, y, t, w, cfg))  # -1 is ignored
     assert multi_condition_loss(bad, y, t, w, cfg) > 1
+
+
+def test_balanced_sampling_is_even_over_diseases_and_scenes():
+    from ml.training.train import balanced_weights
+
+    df = pd.DataFrame({"path": range(107), "label": ["rust"] * 90 + ["smut"] * 10 + ["not_sugarcane"] * 7,
+                       "dup_group": [0] * 80 + list(range(1, 11)) + list(range(20, 30)) + list(range(40, 47))})
+    w, n = balanced_weights(df, ["rust", "smut"], 50)
+    assert n == 107
+    np.testing.assert_allclose([w[:90].sum(), w[90:100].sum(), w[100:].sum()], [50, 50, 7])
+    np.testing.assert_allclose(w[:80].sum(), w[80])  # eighty shots of one leaf weigh as much as one shot of another

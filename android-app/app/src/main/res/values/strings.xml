@@ -121,6 +121,7 @@
     <string name="plant_part">Plant part: %1$s</string>
     <string name="part_label">Plant part</string>
     <string name="above_limit">Above the %1$d%% limit for a reliable result.</string>
+    <string name="one_farm_limit">Never shown as reliable: KRISHIQ learned this condition from photos of one farm only.</string>
     <string name="below_limit">Below the %1$d%% limit for a reliable result.</string>
     <string name="leaf_photo_heatmap">Your photo with the approximate model explanation</string>
     <string name="photo_original">Original</string>

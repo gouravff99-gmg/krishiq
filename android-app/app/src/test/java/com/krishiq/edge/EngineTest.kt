@@ -52,9 +52,9 @@ class EngineTest {
         assertTrue(QualityIssue.TOO_SMALL in flat(120, 1, 1))
     }
 
-    private fun files(schema: Int = ModelBundle.SCHEMA): MutableMap<String, ByteArray> {
+    private fun files(schema: Int = ModelBundle.SCHEMA, limits: String = ""): MutableMap<String, ByteArray> {
         val m = mutableMapOf(
-            "bundle.json" to """{"schema_version":$schema,"model_version":"t","architecture":"a","dataset_version":"d","operating_point":{"confidence_threshold":0.8,"sugarcane_threshold":0.5}}""",
+            "bundle.json" to """{"schema_version":$schema,"model_version":"t","architecture":"a","dataset_version":"d","operating_point":{"confidence_threshold":0.8,"sugarcane_threshold":0.5$limits}}""",
             "labels.json" to """{"labels":["x","y"]}""",
             "preprocessing.json" to """{"input_size":224,"mean":[0,0,0],"std":[1,1,1],"quality":{"min_side":224,"blur_min":6,"dark_max_mean":25,"bright_min_mean":235,"clip_fraction":0.5}}""",
             "metrics.json" to "{}", "model.onnx" to "weights",
@@ -85,6 +85,15 @@ class EngineTest {
         assertEquals(Status.UNSUPPORTED, decide(floatArrayOf(0.99f, 0.01f), Double.NaN, b))
         assertEquals(Status.RELIABLE, decide(floatArrayOf(0.9f, 0.1f), 0.5, b))
         assertEquals(Status.UNCERTAIN, decide(floatArrayOf(0.7f, 0.3f), 0.51, b))
+    }
+
+    @Test fun eachDiseaseHasItsOwnLimit() {
+        val b = load(files(limits = ""","class_limits":[1.01,0.6]"""))
+        assertEquals(Status.UNCERTAIN, decide(floatArrayOf(1f, 0f), 0.9, b)) // seen on one farm only: never reliable
+        assertEquals(Status.RELIABLE, decide(floatArrayOf(0.35f, 0.65f), 0.9, b))
+        assertEquals(1.01, b.limitFor("x"), 0.0)
+        assertEquals(ModelProblem.INVALID_FILES, problem(files(limits = ""","class_limits":[0.6]""")))
+        assertEquals(listOf(0.8, 0.8), load(files()).limits) // models exported earlier have one limit for all
     }
 
     @Test fun heatmapKeepsOnlyPositiveEvidence() {

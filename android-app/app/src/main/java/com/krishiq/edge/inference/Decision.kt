@@ -17,11 +17,14 @@ class Analysis(
 )
 
 /** Same order of checks as ml/inference/predictor.py: is it sugarcane, then calibrated confidence. */
-fun decide(probs: FloatArray, sugarcane: Double, b: ModelBundle): Status = when {
-    !(sugarcane >= b.sugarcaneThreshold) -> // also refuses NaN
-        Status.UNSUPPORTED
-    probs.max() >= b.confidenceThreshold -> Status.RELIABLE
-    else -> Status.UNCERTAIN
+fun decide(probs: FloatArray, sugarcane: Double, b: ModelBundle): Status {
+    val best = probs.indices.maxBy { probs[it] }
+    return when {
+        !(sugarcane >= b.sugarcaneThreshold) -> // also refuses NaN
+            Status.UNSUPPORTED
+        probs[best] >= b.limits[best] -> Status.RELIABLE
+        else -> Status.UNCERTAIN
+    }
 }
 
 /** Grad-CAM post-processing: keep positive evidence, scale to 0..1. Null when there is no usable signal. */

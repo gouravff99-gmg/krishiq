@@ -4,6 +4,12 @@
 * **Explanation panel rebuilt:** original photo, heatmap and overlay, opacity slider, legend, method, confidence and a warning when the influence lies near the edge of the picture. Leaf colours stay natural.
 * The map now comes from the prediction itself, without a second run: same predictions, less time and memory ([GRADCAM_VALIDATION_REPORT.md](GRADCAM_VALIDATION_REPORT.md)). The Android app is unchanged.
 
+## App 2.2.0 – in progress, 31 December 2026
+* Heatmap in one violet hue, only as strong as the influence, as on the website. The rest of the leaf keeps its natural colours.
+* Each condition can have its own confidence limit. Conditions the model saw on one farm only can be marked "never reliable"; the result then says why. The present model still has one limit for all.
+* A written rule decides whether a new model may replace the present one (`ml/evaluation/replace.py`), fixed before the first score.
+* [Photo checklist](PHOTO_CHECKLIST.md) for farm visits, English and Kannada.
+
 ## In progress – 30 December 2026, night
 * **Ask**, a new tab: an assistant in Kannada, Hindi and English, by text or voice, entirely on the phone ([CHAT_ASSISTANT.md](CHAT_ASSISTANT.md)). New permission: microphone.
 * The same assistant on the website, at the bottom right of every page.

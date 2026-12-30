@@ -19,8 +19,8 @@ android {
         applicationId = "com.krishiq.edge"
         minSdk = 28 // ImageDecoder: applies EXIF rotation and reads JPEG/PNG/WebP/HEIC
         targetSdk = 37
-        versionCode = 6
-        versionName = "2.1.0"
+        versionCode = 7
+        versionName = "2.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

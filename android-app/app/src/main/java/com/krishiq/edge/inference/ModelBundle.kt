@@ -21,11 +21,14 @@ class ModelBundle(
     val inputSize: Int,
     val mean: FloatArray,
     val std: FloatArray,
-    val confidenceThreshold: Double,
+    /** Probability each label needs for a reliable result, in the order of [labels]. Above 1: never reliable, seen on one farm only. */
+    val limits: List<Double>,
     val sugarcaneThreshold: Double,
     val quality: QualityRules,
     val metrics: JSONObject,
 ) {
+    fun limitFor(classId: String) = limits[labels.indexOf(classId)]
+
     companion object {
         const val SCHEMA = 2
         private val JSON_FILES = listOf("bundle.json", "labels.json", "preprocessing.json", "metrics.json")
@@ -57,16 +60,21 @@ class ModelBundle(
             val pre = json("preprocessing.json")
             val q = pre.getJSONObject("quality")
             val point = b.getJSONObject("operating_point")
+            val labels = json("labels.json").getJSONArray("labels").let { a -> List(a.length(), a::getString) }
+            // models exported before 31 December 2026 have one limit for all
+            val limits = point.optJSONArray("class_limits")?.let { a -> List(a.length(), a::getDouble) }
+                ?: point.getDouble("confidence_threshold").let { one -> labels.map { one } }
+            if (limits.size != labels.size) throw ModelException(ModelProblem.INVALID_FILES)
             return ModelBundle(
                 modelVersion = b.getString("model_version"),
                 architecture = b.getString("architecture"),
                 datasetVersion = b.getString("dataset_version"),
                 evaluatedOn = b.optString("evaluated_on").ifEmpty { null },
-                labels = json("labels.json").getJSONArray("labels").let { a -> List(a.length(), a::getString) },
+                labels = labels,
                 inputSize = pre.getInt("input_size"),
                 mean = pre.getJSONArray("mean").floats(),
                 std = pre.getJSONArray("std").floats(),
-                confidenceThreshold = point.getDouble("confidence_threshold"),
+                limits = limits,
                 sugarcaneThreshold = point.getDouble("sugarcane_threshold"),
                 quality = QualityRules(q.getInt("min_side"), q.getDouble("blur_min"), q.getDouble("dark_max_mean"),
                     q.getDouble("bright_min_mean"), q.getDouble("clip_fraction")),

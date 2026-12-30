@@ -69,18 +69,18 @@ import com.krishiq.edge.inference.Match
 import com.krishiq.edge.inference.ModelBundle
 import com.krishiq.edge.inference.Status
 import com.krishiq.edge.data.Disease
-import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 fun percent(p: Double) = (p * 100).toInt().coerceIn(0, 99) // never show a rounded-up 100%
 
-private fun heatColour(v: Float, alpha: Int): Int {
-    fun ramp(centre: Float) = (255 * (1.5f - abs(4 * v - centre)).coerceIn(0f, 1f)).toInt()
-    return AndroidColor.argb(alpha, ramp(3f), ramp(2f), ramp(1f))
+/** One violet hue, as strong as the influence: no colour of a leaf or a lesion, and the rest of the leaf keeps its own colours. Same as ml/explainability/gradcam.py. */
+private fun heatColour(v: Float): Int {
+    fun mix(low: Int, high: Int) = (low + (high - low) * v).toInt()
+    return AndroidColor.argb((191 * v).toInt(), mix(196, 76), mix(181, 29), mix(253, 149))
 }
 
-/** Coarse map -> smooth translucent colours, blue (low) to red (high). */
+/** Coarse map -> smooth translucent colours. */
 private fun heatmapBitmap(map: FloatArray, size: Int = 224): Bitmap {
     val n = sqrt(map.size.toDouble()).roundToInt()
     fun at(v: Int) = ((v + 0.5f) * n / size - 0.5f).coerceIn(0f, n - 1f)
@@ -89,7 +89,7 @@ private fun heatmapBitmap(map: FloatArray, size: Int = 224): Bitmap {
         val y0 = y.toInt(); val x0 = x.toInt()
         val y1 = minOf(y0 + 1, n - 1); val x1 = minOf(x0 + 1, n - 1)
         val fy = y - y0; val fx = x - x0
-        heatColour((map[y0 * n + x0] * (1 - fx) + map[y0 * n + x1] * fx) * (1 - fy) + (map[y1 * n + x0] * (1 - fx) + map[y1 * n + x1] * fx) * fy, 115)
+        heatColour((map[y0 * n + x0] * (1 - fx) + map[y0 * n + x1] * fx) * (1 - fy) + (map[y1 * n + x0] * (1 - fx) + map[y1 * n + x1] * fx) * fy)
     }
     return Bitmap.createBitmap(px, size, size, Bitmap.Config.ARGB_8888)
 }
@@ -140,7 +140,8 @@ fun ResultScreen(vm: AppViewModel, back: () -> Unit, go: (String) -> Unit) {
         }
         if (a.matches.isNotEmpty() && bundle != null) Expandable(stringResource(R.string.score_title), Modifier.arrive(3, play)) {
             ValueRow(stringResource(R.string.score_this), "${percent(a.matches[0].probability)}%")
-            ValueRow(stringResource(R.string.score_limit), "${percent(bundle.confidenceThreshold)}%")
+            val limit = bundle.limitFor(a.matches[0].classId)
+            if (limit <= 1) ValueRow(stringResource(R.string.score_limit), "${percent(limit)}%") else Text(stringResource(R.string.one_farm_limit))
             Text(stringResource(R.string.score_calibrated))
             // measured on independent sources; missing when it was never measured
             bundle.trackRecord()?.let { Text(stringResource(R.string.track_record, percent(it))) }
@@ -172,8 +173,13 @@ private fun Verdict(a: Analysis, best: Disease?, bundle: ModelBundle?, play: Boo
                 if (best != null) Note(stringResource(R.string.plant_part, best.view), color = soft)
                 val p = a.matches[0].probability
                 Text(stringResource(R.string.confidence, percent(p)), style = MaterialTheme.typography.titleMedium)
-                Meter(p, bundle?.confidenceThreshold, play, soft)
-                if (bundle != null) Note(stringResource(if (a.status == Status.RELIABLE) R.string.above_limit else R.string.below_limit, percent(bundle.confidenceThreshold)), color = soft)
+                val limit = bundle?.limitFor(a.matches[0].classId)
+                Meter(p, limit?.takeIf { it <= 1 }, play, soft)
+                if (limit != null) Note(when {
+                    limit > 1 -> stringResource(R.string.one_farm_limit)
+                    a.status == Status.RELIABLE -> stringResource(R.string.above_limit, percent(limit))
+                    else -> stringResource(R.string.below_limit, percent(limit))
+                }, color = soft)
                 Text(if (a.status == Status.RELIABLE) best?.summary.orEmpty() else stringResource(R.string.explain_uncertain))
             }
             Status.UNSUPPORTED -> Text(stringResource(R.string.explain_unsupported))
@@ -242,7 +248,7 @@ private fun PhotoToggle(vm: AppViewModel) {
 @Composable
 private fun HeatLegend(color: Color) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
     Text(stringResource(R.string.heat_low), color = color, style = MaterialTheme.typography.labelMedium)
-    Box(Modifier.weight(1f).height(8.dp).clip(CircleShape).background(Brush.horizontalGradient(List(9) { Color(heatColour(it / 8f, 255)) })))
+    Box(Modifier.weight(1f).height(8.dp).clip(CircleShape).background(Brush.horizontalGradient(List(9) { Color(heatColour(it / 8f)) })))
     Text(stringResource(R.string.heat_high), color = color, style = MaterialTheme.typography.labelMedium)
 }
 

@@ -243,6 +243,26 @@ datasets:
     padded: true
     note: 640 diseased and 841 healthy photos published so far, 224 px with black padding, which is cut off.
 
+  - key: quevedo_smut_2025
+    folder: source_18_quevedo_smut
+    provider: url
+    page: https://www.kaggle.com/datasets/ingjuanquevedo/sugarcane-smut-dataset
+    title: Sugarcane Smut Dataset (web pictures and video frames)
+    authors: Juan Quevedo
+    licence: CC BY-NC-SA 4.0
+    role: skip
+    skip_reason: Test only (non-commercial). 8,056 pictures of far fewer scenes, mostly whole plants and fields.
+
+  - key: bugwood
+    folder: source_19_bugwood
+    provider: bugwood
+    page: https://www.ipmimages.org
+    title: Specialist photos of sugarcane smut (4), red rot (6) and rust (4)
+    authors: Thirunarayanan Perumal, Parthasarathy Seethapathy
+    licence: Bugwood terms, to be checked per photo; assumed non-commercial
+    role: skip
+    skip_reason: Test only. Photos filed under Fusarium moniliforme show mango, those under sugarcane mosaic virus another grass; both were dropped.
+
   # ---- Not sugarcane: teach the domain detector. Grasses that look like cane matter most. ----
   - key: neg_rice
     folder: neg_rice

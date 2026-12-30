@@ -44,7 +44,7 @@ def main() -> None:
         if split not in ("test", "external") and not split.startswith("ood_"):
             continue
         p = dict(np.load(f))
-        probs, o = cal.softmax(p["logits"], t), outcomes(p, t, ev["operating_point"])
+        probs, o = cal.probabilities(p["logits"], t, ev["operating_point"].get("multi", False)), outcomes(p, t, ev["operating_point"])
         top = np.sort(probs, 1)[:, ::-1]
         parts.append(pd.DataFrame({
             "split": split, "source": p["source"], "path": p["path"], "true": label.loc[p["path"]].to_numpy(), "predicted": names[probs.argmax(1)],

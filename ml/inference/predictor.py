@@ -86,7 +86,7 @@ class Predictor:
         x = self.tf(image=rgb)["image"].unsqueeze(0).to(self.dev)
         with torch.no_grad():
             logits, domain, _ = logits_and_features(self.model, x)
-        probs = cal.softmax(logits.cpu().numpy(), self.t)[0]
+        probs = cal.probabilities(logits.cpu().numpy(), self.t, self.cfg["operating_point"].get("multi", False))[0]
         cane = float(torch.sigmoid(domain)[0])
         order = np.argsort(-probs)
         top = [{"class": self.classes[i], "probability": float(probs[i])} for i in order[:3]]

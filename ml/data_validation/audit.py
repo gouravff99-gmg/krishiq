@@ -86,7 +86,7 @@ def main() -> None:
     jobs = []
     for src in sorted(RAW.iterdir()):
         ext = src / "extracted"
-        if src.name not in manifest or not ext.is_dir():
+        if manifest.get(src.name, {"role": "skip"})["role"] == "skip" or not ext.is_dir():
             continue
         for p in sorted(ext.rglob("*")):
             if p.is_file() and p.suffix.lower() in IMG_EXT and "__MACOSX" not in p.parts and not p.name.startswith("._"):

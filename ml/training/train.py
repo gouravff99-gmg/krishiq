@@ -1,6 +1,7 @@
 """Fine-tune one architecture on the train split, select the epoch on validation macro-F1.
 
     python -m ml.training.train --arch convnext
+    python -m ml.training.train --arch convnext --head multi               # one yes/no per condition instead of one choice
     python -m ml.training.train --arch dinov2 --epochs 2 --max-batches 20   # smoke / pilot run
     python -m ml.training.train --arch convnext --resume 20260101-120000    # continue an interrupted run
 
@@ -28,7 +29,7 @@ from torch.nn import functional as F
 from timm.utils import ModelEmaV2
 from torch.utils.data import DataLoader
 
-from ml.data_preprocessing.dataset import FOREIGN, ManifestDataset
+from ml.data_preprocessing.dataset import FOREIGN, ManifestDataset, MultiConditionDataset
 from ml.data_preprocessing.transforms import train_transform
 from ml.paths import EXPERIMENTS, PROCESSED, ROOT
 from ml.training.models import ARCHS, build_model, device
@@ -59,6 +60,16 @@ def two_head_loss(out: torch.Tensor, y: torch.Tensor, class_w: torch.Tensor, cfg
     return disease + cfg["domain_weight"] * F.binary_cross_entropy_with_logits(out[:, -1], (y != FOREIGN).to(out.dtype))
 
 
+def multi_condition_loss(out: torch.Tensor, y: torch.Tensor, t: torch.Tensor, class_w: torch.Tensor, cfg: dict) -> torch.Tensor:
+    """One yes/no loss per condition + domain loss. `t` is 1 present, 0 absent, -1 unknown. Photos without a supported
+    disease have only zeros: nothing should stand out."""
+    seen = (t >= 0).to(out.dtype)
+    bce = F.binary_cross_entropy_with_logits(out[:, :-1], t.clamp(min=0).to(out.dtype), reduction="none") * seen * class_w
+    photo = torch.where(y >= 0, 1.0, cfg["unfamiliar_weight"])
+    disease = (bce.sum(1) * photo).sum() / photo.sum()
+    return disease + cfg["domain_weight"] * F.binary_cross_entropy_with_logits(out[:, -1], (y != FOREIGN).to(out.dtype))
+
+
 @torch.no_grad()
 def predict(model: nn.Module, loader: DataLoader, dev: torch.device, max_batches: int | None = None):
     """Labels, predicted disease and sugarcane logit."""
@@ -77,6 +88,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--arch", required=True, choices=list(ARCHS))
     ap.add_argument("--resume", metavar="RUN_ID", help="continue an interrupted run from its last.pt")
+    ap.add_argument("--head", choices=("single", "multi"), default="single", help="multi: several conditions can be present on one leaf")
     ap.add_argument("--epochs", type=int)
     ap.add_argument("--max-batches", type=int, help="cap batches per epoch (pilot/smoke runs only)")
     ap.add_argument("--batch-size", type=int)
@@ -93,7 +105,8 @@ def main() -> None:
     train_df, classes = load_split("train")
     val_df, _ = load_split("validation")
     size = cfg["img_size"]
-    train_ds = ManifestDataset(train_df, classes, train_transform(size, cfg["seed"]))
+    multi = args.head == "multi"
+    train_ds = (MultiConditionDataset if multi else ManifestDataset)(train_df, classes, train_transform(size, cfg["seed"]))
     # validate on field-varied copies: robustness is what the epoch and the model are chosen for
     val_ds = ManifestDataset(val_df, classes, train_transform(size, cfg["seed"]))
     dl = dict(num_workers=cfg["num_workers"])  # new workers every epoch, so they pick up the per-epoch seed set below
@@ -126,7 +139,7 @@ def main() -> None:
     if not args.resume:
         out.mkdir(parents=True)
     meta = {
-        "arch": args.arch, "classes": classes, "batch_size": bs, "device": dev.type,
+        "arch": args.arch, "head": args.head, "classes": classes, "batch_size": bs, "device": dev.type,
         "train_images": len(train_ds), "val_images": len(val_ds),
         "dataset_version": (PROCESSED / "VERSION").read_text(encoding="utf-8").strip() if (PROCESSED / "VERSION").exists() else None,
         "pilot": bool(args.max_batches), "torch": str(torch.__version__), "python": platform.python_version(),
@@ -160,12 +173,12 @@ def main() -> None:
                 p.requires_grad_(epoch > cfg["freeze_epochs"] or id(p) in head)
             model.train()
             tl, n, te = 0.0, 0, time.time()
-            for b, (x, y) in enumerate(train_loader):
+            for b, (x, y, *t) in enumerate(train_loader):
                 if args.max_batches and b >= args.max_batches:
                     break
                 x, y = x.to(dev), y.to(dev)
                 with torch.autocast(dev.type, enabled=dev.type in ("cuda", "xpu")):  # xpu defaults to bfloat16: no loss scaling needed
-                    loss = two_head_loss(model(x), y, w, cfg)
+                    loss = multi_condition_loss(model(x), y, t[0].to(dev), w, cfg) if multi else two_head_loss(model(x), y, w, cfg)
                 opt.zero_grad(set_to_none=True)
                 scaler.scale(loss).backward()
                 scaler.step(opt)

@@ -114,9 +114,11 @@ def test_edge_graph_matches_python_inference(arch):
     with torch.no_grad():
         logits, domain, _ = logits_and_features(model, x)
         out_logits, probs, cane, cams = EdgeModel(model, arch, 1.7)(x)
+        several = EdgeModel(model, arch, 1.7, multi=True)(x)[1]
     assert logits.shape == (2, 4) and cams.shape[1] == 4  # the sugarcane output is not a disease class
     np.testing.assert_allclose(out_logits, logits, atol=1e-5)
     np.testing.assert_allclose(probs, cal.softmax(logits.numpy(), 1.7), atol=1e-5)
+    np.testing.assert_allclose(several, cal.probabilities(logits.numpy(), 1.7, multi=True), atol=1e-5)
     np.testing.assert_allclose(cane, torch.sigmoid(domain), atol=1e-5)
     ref = heatmap(model, arch, x[:1].clone().requires_grad_(True), 2)
     cam = np.maximum(cams[0, 2].numpy(), 0)
@@ -176,3 +178,30 @@ def test_screen_imitations_keep_shape_and_repeat_with_the_seed():
     for seed in range(20):
         out = ScreenAugment(p=1).apply(img, seed=seed)
         assert out.shape == img.shape and out.dtype == np.uint8
+
+
+def test_multi_condition_targets_and_loss():
+    import torch
+
+    from ml.data_preprocessing.coinfection import add_spots, join
+    from ml.data_preprocessing.dataset import FOREIGN
+    from ml.training.train import multi_condition_loss
+
+    green = np.full((120, 160, 3), (60, 140, 50), np.uint8)
+    spotted = add_spots(green, np.random.default_rng(0))
+    assert spotted.shape == green.shape and (spotted != green).any() and np.array_equal(spotted, add_spots(green, np.random.default_rng(0)))
+    grey = np.full((120, 160, 3), 128, np.uint8)
+    assert np.array_equal(add_spots(grey, np.random.default_rng(0)), grey)  # no green blade, nothing painted
+    share = join(np.zeros((3, 64, 64)), np.ones((3, 64, 64)), np.random.default_rng(1)).mean()
+    assert 0.3 < share < 0.6
+
+    cfg, w = {"unfamiliar_weight": 0.5, "domain_weight": 1.0}, torch.ones(3)
+    y = torch.tensor([0, FOREIGN])
+    t = torch.tensor([[1.0, 1.0, -1.0], [0, 0, 0]])
+    good = torch.tensor([[9.0, 9, -9, 9], [-9, -9, -9, -9]])
+    unknown_differs = good.clone()
+    unknown_differs[0, 2] = 9
+    bad = torch.tensor([[9.0, -9, -9, 9], [-9, -9, -9, -9]])  # misses the second condition on the leaf
+    assert multi_condition_loss(good, y, t, w, cfg) < 0.01
+    assert torch.isclose(multi_condition_loss(good, y, t, w, cfg), multi_condition_loss(unknown_differs, y, t, w, cfg))  # -1 is ignored
+    assert multi_condition_loss(bad, y, t, w, cfg) > 1

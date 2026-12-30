@@ -147,12 +147,12 @@ def plot_curves(res: dict) -> None:
     shutil.copy(OUT / "training_curves.png", REPORTS / "training" / "training_curves.png")
 
 
-def plot_reliability(run_dir, t: float, path) -> None:
+def plot_reliability(run_dir, t: float, path, multi: bool = False) -> None:
     p = np.load(run_dir / "preds_test.npz")
     keep = p["labels"] >= 0
     y, logits = p["labels"][keep], p["logits"][keep]
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
-    for name, probs in (("raw", cal.softmax(logits)), (f"T={t:.2f}", cal.softmax(logits, t))):
+    for name, probs in (("raw", cal.probabilities(logits, 1.0, multi)), (f"T={t:.2f}", cal.probabilities(logits, t, multi))):
         conf, ok = probs.max(1), probs.argmax(1) == y
         bins = np.linspace(0, 1, 11)
         idx = np.digitize(conf, bins[1:-1])
@@ -211,7 +211,7 @@ def main() -> None:
     plot_confusion(e["splits"]["test"], f"{best} – internal test (n={e['splits']['test']['n']})", OUT / "confusion_matrix.png")
     if "external" in e["splits"]:
         plot_confusion(e["splits"]["external"], f"{best} – external test (n={e['splits']['external']['n']})", OUT / "confusion_matrix_external.png")
-    plot_reliability(res[best]["dir"], e["temperature"], OUT / "calibration_risk_coverage.png")
+    plot_reliability(res[best]["dir"], e["temperature"], OUT / "calibration_risk_coverage.png", e["operating_point"].get("multi", False))
     rows = []
     for a, r in res.items():
         for s, m in r["eval"]["splits"].items():

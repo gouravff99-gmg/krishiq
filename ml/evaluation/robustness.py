@@ -61,7 +61,7 @@ def score(model, dev, size: int, paths: list[str], y: np.ndarray, screen: str | 
     jobs = [(p, 1000 + i if screen else None, size, screen == "hard") for i, p in enumerate(paths)]
     xs, ok = zip(*pool.map(prepare, jobs, chunksize=8))
     logits, cane = run_model(model, np.stack(xs), dev)
-    return summary(y, cal.softmax(logits, t), cane, np.array(ok), op, classes)
+    return summary(y, cal.probabilities(logits, t, op.get("multi", False)), cane, np.array(ok), op, classes)
 
 
 def main() -> None:

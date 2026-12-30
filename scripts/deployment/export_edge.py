@@ -147,7 +147,7 @@ def main() -> None:
         raise SystemExit(f"no guidance text for {missing}")
     model = build_model(b["arch"], len(classes), size, pretrained=False)
     model.load_state_dict(torch.load(src / "model.pt", map_location="cpu", weights_only=True))
-    edge = EdgeModel(model, b["arch"], b["temperature"]).eval()
+    edge = EdgeModel(model, b["arch"], b["temperature"], b["operating_point"].get("multi", False)).eval()
 
     splits = pd.read_csv(PROCESSED / "splits.csv")
     test = splits[(splits.split == "test") & splits.label.isin(classes)].reset_index(drop=True)

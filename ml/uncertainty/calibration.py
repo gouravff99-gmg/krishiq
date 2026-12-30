@@ -12,13 +12,27 @@ def softmax(logits: np.ndarray, t: float = 1.0) -> np.ndarray:
     return e / e.sum(1, keepdims=True)
 
 
+def probabilities(logits: np.ndarray, t: float = 1.0, multi: bool = False) -> np.ndarray:
+    """Confidence per class. multi: one yes/no per condition, so several can be high at once and they need not add up to 1."""
+    return 1 / (1 + np.exp(-np.clip(logits / t, -60, 60))) if multi else softmax(logits, t)
+
+
 def nll(logits: np.ndarray, y: np.ndarray, t: float) -> float:
     p = softmax(logits, t)
     return float(-np.log(np.clip(p[np.arange(len(y)), y], 1e-12, None)).mean())
 
 
-def fit_temperature(logits: np.ndarray, y: np.ndarray) -> float:
-    """Temperature scaling (Guo et al. 2017): one scalar fitted by NLL on the validation split."""
+def fit_temperature(logits: np.ndarray, y: np.ndarray, multi: bool = False) -> float:
+    """Temperature scaling (Guo et al. 2017): one scalar fitted by NLL on the validation split.
+    multi: fitted so that the confidence of the leading condition says how often it is right."""
+    if multi:
+        top, hit = logits.max(1), logits.argmax(1) == y
+
+        def loss(t: float) -> float:
+            p = np.clip(probabilities(top, t, True), 1e-12, 1 - 1e-12)
+            return float(-np.where(hit, np.log(p), np.log(1 - p)).mean())
+
+        return float(minimize_scalar(loss, bounds=(0.05, 20.0), method="bounded").x)
     return float(minimize_scalar(lambda t: nll(logits, y, t), bounds=(0.05, 20.0), method="bounded").x)
 
 

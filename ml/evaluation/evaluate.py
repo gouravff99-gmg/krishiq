@@ -70,10 +70,10 @@ def predictions(run_dir, name: str, df: pd.DataFrame, compute) -> dict:
     return p
 
 
-def metrics(p: dict, classes: list[str], t: float) -> dict:
+def metrics(p: dict, classes: list[str], t: float, multi: bool = False) -> dict:
     keep = p["labels"] >= 0
     y, logits = p["labels"][keep], p["logits"][keep]
-    probs = cal.softmax(logits, t)
+    probs = cal.probabilities(logits, t, multi)
     pred = probs.argmax(1)
     present = sorted(set(y) | set(pred))  # rows of the confusion matrix
     true = sorted(set(y))  # averages run over classes that really occur in this split
@@ -86,7 +86,7 @@ def metrics(p: dict, classes: list[str], t: float) -> dict:
         "macro_precision": float(precision_score(y, pred, average="macro", labels=true, zero_division=0)),
         "macro_recall": float(recall_score(y, pred, average="macro", labels=true, zero_division=0)),
         "weighted_f1": float(f1_score(y, pred, average="weighted", labels=present)),
-        "ece_raw": cal.ece(cal.softmax(logits), y),
+        "ece_raw": cal.ece(cal.probabilities(logits, 1.0, multi), y),
         "ece_calibrated": cal.ece(probs, y),
         "nll_raw": cal.nll(logits, y, 1.0),
         "nll_calibrated": cal.nll(logits, y, t),
@@ -99,7 +99,7 @@ def metrics(p: dict, classes: list[str], t: float) -> dict:
 
 def outcomes(p: dict, t: float, op: dict) -> np.ndarray:
     """What the app answers per photo: -2 not sugarcane, -1 uncertain, else the class index of a reliable result."""
-    probs = cal.softmax(p["logits"], t)
+    probs = cal.probabilities(p["logits"], t, op.get("multi", False))
     best = np.where(probs.max(1) >= op["confidence_threshold"], probs.argmax(1), -1)
     return np.where(p["sugarcane"] < op["sugarcane_threshold"], -2, best)
 
@@ -135,7 +135,7 @@ def main() -> None:
     ap.add_argument("--run")
     args = ap.parse_args()
     model, meta, run_dir, epoch = load_run(args.arch, args.run)
-    classes, size, dev = meta["classes"], meta["img_size"], device()
+    classes, size, dev, multi = meta["classes"], meta["img_size"], device(), meta.get("head") == "multi"
     model.to(dev)
 
     splits = pd.read_csv(PROCESSED / "splits.csv")
@@ -152,14 +152,14 @@ def main() -> None:
     preds["validation_field"] = field
     val = pick(both, both["labels"] >= 0)
     new = pick(preds["calibration"], preds["calibration"]["labels"] >= 0)
-    t = max(cal.fit_temperature(val["logits"], val["labels"]), cal.fit_temperature(new["logits"], new["labels"]))
+    t = max(cal.fit_temperature(val["logits"], val["labels"], multi), cal.fit_temperature(new["logits"], new["labels"], multi))
     cane_thr = cal.domain_threshold(preds["calibration"]["sugarcane"], MAX_LOST)
     label_of = splits.set_index("path").label
 
     def limit(p: dict, risk: float) -> float:
         """Lowest confidence that keeps errors <= risk. A confident answer to a photo without a supported condition is an error."""
         p = pick(p, (p["sugarcane"] >= cane_thr) & (label_of.loc[p["path"]].to_numpy() != UNDECIDED))
-        probs = cal.softmax(p["logits"], t)
+        probs = cal.probabilities(p["logits"], t, multi)
         return cal.threshold_for_risk(probs.max(1), probs.argmax(1) == p["labels"], risk)[0]
 
     familiar_thr, shifted_thr = limit(both, TARGET_RISK), limit(preds["calibration"], SHIFTED_RISK)
@@ -167,12 +167,12 @@ def main() -> None:
 
     def at_limit(p: dict) -> tuple[float, float]:
         """Share of supported photos answered with confidence, and how many of those answers are wrong."""
-        probs = cal.softmax(p["logits"], t)
+        probs = cal.probabilities(p["logits"], t, multi)
         sure = probs.max(1) >= conf_thr
         return float(sure.mean()), float((probs.argmax(1) != p["labels"])[sure].mean())
 
     (val_cov, val_risk), (new_cov, new_risk) = at_limit(val), at_limit(new)
-    op = {"target_risk": TARGET_RISK, "shifted_risk": SHIFTED_RISK, "confidence_threshold": conf_thr,
+    op = {"multi": multi, "target_risk": TARGET_RISK, "shifted_risk": SHIFTED_RISK, "confidence_threshold": conf_thr,
           "threshold_validation": familiar_thr, "threshold_calibration_source": shifted_thr,
           "val_coverage": val_cov, "val_selective_risk": val_risk,
           "calibration_coverage": new_cov, "calibration_selective_risk": new_risk,
@@ -198,7 +198,7 @@ def main() -> None:
         if not (p["labels"] >= 0).any():
             continue
         p = pick(p, p["labels"] >= 0)
-        m = metrics(p, classes, t)
+        m = metrics(p, classes, t, multi)
         # selective prediction at the frozen validation operating point
         o = outcomes(p, t, op)
         accepted = o >= 0
@@ -207,7 +207,7 @@ def main() -> None:
                           "sugarcane_pass_rate": float((o != -2).mean()),
                           "old_gate_pass_rate": float((ood.score(p["features"], stats) <= old_thr).mean())}
         if name in ("test", "external"):
-            m["by_source"] = {s: metrics(pick(p, p["source"] == s), classes, t) | {"outcomes": rates(o[p["source"] == s])}
+            m["by_source"] = {s: metrics(pick(p, p["source"] == s), classes, t, multi) | {"outcomes": rates(o[p["source"] == s])}
                               for s in sorted(set(p["source"]))}
         result["splits"][name] = m
         print(f"{name}: acc={m['accuracy']:.4f} macroF1={m['macro_f1']:.4f} ECE {m['ece_raw']:.3f}->{m['ece_calibrated']:.3f} "

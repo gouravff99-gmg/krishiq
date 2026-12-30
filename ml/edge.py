@@ -2,7 +2,7 @@
 
 Outputs for a (B, 3, S, S) normalised input:
   logits     (B, C)        raw disease output
-  probs      (B, C)        temperature-calibrated softmax
+  probs      (B, C)        temperature-calibrated confidence: softmax, or one sigmoid per condition (multi)
   sugarcane  (B,)          probability that the photo shows sugarcane (separate head)
   cams       (B, C, h, w)  un-rectified Grad-CAM map per class
 
@@ -39,9 +39,9 @@ def head_gradient(model: nn.Module, arch: str, pooled: torch.Tensor) -> torch.Te
 
 
 class EdgeModel(nn.Module):
-    def __init__(self, model: nn.Module, arch: str, temperature: float):
+    def __init__(self, model: nn.Module, arch: str, temperature: float, multi: bool = False):
         super().__init__()
-        self.m, self.arch, self.t = model, arch, temperature
+        self.m, self.arch, self.t, self.multi = model, arch, temperature, multi
 
     def forward(self, x: torch.Tensor):
         fmap = self.m.forward_features(x)
@@ -50,4 +50,5 @@ class EdgeModel(nn.Module):
         logits = out[:, :-1]
         g = head_gradient(self.m, self.arch, fmap.mean((2, 3)))[:, :-1]
         cams = (g @ fmap.flatten(2)).reshape(x.shape[0], -1, fmap.shape[2], fmap.shape[3])
-        return logits, torch.softmax(logits / self.t, 1), torch.sigmoid(out[:, -1]), cams
+        probs = torch.sigmoid(logits / self.t) if self.multi else torch.softmax(logits / self.t, 1)
+        return logits, probs, torch.sigmoid(out[:, -1]), cams

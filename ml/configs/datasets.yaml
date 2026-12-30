@@ -152,6 +152,51 @@ datasets:
     role: skip
     skip_reason: Karnataka, but labelled only healthy / diseased, and Mendeley needs a manual browser download. Not inspected yet.
 
+  - key: kalhoro_2026
+    folder: source_11_kalhoro
+    provider: mendeley
+    mendeley_id: rzh99cj2rj
+    version: 1
+    origin_doi: 10.17632/rzh99cj2rj.1
+    page: https://data.mendeley.com/datasets/rzh99cj2rj/1
+    title: Sugarcane Diseases (Pakistan)
+    authors: Kalhoro I., Hussain R., Shaikh H.
+    licence: CC BY 4.0
+    role: skip
+    skip_reason: Not downloaded, Mendeley needs a browser. The API lists 1,020 photos (leaf scald 439, mosaic 375, grassy shoot 206); the folders REDROT and WILT exist but list no files.
+
+  # The next two state no licence. They are only measured with (ml/evaluation/blind_test.py): never trained on, packed or passed on.
+  - key: rushizzz_2024
+    folder: source_12_rushizzz
+    provider: github
+    page: https://github.com/Rushizzz/Dataset-for-sugarcane-disease
+    commit: ae8d3a9877b2aec088c5c32fc04eb09a651d19c4
+    title: Dataset-for-sugarcane-disease
+    authors: Rushizzz (GitHub)
+    licence: none stated
+    role: skip
+    skip_reason: Blind test only. 2,900 original phone photos (HEIC), March 2024.
+
+  - key: alikhan_2022
+    folder: source_13_alikhan
+    provider: url
+    page: https://www.kaggle.com/datasets/alihussainkhan24/red-rot-sugarcane-disease-leaf-dataset
+    title: Red Rot Sugarcane Disease Leaf Dataset
+    authors: Ali Khan
+    licence: unknown, as stated by Kaggle
+    role: skip
+    skip_reason: Blind test only. Over 900 photos, healthy and red rot.
+
+  - key: roshitab_2023
+    folder: source_14_roshitab
+    provider: url
+    page: https://www.kaggle.com/datasets/roshitab/sugarcane-leaf-disease-dataset
+    title: Sugarcane Leaf Disease Dataset (one farm, India)
+    authors: Roshita B
+    licence: Apache 2.0
+    role: skip
+    skip_reason: Not independent. 1,394 of 1,769 files match photos of daphal_koli_2022, which we train on (perceptual hash, up to 10 of 64 bits). As a test it would leak.
+
   # ---- Not sugarcane: teach the domain detector. Grasses that look like cane matter most. ----
   - key: neg_rice
     folder: neg_rice
@@ -209,6 +254,49 @@ datasets:
     role: negative_pool
     sample: 1500
     note: Everyday photos (people, objects, scenes, plants).
+
+  - key: neg_millet_bf
+    folder: neg_millet_bf
+    provider: huggingface
+    hf_repo: InriaXagriscienceFM/pearl_millet_disease_zenodo_classification
+    hf_path: data
+    origin_doi: 10.5281/zenodo.17086194
+    page: https://zenodo.org/records/17086194
+    title: Healthy and pathogen-affected pearl millet leaves (Burkina Faso)
+    authors: ACRA, PLANTHEAD / EWA-BELT project (2025)
+    licence: CC BY 4.0
+    role: negative_pool
+    note: Diseased millet leaves. The test probe ood_millet comes from another source.
+
+  - key: neg_maize_tz
+    folder: neg_maize_tz
+    provider: huggingface
+    hf_repo: InriaXagriscienceFM/maize_corn_labeled_of_healthy_and_diseased_classification
+    hf_path: data
+    hf_files: [train-00030-of-00078.parquet, train-00076-of-00078.parquet]
+    origin_doi: 10.5281/zenodo.15685236
+    page: https://zenodo.org/records/15685236
+    title: A Labeled Dataset of Healthy and Diseased Maize from Tanzania
+    authors: Mduma N., Laizer H., Kiriba D. (2025)
+    licence: CC BY 4.0
+    role: negative_pool
+    sample: 800
+    note: Maize with streak virus and lethal necrosis, which looks like sugarcane mosaic. Two of 78 shards.
+
+  - key: neg_maize_spots
+    folder: neg_maize_spots
+    provider: huggingface
+    hf_repo: InriaXagriscienceFM/maize_corn_consolidated_corn_classification
+    hf_path: data
+    hf_files: [train-00000-of-00008.parquet, train-00001-of-00008.parquet, train-00005-of-00008.parquet, train-00006-of-00008.parquet]
+    origin_doi: null
+    page: https://www.kaggle.com/datasets/yasirahmad0810/consolidated-corn-dataset
+    title: Consolidated corn dataset (rust, grey leaf spot, northern blight, healthy)
+    authors: Yasir Ahmad (compilation)
+    licence: MIT, as stated by the compiler; the original sources are not listed
+    role: negative_pool
+    sample: 800
+    note: Spotted maize leaves. Confident "mosaic" answers on spotted maize were the main maize error. Four of eight shards.
 
   # ---- Out-of-distribution probes (never trained on; only used to report rejection rates) ----
   - key: ood_flowers102

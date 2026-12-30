@@ -1,5 +1,6 @@
 # Python
 .venv/
+.venv-xpu/
 __pycache__/
 *.pyc
 .pytest_cache/
@@ -46,3 +47,4 @@ keystore.properties
 *.aab
 .ruff_cache/
 *.egg-info/
+dataset/blind_test/**

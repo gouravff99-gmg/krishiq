@@ -10,6 +10,7 @@ numpy==1.26.4
 pandas==2.2.3
 matplotlib==3.9.2
 pillow==11.0.0
+pillow-heif==1.9.0  # HEIC photos in the blind test
 imagehash==4.3.1
 grad-cam==1.5.4
 mlflow==2.18.0

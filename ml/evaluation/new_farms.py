@@ -21,7 +21,6 @@ from ml.evaluation.evaluate import load_run, outcomes
 from ml.evaluation.robustness import run_model, wilson
 from ml.paths import REPORTS, ROOT
 from ml.training.models import device
-from ml.uncertainty import calibration as cal
 
 FARMS = {"pakistan_healthy": ("dataset/raw/source_9_pyricane/Healthy", "healthy"),
          "mandya_unlabelled": ("dataset/raw/source_8_mandya_vcfarm/sample", None)}
@@ -49,7 +48,7 @@ def main() -> None:
         for farm, (_, label) in FARMS.items():
             x = np.stack([eval_transform(meta["img_size"])(image=i)["image"].numpy() for i in photos[farm]])
             logits, cane = run_model(model, x, dev)
-            top = np.array(meta["classes"])[cal.softmax(logits, ev["temperature"]).argmax(1)]
+            top = np.array(meta["classes"])[logits.argmax(1)]
             o = outcomes({"logits": logits, "sugarcane": cane}, ev["temperature"], ev["operating_point"])
             r = {"n": len(x), "refused": int((o == -2).sum()), "confident": int((o >= 0).sum()), "leading_class": dict(Counter(top.tolist()).most_common())}
             if label:

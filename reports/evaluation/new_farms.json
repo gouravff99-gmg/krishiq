@@ -1,0 +1,78 @@
+{
+  "pakistan_healthy": {
+    "20261229-125041": {
+      "n": 160,
+      "refused": 3,
+      "confident": 87,
+      "leading_class": {
+        "healthy": 108,
+        "red_rot": 22,
+        "pokkah_boeng": 14,
+        "mosaic": 9,
+        "yellow_leaf": 4,
+        "brown_spot": 2,
+        "grassy_shoot": 1
+      },
+      "right": 108,
+      "accuracy": 0.675,
+      "accuracy_95ci": [
+        0.5990599383865775,
+        0.742733598785911
+      ],
+      "confident_wrong": 18
+    },
+    "20261229-185831": {
+      "n": 160,
+      "refused": 1,
+      "confident": 95,
+      "leading_class": {
+        "healthy": 130,
+        "red_rot": 10,
+        "yellow_leaf": 9,
+        "mosaic": 4,
+        "pokkah_boeng": 4,
+        "brown_spot": 2,
+        "smut": 1
+      },
+      "right": 130,
+      "accuracy": 0.8125,
+      "accuracy_95ci": [
+        0.7449590373864503,
+        0.8653865647072791
+      ],
+      "confident_wrong": 3
+    }
+  },
+  "mandya_unlabelled": {
+    "20261229-125041": {
+      "n": 91,
+      "refused": 4,
+      "confident": 50,
+      "leading_class": {
+        "rust": 56,
+        "red_rot": 24,
+        "mosaic": 3,
+        "dried_leaf": 3,
+        "healthy": 2,
+        "grassy_shoot": 1,
+        "brown_spot": 1,
+        "yellow_leaf": 1
+      }
+    },
+    "20261229-185831": {
+      "n": 91,
+      "refused": 2,
+      "confident": 56,
+      "leading_class": {
+        "rust": 53,
+        "red_rot": 26,
+        "mosaic": 4,
+        "healthy": 3,
+        "dried_leaf": 2,
+        "smut": 1,
+        "brown_spot": 1,
+        "yellow_leaf": 1
+      }
+    }
+  }
+}

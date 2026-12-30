@@ -25,4 +25,4 @@ not_sugarcane test: {'n': 499, 'refused_not_sugarcane': 1.0, 'uncertain': 0.0, '
 unfamiliar_condition calibration: {'n': 306, 'refused_not_sugarcane': 0.0, 'uncertain': 0.5522875816993464, 'reliable': 0.4477124183006536, 'old_gate_refused': 0.3006535947712418}
 unfamiliar_condition external: {'n': 766, 'refused_not_sugarcane': 0.0026109660574412533, 'uncertain': 0.6057441253263708, 'reliable': 0.391644908616188, 'old_gate_refused': 0.412532637075718}
 unfamiliar_condition test: {'n': 87, 'refused_not_sugarcane': 0.0, 'uncertain': 1.0, 'reliable': 0.0, 'old_gate_refused': 0.5517241379310345}
-wrote C:\Users\G M GOURAV\Desktop\krishiq-main\experiments\convnext\runs\20261229-111139\eval.json
+wrote experiments\convnext\runs\20261229-111139\eval.json

@@ -2,7 +2,7 @@
 
 > **Update, 29 December 2026.** The three "blocked" Mendeley sources below are now available as AgML mirrors on Hugging Face
 > and were downloaded and checksum-verified. The section "Consequence for this build" describes the first model only.
-> Current state: [DATASET_DIVERSITY_REPORT.md](../../documentation/DATASET_DIVERSITY_REPORT.md).
+> Current state: [DATASET_REPORT.md](../../documentation/DATASET_REPORT.md).
 
 Generated 2026-12-24. Provenance source of truth: `dataset/metadata/dataset_sources.csv`,
 `ml/configs/datasets.yaml`, and each `dataset/raw/<source>/SOURCE.json`.

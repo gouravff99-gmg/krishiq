@@ -10,4 +10,4 @@
 {"epoch": 10, "train_loss": 0.6208297945185249, "val_acc": 0.9682151589242054, "val_macro_f1": 0.9654767601354163, "val_domain_acc": 0.9972390944229708, "epoch_seconds": 172.67351055145264}
 {"epoch": 11, "train_loss": 0.6130634132635633, "val_acc": 0.9625101874490628, "val_macro_f1": 0.9595114266475003, "val_domain_acc": 0.9972390944229708, "epoch_seconds": 171.97440886497498}
 {"epoch": 12, "train_loss": 0.6072313205454262, "val_acc": 0.9616951915240424, "val_macro_f1": 0.9594271210613573, "val_domain_acc": 0.9972390944229708, "epoch_seconds": 172.4050567150116}
-best val macro-F1 0.9655 -> C:\Users\G M GOURAV\Desktop\krishiq-main\experiments\efficientnet_b0\runs\20261229-103623\best.pt
+best val macro-F1 0.9655 -> experiments\efficientnet_b0\runs\20261229-103623\best.pt

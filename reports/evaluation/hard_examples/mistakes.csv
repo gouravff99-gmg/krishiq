@@ -1,0 +1,1105 @@
+split,source,path,true,predicted,confidence,margin,sugarcane,answer,kind
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__d083e9114a.jpg,not_sugarcane,grassy_shoot,0.995,0.995,0.998,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__5bf59310a4.jpg,not_sugarcane,healthy,0.995,0.991,0.999,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__ad4e90b6d4.jpg,not_sugarcane,pokkah_boeng,0.992,0.988,0.993,confident,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__b88dea7248.jpg,not_sugarcane,mosaic,0.969,0.957,1.0,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__1295d4005e.jpg,not_sugarcane,banded_chlorosis,0.969,0.958,1.0,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__64f32722cf.jpg,not_sugarcane,healthy,0.966,0.952,0.999,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__feb55a2c89.jpg,not_sugarcane,rust,0.965,0.957,0.834,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__938313f4e7.jpg,not_sugarcane,healthy,0.965,0.951,0.99,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__90f833c2cd.jpg,not_sugarcane,rust,0.964,0.952,0.986,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__c84e01c28d.jpg,not_sugarcane,rust,0.963,0.958,0.795,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__796658f6c6.jpg,not_sugarcane,healthy,0.962,0.938,0.99,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__ac9add6a8a.jpg,not_sugarcane,grassy_shoot,0.962,0.935,0.999,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__f216773285.jpg,not_sugarcane,grassy_shoot,0.959,0.934,0.997,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__db03704aad.jpg,not_sugarcane,healthy,0.957,0.941,0.998,confident,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__00d521d422.jpg,not_sugarcane,mosaic,0.952,0.934,0.999,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__cfbfe368c0.jpg,not_sugarcane,red_rot,0.951,0.927,0.998,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__d2969c34c8.jpg,not_sugarcane,rust,0.948,0.937,0.933,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__e4510e10fa.jpg,not_sugarcane,rust,0.943,0.926,0.976,confident,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__eb868d1a7c.jpg,not_sugarcane,mosaic,0.937,0.919,1.0,confident,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__89d3156944.jpg,not_sugarcane,mosaic,0.931,0.914,0.999,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__264ef94004.jpg,not_sugarcane,rust,0.93,0.913,0.995,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__6870d520f7.jpg,not_sugarcane,rust,0.928,0.915,0.867,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__8f12254b3f.jpg,not_sugarcane,rust,0.922,0.908,0.626,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__6f184685b7.jpg,not_sugarcane,rust,0.921,0.895,0.896,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__2188c2b4f7.jpg,not_sugarcane,dried_leaf,0.912,0.864,1.0,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__d01bd4f984.jpg,not_sugarcane,rust,0.911,0.876,0.998,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__66d5923342.jpg,not_sugarcane,rust,0.91,0.893,0.553,confident,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__cfe06ef379.jpg,not_sugarcane,mosaic,0.907,0.872,1.0,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__b984a2465a.jpg,not_sugarcane,rust,0.894,0.876,0.831,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__c84de174ad.jpg,not_sugarcane,rust,0.888,0.865,0.675,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__dfa122d4a6.jpg,not_sugarcane,rust,0.888,0.839,0.647,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__96d284e62c.jpg,not_sugarcane,rust,0.887,0.87,0.608,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__e4b8467df4.jpg,not_sugarcane,healthy,0.887,0.84,0.995,confident,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__d1e783d97d.jpg,not_sugarcane,mosaic,0.885,0.868,1.0,confident,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__0fb3b7e999.jpg,not_sugarcane,mosaic,0.882,0.852,1.0,confident,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__c9bc279eac.jpg,not_sugarcane,mosaic,0.875,0.836,1.0,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__b67cd27281.jpg,not_sugarcane,rust,0.874,0.795,0.995,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__39e3cf8021.jpg,not_sugarcane,rust,0.87,0.848,0.685,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__abd425893e.jpg,not_sugarcane,rust,0.87,0.837,0.802,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__cab7f9492e.jpg,not_sugarcane,healthy,0.868,0.796,0.999,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__1b895d3fe0.jpg,not_sugarcane,rust,0.861,0.827,0.95,confident,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__cb0debf4e6.jpg,not_sugarcane,healthy,0.86,0.834,0.807,confident,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__3501a2df05.jpg,not_sugarcane,mosaic,0.86,0.811,1.0,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__48ac2b7645.jpg,not_sugarcane,grassy_shoot,0.859,0.776,0.995,confident,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__bee17e6b9a.jpg,not_sugarcane,mosaic,0.856,0.82,1.0,confident,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__8b16ba69aa.jpg,not_sugarcane,mosaic,0.852,0.82,0.999,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__e4c16e7452.jpg,not_sugarcane,healthy,0.852,0.803,0.87,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__4d5e8ee446.jpg,not_sugarcane,healthy,0.851,0.747,1.0,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__cfdcb70cf5.jpg,not_sugarcane,red_rot,0.851,0.814,0.996,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__eb13cb8b72.jpg,not_sugarcane,rust,0.849,0.803,0.576,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__4a6056a06d.jpg,not_sugarcane,rust,0.848,0.739,0.999,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__3804edb089.jpg,not_sugarcane,rust,0.846,0.747,0.979,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__d2bc47eca4.jpg,not_sugarcane,rust,0.845,0.816,0.748,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__09bdaa6608.jpg,not_sugarcane,rust,0.838,0.801,0.877,confident,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__ea2de4f37f.jpg,not_sugarcane,mosaic,0.834,0.765,0.995,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__bb4f5cc559.jpg,not_sugarcane,rust,0.832,0.807,0.621,confident,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__1dcbb99ad5.jpg,not_sugarcane,mosaic,0.83,0.788,1.0,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__2e33aa62c9.jpg,not_sugarcane,rust,0.83,0.798,0.907,confident,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__f9caf2f86a.jpg,not_sugarcane,mosaic,0.829,0.738,1.0,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__1c089d19c4.jpg,not_sugarcane,rust,0.827,0.792,0.779,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__007d36d557.jpg,not_sugarcane,yellow_leaf,0.826,0.766,0.97,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__bd292f9afc.jpg,not_sugarcane,healthy,0.823,0.724,0.98,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__3537abb3e5.jpg,not_sugarcane,rust,0.822,0.797,0.854,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__19ad9ab6c1.jpg,not_sugarcane,red_rot,0.822,0.694,1.0,confident,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__403e9d979a.jpg,not_sugarcane,mosaic,0.818,0.751,1.0,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__2ac34ed8e4.jpg,not_sugarcane,rust,0.818,0.776,0.847,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__7e287f535d.jpg,not_sugarcane,rust,0.817,0.755,0.975,confident,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__d229b975f0.jpg,not_sugarcane,mosaic,0.813,0.764,0.998,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__78287bb672.jpg,not_sugarcane,banded_chlorosis,0.81,0.719,0.998,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__84df1336c1.jpg,not_sugarcane,healthy,0.806,0.712,0.994,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__36adf2b911.jpg,not_sugarcane,yellow_leaf,0.805,0.675,1.0,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__4a7d114486.jpg,not_sugarcane,rust,0.804,0.768,0.73,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__896a228259.jpg,not_sugarcane,red_rot,0.804,0.655,0.964,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__420afeddab.jpg,not_sugarcane,healthy,0.803,0.73,0.998,confident,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__3ba07904df.jpg,not_sugarcane,mosaic,0.8,0.737,1.0,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__84bd267d28.jpg,not_sugarcane,healthy,0.8,0.668,0.998,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__ff2f84677d.jpg,not_sugarcane,red_rot,0.799,0.733,0.869,confident,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__33fdc90b01.jpg,not_sugarcane,mosaic,0.797,0.72,1.0,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__b203681a76.jpg,not_sugarcane,rust,0.797,0.688,0.968,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__9d2d7f93d6.jpg,not_sugarcane,rust,0.794,0.671,0.997,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__ed7df4a5e6.jpg,not_sugarcane,grassy_shoot,0.791,0.677,0.888,confident,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__36ba132b51.jpg,not_sugarcane,pokkah_boeng,0.79,0.723,0.989,confident,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__bb6fc8a133.jpg,not_sugarcane,rust,0.789,0.71,0.67,confident,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__95f1e54966.jpg,not_sugarcane,mosaic,0.782,0.738,1.0,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__f422f03600.jpg,not_sugarcane,rust,0.782,0.738,0.819,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__8031aed7fc.jpg,not_sugarcane,mosaic,0.776,0.721,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__bd471f4c6a.jpg,not_sugarcane,pokkah_boeng,0.773,0.704,0.975,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__65d221dc5b.jpg,not_sugarcane,rust,0.762,0.628,0.705,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__71a3035c71.jpg,not_sugarcane,red_rot,0.759,0.649,0.973,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__28afd309dd.jpg,not_sugarcane,healthy,0.755,0.569,0.99,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__c32180cb69.jpg,not_sugarcane,banded_chlorosis,0.75,0.682,0.987,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__989d2435d2.jpg,not_sugarcane,mosaic,0.749,0.625,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__5800252c5e.jpg,not_sugarcane,yellow_leaf,0.747,0.674,0.999,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__69a3f3a20a.jpg,not_sugarcane,mosaic,0.745,0.651,1.0,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__2403ca0a16.jpg,not_sugarcane,rust,0.739,0.697,0.636,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__33a3643e57.jpg,not_sugarcane,rust,0.739,0.664,0.98,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__fee7d54dda.jpg,not_sugarcane,healthy,0.739,0.625,0.972,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__47f856d532.jpg,not_sugarcane,healthy,0.736,0.67,0.891,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__96ba36ee2a.jpg,not_sugarcane,dried_leaf,0.736,0.629,0.629,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__f50628fbf4.jpg,not_sugarcane,mosaic,0.731,0.691,0.979,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__7fde2aa545.jpg,not_sugarcane,rust,0.731,0.683,0.875,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__71b03b4c93.jpg,not_sugarcane,rust,0.731,0.678,0.985,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__1590f65e8a.jpg,not_sugarcane,mosaic,0.728,0.631,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__f8a886a1db.jpg,not_sugarcane,mosaic,0.727,0.667,0.999,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__68c6621768.jpg,not_sugarcane,red_rot,0.726,0.587,0.532,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__897d5188c2.jpg,not_sugarcane,rust,0.725,0.678,0.652,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__03378ca4bd.jpg,not_sugarcane,mosaic,0.723,0.679,1.0,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__f543550d80.jpg,not_sugarcane,rust,0.716,0.64,0.935,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__eaa22cb586.jpg,not_sugarcane,banded_chlorosis,0.715,0.624,0.998,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__ad36422311.jpg,not_sugarcane,banded_chlorosis,0.714,0.599,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__d537ceab7c.jpg,not_sugarcane,mosaic,0.708,0.649,0.997,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__6f19247995.jpg,not_sugarcane,banded_chlorosis,0.7,0.47,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__36a416d00f.jpg,not_sugarcane,dried_leaf,0.697,0.513,0.934,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__f4457dcd7f.jpg,not_sugarcane,mosaic,0.696,0.648,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__0f67dd1548.jpg,not_sugarcane,mosaic,0.694,0.548,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__ec3928f5d1.jpg,not_sugarcane,mosaic,0.694,0.589,1.0,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__a3dcb4b6ae.jpg,not_sugarcane,rust,0.692,0.637,0.617,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__f2894e31cd.jpg,not_sugarcane,healthy,0.692,0.588,0.534,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__f1afc78560.jpg,not_sugarcane,yellow_leaf,0.69,0.523,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__5edf4560f2.jpg,not_sugarcane,healthy,0.688,0.569,0.659,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__60a0caba34.jpg,not_sugarcane,healthy,0.686,0.639,0.767,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__70458d9572.jpg,not_sugarcane,red_rot,0.686,0.422,0.999,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__dca21fa984.jpg,not_sugarcane,yellow_leaf,0.683,0.528,0.892,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__b3fc9f8db5.jpg,not_sugarcane,mosaic,0.682,0.636,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__f9bfc40437.jpg,not_sugarcane,dried_leaf,0.682,0.547,0.995,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__0187854cad.jpg,not_sugarcane,rust,0.681,0.608,0.84,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__00750015f0.jpg,not_sugarcane,dried_leaf,0.679,0.48,0.986,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__d0501ef2fd.jpg,not_sugarcane,rust,0.675,0.574,0.728,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__000a3ad912.jpg,not_sugarcane,red_rot,0.674,0.557,0.944,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__505c9514eb.jpg,not_sugarcane,healthy,0.666,0.578,0.818,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__dd3f0d0095.jpg,not_sugarcane,rust,0.665,0.591,0.817,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__4fbc462ced.jpg,not_sugarcane,yellow_leaf,0.665,0.426,0.852,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__19b9ae38e7.jpg,not_sugarcane,mosaic,0.663,0.606,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__d02e190d44.jpg,not_sugarcane,mosaic,0.659,0.496,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__15a1b634cf.jpg,not_sugarcane,healthy,0.657,0.527,0.501,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__fd6a35b52e.jpg,not_sugarcane,healthy,0.655,0.399,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__cb8a650547.jpg,not_sugarcane,mosaic,0.654,0.523,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__92d38ae73f.jpg,not_sugarcane,healthy,0.652,0.497,0.56,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__bf76adbaf5.jpg,not_sugarcane,banded_chlorosis,0.652,0.518,0.995,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__af9b0b5794.jpg,not_sugarcane,mosaic,0.649,0.467,1.0,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__e2d05be4ce.jpg,not_sugarcane,rust,0.638,0.55,0.564,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__2716e04fa4.jpg,not_sugarcane,rust,0.634,0.545,0.6,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__48eb923e70.jpg,not_sugarcane,rust,0.633,0.573,0.627,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__442c9862aa.jpg,not_sugarcane,red_rot,0.629,0.439,0.923,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__ca20a27f89.jpg,not_sugarcane,rust,0.626,0.572,0.965,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__cc8d7056b7.jpg,not_sugarcane,mosaic,0.621,0.552,1.0,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__54af80c63f.jpg,not_sugarcane,rust,0.62,0.536,0.753,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__bef1418262.jpg,not_sugarcane,pokkah_boeng,0.62,0.422,0.975,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__284d95bf04.jpg,not_sugarcane,rust,0.619,0.517,0.997,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__70de456749.jpg,not_sugarcane,mosaic,0.614,0.538,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__111f2e295a.jpg,not_sugarcane,rust,0.613,0.414,0.851,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__c2482e96d2.jpg,not_sugarcane,mosaic,0.61,0.507,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__c0064efecf.jpg,not_sugarcane,mosaic,0.608,0.481,0.985,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__d9722cdc6e.jpg,not_sugarcane,rust,0.608,0.297,0.997,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__1b222bec16.jpg,not_sugarcane,pokkah_boeng,0.607,0.454,0.999,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__19fa00c7c1.jpg,not_sugarcane,mosaic,0.606,0.502,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__3ae8c3a6eb.jpg,not_sugarcane,rust,0.597,0.499,0.788,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__89a4c90a03.jpg,not_sugarcane,dried_leaf,0.589,0.49,0.539,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__f1016b6721.jpg,not_sugarcane,dried_leaf,0.589,0.403,0.987,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__3c42351621.jpg,not_sugarcane,mosaic,0.587,0.454,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__fadb5d7924.jpg,not_sugarcane,mosaic,0.585,0.436,1.0,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__a7cc2d9517.jpg,not_sugarcane,rust,0.585,0.5,0.895,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__70ade6df77.jpg,not_sugarcane,dried_leaf,0.578,0.379,0.912,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__3b39f5ae8e.jpg,not_sugarcane,yellow_leaf,0.578,0.34,0.981,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__41a903ce8f.jpg,not_sugarcane,dried_leaf,0.577,0.325,0.975,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__916b7d8523.jpg,not_sugarcane,mosaic,0.577,0.373,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__8edd1ae5af.jpg,not_sugarcane,mosaic,0.57,0.494,0.999,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__7a166d757e.jpg,not_sugarcane,rust,0.564,0.451,0.754,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__20a3799412.jpg,not_sugarcane,grassy_shoot,0.564,0.305,0.996,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__01be2c3d54.jpg,not_sugarcane,rust,0.563,0.469,0.999,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__125d53eecd.jpg,not_sugarcane,rust,0.563,0.31,0.965,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__0815e4fb29.jpg,not_sugarcane,mosaic,0.56,0.475,0.999,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__e3ee261abe.jpg,not_sugarcane,healthy,0.557,0.462,0.995,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__5e1089fd46.jpg,not_sugarcane,grassy_shoot,0.546,0.271,0.902,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__28e5f77046.jpg,not_sugarcane,dried_leaf,0.545,0.376,0.882,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__9dc6fcb0b5.jpg,not_sugarcane,rust,0.542,0.463,0.582,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__bc9bd50aa8.jpg,not_sugarcane,mosaic,0.54,0.425,0.997,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__2da74b7a86.jpg,not_sugarcane,healthy,0.54,0.351,0.917,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__3e27db1aaa.jpg,not_sugarcane,rust,0.54,0.158,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__b8ffacdf1f.jpg,not_sugarcane,red_rot,0.539,0.335,0.788,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__e0a8b81c62.jpg,not_sugarcane,yellow_leaf,0.538,0.152,0.999,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__48759ea03d.jpg,not_sugarcane,mosaic,0.537,0.301,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__32bd6ac6c7.jpg,not_sugarcane,rust,0.537,0.37,0.948,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__63e8f8e631.jpg,not_sugarcane,rust,0.536,0.306,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__e8987ce58d.jpg,not_sugarcane,red_rot,0.532,0.297,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__dc809323bb.jpg,not_sugarcane,healthy,0.527,0.233,0.978,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__1ae7a92fea.jpg,not_sugarcane,mosaic,0.525,0.45,1.0,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__db6a05bb24.jpg,not_sugarcane,yellow_leaf,0.521,0.15,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__cdf52fad42.jpg,not_sugarcane,banded_chlorosis,0.521,0.213,0.971,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__46e9962365.jpg,not_sugarcane,mosaic,0.516,0.423,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__2e3ded0cf4.jpg,not_sugarcane,dried_leaf,0.51,0.301,0.995,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__380e408788.jpg,not_sugarcane,red_rot,0.509,0.315,0.647,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__94897fc36c.jpg,not_sugarcane,mosaic,0.505,0.324,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__fb31cb0e1b.jpg,not_sugarcane,rust,0.502,0.382,0.879,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__66957da59a.jpg,not_sugarcane,mosaic,0.499,0.381,0.998,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__d02e0652fe.jpg,not_sugarcane,healthy,0.499,0.237,0.753,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__50b4f765cd.jpg,not_sugarcane,dried_leaf,0.499,0.376,0.885,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__19038b2855.jpg,not_sugarcane,mosaic,0.494,0.377,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__30c058734e.jpg,not_sugarcane,mosaic,0.492,0.423,0.999,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__578417e7dd.jpg,not_sugarcane,rust,0.492,0.225,0.676,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__6a7623e473.jpg,not_sugarcane,healthy,0.492,0.317,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__b0d8c66306.jpg,not_sugarcane,mosaic,0.491,0.42,0.972,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__338486ceef.jpg,not_sugarcane,healthy,0.49,0.279,0.993,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__0943eb6325.jpg,not_sugarcane,red_rot,0.49,0.259,0.867,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__990af55016.jpg,not_sugarcane,mosaic,0.486,0.376,0.999,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__240ef09686.jpg,not_sugarcane,rust,0.486,0.18,0.821,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__fcc2a3f026.jpg,not_sugarcane,mosaic,0.485,0.164,0.974,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__48056dd876.jpg,not_sugarcane,healthy,0.484,0.168,0.909,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__4ac88a1334.jpg,not_sugarcane,mosaic,0.482,0.36,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__504050ba74.jpg,not_sugarcane,mosaic,0.482,0.366,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__9a572242c6.jpg,not_sugarcane,mosaic,0.482,0.359,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__f8278668c0.jpg,not_sugarcane,mosaic,0.481,0.169,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__aa25171c75.jpg,not_sugarcane,grassy_shoot,0.48,0.105,0.997,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__f2765d6e22.jpg,not_sugarcane,pokkah_boeng,0.48,0.36,0.985,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__ae1b5c5b31.jpg,not_sugarcane,yellow_leaf,0.479,0.14,0.856,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__1b1c71b309.jpg,not_sugarcane,rust,0.477,0.344,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__e93c081acf.jpg,not_sugarcane,rust,0.476,0.146,0.958,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__463fd3ec48.jpg,not_sugarcane,rust,0.475,0.197,0.793,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__17fcdd2040.jpg,not_sugarcane,mosaic,0.471,0.376,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__02c8f01918.jpg,not_sugarcane,healthy,0.466,0.312,0.977,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__c8885a5ced.jpg,not_sugarcane,dried_leaf,0.466,0.147,0.983,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__6cd2117230.jpg,not_sugarcane,rust,0.464,0.369,0.865,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__d81dcc9512.jpg,not_sugarcane,rust,0.461,0.328,0.998,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__641f619be2.jpg,not_sugarcane,mosaic,0.46,0.386,0.961,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__a57e2e8812.jpg,not_sugarcane,pokkah_boeng,0.459,0.003,0.864,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__1fe51d95a2.jpg,not_sugarcane,red_rot,0.447,0.243,0.967,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__97f6f8dd3d.jpg,not_sugarcane,yellow_leaf,0.447,0.187,0.915,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__25c72cc535.jpg,not_sugarcane,mosaic,0.446,0.314,0.974,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__01e8315a8e.jpg,not_sugarcane,banded_chlorosis,0.446,0.195,0.992,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__7700ca2581.jpg,not_sugarcane,yellow_leaf,0.444,0.208,0.975,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__9c53b5fa48.jpg,not_sugarcane,healthy,0.444,0.259,0.985,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__c1e73e2d82.jpg,not_sugarcane,grassy_shoot,0.443,0.127,0.706,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__cd8b9b741a.jpg,not_sugarcane,rust,0.438,0.276,0.755,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__1cf8886373.jpg,not_sugarcane,mosaic,0.436,0.205,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__300d3ca114.jpg,not_sugarcane,mosaic,0.434,0.186,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__949b6d6d6c.jpg,not_sugarcane,mosaic,0.43,0.292,0.988,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__752f078c5d.jpg,not_sugarcane,rust,0.43,0.124,0.974,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__1fb465db62.jpg,not_sugarcane,rust,0.428,0.315,0.516,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__8b70265b8a.jpg,not_sugarcane,mosaic,0.425,0.257,0.998,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__9e8abb1ab5.jpg,not_sugarcane,rust,0.424,0.326,0.963,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__4a136ff3d2.jpg,not_sugarcane,rust,0.424,0.3,0.999,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__79c25680c1.jpg,not_sugarcane,banded_chlorosis,0.424,0.202,0.991,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__8a6cfd139b.jpg,not_sugarcane,red_rot,0.422,0.255,0.924,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__fce403acf0.jpg,not_sugarcane,red_rot,0.421,0.121,0.97,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__8be44eb5d8.jpg,not_sugarcane,rust,0.42,0.141,0.85,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__b7a8c96b98.jpg,not_sugarcane,red_rot,0.417,0.27,0.746,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__3ed06ffc5f.jpg,not_sugarcane,yellow_leaf,0.416,0.107,0.961,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__d3379f4cbb.jpg,not_sugarcane,mosaic,0.413,0.153,0.999,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__a13bf0132b.jpg,not_sugarcane,dried_leaf,0.412,0.113,0.743,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__3a89eeb704.jpg,not_sugarcane,red_rot,0.41,0.224,0.924,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__a8d7062f2d.jpg,not_sugarcane,red_rot,0.41,0.266,0.996,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__f383f40f3b.jpg,not_sugarcane,banded_chlorosis,0.41,0.189,0.982,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__31c637204b.jpg,not_sugarcane,red_rot,0.409,0.016,0.994,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__40b74739f9.jpg,not_sugarcane,pokkah_boeng,0.407,0.209,0.975,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__dec2f1fbfa.jpg,not_sugarcane,red_rot,0.404,0.121,0.578,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__009fa2bfb9.jpg,not_sugarcane,red_rot,0.403,0.096,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__a8148eb830.jpg,not_sugarcane,rust,0.4,0.322,0.995,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__5d00647d17.jpg,not_sugarcane,rust,0.4,0.325,0.641,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__5b07c42b93.jpg,not_sugarcane,mosaic,0.399,0.14,0.916,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__930a988f1f.jpg,not_sugarcane,mosaic,0.396,0.25,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__cb229221a4.jpg,not_sugarcane,grassy_shoot,0.391,0.094,0.906,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__964b91f8b3.jpg,not_sugarcane,healthy,0.39,0.016,0.99,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__ddd0989d40.jpg,not_sugarcane,red_rot,0.39,0.058,0.992,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__436b2ec689.jpg,not_sugarcane,yellow_leaf,0.389,0.189,0.981,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__ea366b92cb.jpg,not_sugarcane,mosaic,0.389,0.068,0.839,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__e6c022f788.jpg,not_sugarcane,red_rot,0.386,0.24,0.915,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__f9eab9e175.jpg,not_sugarcane,red_rot,0.385,0.16,0.509,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__960e650a7d.jpg,not_sugarcane,healthy,0.383,0.212,0.978,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__1b2f4c08f2.jpg,not_sugarcane,rust,0.382,0.215,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__1ebe012df5.jpg,not_sugarcane,dried_leaf,0.381,0.178,0.88,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__4f10eff6e1.jpg,not_sugarcane,rust,0.379,0.274,0.986,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__ed487fa07b.jpg,not_sugarcane,red_rot,0.378,0.24,0.756,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__2e7465253d.jpg,not_sugarcane,red_rot,0.375,0.247,0.62,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__2a69fa4355.jpg,not_sugarcane,healthy,0.374,0.012,0.977,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__d258010226.jpg,not_sugarcane,red_rot,0.37,0.017,0.939,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__f8c7dcc1ac.jpg,not_sugarcane,yellow_leaf,0.363,0.171,0.986,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__344ec06710.jpg,not_sugarcane,mosaic,0.36,0.237,0.998,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__14a9032fc2.jpg,not_sugarcane,red_rot,0.36,0.027,0.998,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__cb65c3267d.jpg,not_sugarcane,rust,0.36,0.231,0.738,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__fe09cd345e.jpg,not_sugarcane,rust,0.36,0.226,0.916,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__b00c8f8cbb.jpg,not_sugarcane,rust,0.35,0.215,0.996,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__38c1e94059.jpg,not_sugarcane,rust,0.346,0.13,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__1182a62e54.jpg,not_sugarcane,yellow_leaf,0.346,0.182,0.628,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__0090783624.jpg,not_sugarcane,red_rot,0.345,0.198,0.653,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__b5d0207c15.jpg,not_sugarcane,healthy,0.342,0.08,0.628,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__221e38bcb4.jpg,not_sugarcane,rust,0.341,0.033,0.726,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__da863f09c1.jpg,not_sugarcane,red_rot,0.337,0.156,0.665,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__cdaa1b17eb.jpg,not_sugarcane,rust,0.336,0.194,0.87,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__a5fb5bcc08.jpg,not_sugarcane,yellow_leaf,0.335,0.008,0.605,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__9e7769b726.jpg,not_sugarcane,dried_leaf,0.335,0.113,0.975,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__c3c7de145e.jpg,not_sugarcane,rust,0.331,0.2,0.998,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__bc8382d6cc.jpg,not_sugarcane,mosaic,0.328,0.196,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__7f5f143f8e.jpg,not_sugarcane,rust,0.324,0.078,0.995,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__4f7156c33e.jpg,not_sugarcane,red_rot,0.323,0.081,0.999,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__24d433323b.jpg,not_sugarcane,mosaic,0.322,0.151,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__ad1e159ed4.jpg,not_sugarcane,rust,0.319,0.218,0.99,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__430ab889db.jpg,not_sugarcane,rust,0.318,0.109,0.997,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__3e504c6166.jpg,not_sugarcane,yellow_leaf,0.318,0.046,0.985,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__2874425f60.jpg,not_sugarcane,mosaic,0.317,0.132,0.953,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__38d937d8b9.jpg,not_sugarcane,mosaic,0.316,0.195,0.987,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__cd9500f1d1.jpg,not_sugarcane,healthy,0.312,0.13,0.97,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__9e28c49397.jpg,not_sugarcane,mosaic,0.311,0.161,0.979,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__1281659548.jpg,not_sugarcane,dried_leaf,0.308,0.026,0.997,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__227c875e53.jpg,not_sugarcane,banded_chlorosis,0.303,0.123,0.943,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__ed6c23cfce.jpg,not_sugarcane,healthy,0.303,0.103,0.896,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__3740d33049.jpg,not_sugarcane,rust,0.303,0.04,0.624,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__8d021dcb82.jpg,not_sugarcane,healthy,0.302,0.147,0.906,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__6984529c08.jpg,not_sugarcane,rust,0.302,0.034,0.701,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__99d74a927d.jpg,not_sugarcane,rust,0.301,0.101,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__a940568997.jpg,not_sugarcane,yellow_leaf,0.301,0.108,0.996,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__366101e4a6.jpg,not_sugarcane,healthy,0.3,0.069,0.669,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__b3ffc9639c.jpg,not_sugarcane,smut,0.297,0.165,0.683,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__9135c731ff.jpg,not_sugarcane,mosaic,0.297,0.128,0.999,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__669c33ca80.jpg,not_sugarcane,pokkah_boeng,0.296,0.015,0.809,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__3245af8207.jpg,not_sugarcane,red_rot,0.294,0.143,0.756,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__2eea334617.jpg,not_sugarcane,red_rot,0.293,0.136,0.776,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__aa7c36badc.jpg,not_sugarcane,brown_spot,0.292,0.139,0.962,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__ee1ded1175.jpg,not_sugarcane,dried_leaf,0.292,0.013,0.648,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__907a0548bf.jpg,not_sugarcane,banded_chlorosis,0.289,0.14,0.831,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__1cd6277b1f.jpg,not_sugarcane,yellow_leaf,0.286,0.123,0.973,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__cd861027a5.jpg,not_sugarcane,red_rot,0.285,0.003,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__cba9fe71a9.jpg,not_sugarcane,banded_chlorosis,0.285,0.02,0.992,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__1c8f3baf8e.jpg,not_sugarcane,healthy,0.284,0.106,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__760ccddbc5.jpg,not_sugarcane,mosaic,0.283,0.194,0.998,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__16a272ab62.jpg,not_sugarcane,yellow_leaf,0.283,0.032,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__6bb9cbfcc6.jpg,not_sugarcane,red_rot,0.281,0.15,0.894,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__a121f5e618.jpg,not_sugarcane,rust,0.281,0.103,0.999,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__3bf0387947.jpg,not_sugarcane,yellow_leaf,0.279,0.054,0.648,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__828de683d7.jpg,not_sugarcane,healthy,0.277,0.017,0.903,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__40a9e0dd29.jpg,not_sugarcane,dried_leaf,0.277,0.07,0.66,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__586b5a3476.jpg,not_sugarcane,healthy,0.276,0.054,0.669,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__047c8a9c8c.jpg,not_sugarcane,red_rot,0.275,0.064,0.999,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__8446ae2c02.jpg,not_sugarcane,dried_leaf,0.275,0.082,0.796,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__c36f545a3b.jpg,not_sugarcane,rust,0.275,0.164,0.77,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__ae501be00a.jpg,not_sugarcane,rust,0.272,0.156,0.882,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__eae572f289.jpg,not_sugarcane,dried_leaf,0.271,0.14,0.75,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__bb56558b69.jpg,not_sugarcane,mosaic,0.27,0.068,1.0,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__de71626224.jpg,not_sugarcane,healthy,0.269,0.115,0.882,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__9415a74566.jpg,not_sugarcane,mosaic,0.269,0.143,0.999,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__52ef94dbc7.jpg,not_sugarcane,red_rot,0.269,0.094,0.766,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__1fa9a9af4c.jpg,not_sugarcane,healthy,0.268,0.049,0.784,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__0d564833df.jpg,not_sugarcane,mosaic,0.267,0.056,0.868,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__bed1fd6833.jpg,not_sugarcane,healthy,0.265,0.082,0.604,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__bcc89d9898.jpg,not_sugarcane,dried_leaf,0.263,0.089,0.679,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__288fd6db72.jpg,not_sugarcane,mosaic,0.263,0.071,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__d6eee097d5.jpg,not_sugarcane,mosaic,0.26,0.109,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__281d6d161a.jpg,not_sugarcane,red_rot,0.26,0.132,0.64,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__1fcf464d2b.jpg,not_sugarcane,dried_leaf,0.254,0.01,0.982,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__28b33ee458.jpg,not_sugarcane,red_rot,0.252,0.007,0.688,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__90435ab699.jpg,not_sugarcane,dried_leaf,0.251,0.035,0.714,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__fd0f29a604.jpg,not_sugarcane,dried_leaf,0.249,0.087,0.502,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__976231fb7b.jpg,not_sugarcane,red_rot,0.249,0.14,0.958,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__bf4d8ede07.jpg,not_sugarcane,banded_chlorosis,0.248,0.041,0.996,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__5519e393bb.jpg,not_sugarcane,rust,0.245,0.002,0.999,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__10d7c9ec50.jpg,not_sugarcane,yellow_leaf,0.244,0.081,0.515,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__364f539478.jpg,not_sugarcane,mosaic,0.242,0.097,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__ef22cc6a0a.jpg,not_sugarcane,red_rot,0.242,0.124,0.725,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__ec52851ea0.jpg,not_sugarcane,mosaic,0.241,0.007,0.999,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__5280d9339b.jpg,not_sugarcane,red_rot,0.241,0.043,0.97,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__9045a2995f.jpg,not_sugarcane,dried_leaf,0.241,0.043,0.507,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__b4e21b0758.jpg,not_sugarcane,healthy,0.239,0.041,0.998,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__a3aa1084f4.jpg,not_sugarcane,yellow_leaf,0.238,0.005,0.858,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__42e7e2f428.jpg,not_sugarcane,red_rot,0.237,0.151,0.692,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__0497bc9f13.jpg,not_sugarcane,red_rot,0.236,0.115,0.52,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__b2381824c5.jpg,not_sugarcane,rust,0.236,0.131,0.94,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__70a5c900d2.jpg,not_sugarcane,brown_spot,0.235,0.09,0.591,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__c0cca75e97.jpg,not_sugarcane,rust,0.235,0.072,0.988,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__de4f4aa7c3.jpg,not_sugarcane,rust,0.235,0.09,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__ea2bd46638.jpg,not_sugarcane,rust,0.235,0.139,0.987,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__407e1d1fc8.jpg,not_sugarcane,red_rot,0.234,0.048,0.736,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__2d0cce6619.jpg,not_sugarcane,dried_leaf,0.233,0.039,0.543,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__7fcc6d2a44.jpg,not_sugarcane,red_rot,0.233,0.067,0.604,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__2952273f39.jpg,not_sugarcane,rust,0.233,0.029,0.63,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__72c3da2e2f.jpg,not_sugarcane,healthy,0.232,0.073,0.993,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__cda57f2fee.jpg,not_sugarcane,red_rot,0.23,0.104,0.541,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__4979f05e05.jpg,not_sugarcane,dried_leaf,0.229,0.013,0.555,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__b4250a53e4.jpg,not_sugarcane,rust,0.229,0.125,0.936,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__27607d4f99.jpg,not_sugarcane,banded_chlorosis,0.228,0.046,0.96,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__2ceede8a81.jpg,not_sugarcane,mosaic,0.228,0.062,0.995,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__80d010c3aa.jpg,not_sugarcane,red_rot,0.225,0.057,0.99,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__e379a7294c.jpg,not_sugarcane,healthy,0.224,0.083,0.532,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__9823d51a30.jpg,not_sugarcane,mosaic,0.223,0.101,0.874,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__93c3c3b8d8.jpg,not_sugarcane,mosaic,0.222,0.083,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__7ecb8ecf74.jpg,not_sugarcane,mosaic,0.221,0.08,0.95,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__aa352a0c28.jpg,not_sugarcane,red_rot,0.221,0.014,0.535,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__584cb3211c.jpg,not_sugarcane,grassy_shoot,0.216,0.04,0.689,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__977fbcf624.jpg,not_sugarcane,mosaic,0.212,0.025,1.0,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__d6fbdbe89c.jpg,not_sugarcane,rust,0.21,0.013,0.606,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__aba7f0fb3c.jpg,not_sugarcane,banded_chlorosis,0.209,0.026,0.807,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__797309e394.jpg,not_sugarcane,banded_chlorosis,0.204,0.048,0.66,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__933d6fc128.jpg,not_sugarcane,red_rot,0.201,0.002,0.714,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__fcb1dff602.jpg,not_sugarcane,rust,0.201,0.082,0.916,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__5e69848696.jpg,not_sugarcane,healthy,0.199,0.037,0.923,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__8030eca00f.jpg,not_sugarcane,red_rot,0.199,0.02,0.926,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__baa1a5b80a.jpg,not_sugarcane,healthy,0.194,0.022,0.597,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__27daf1fa85.jpg,not_sugarcane,brown_spot,0.193,0.068,0.803,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__e627542d4c.jpg,not_sugarcane,healthy,0.193,0.087,0.557,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__702a7c2054.jpg,not_sugarcane,red_rot,0.192,0.022,0.546,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__9a052ee5a5.jpg,not_sugarcane,rust,0.189,0.003,0.832,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__638ade6183.jpg,not_sugarcane,rust,0.188,0.076,0.934,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__09ea861562.jpg,not_sugarcane,rust,0.182,0.09,0.575,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__d1f56fd712.jpg,not_sugarcane,red_rot,0.181,0.044,0.981,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__eeea4ef104.jpg,not_sugarcane,brown_spot,0.178,0.057,0.56,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__0153d26d9b.jpg,not_sugarcane,red_rot,0.175,0.072,0.747,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__4cea7d639b.jpg,not_sugarcane,rust,0.175,0.051,0.99,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__d3ca2517b2.jpg,not_sugarcane,mosaic,0.174,0.049,0.91,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__3ce0c5c98b.jpg,not_sugarcane,red_rot,0.174,0.033,0.601,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__613675374f.jpg,not_sugarcane,rust,0.171,0.051,0.988,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__f5b142d926.jpg,not_sugarcane,red_rot,0.171,0.032,0.605,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__904999478c.jpg,not_sugarcane,rust,0.171,0.009,0.582,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__98f4a5b9ef.jpg,not_sugarcane,pokkah_boeng,0.169,0.02,0.902,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__41d724ff70.jpg,not_sugarcane,mosaic,0.161,0.004,0.736,uncertain,other plant or object accepted
+ood_rice_bd,ood_rice_bd,dataset\external_test\ood_probes\ood_rice_bd\ood_rice_bd__dad46d8127.jpg,not_sugarcane,yellow_leaf,0.159,0.001,0.555,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__e41dc5c579.jpg,not_sugarcane,rust,0.158,0.036,0.93,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__b83659e120.jpg,not_sugarcane,rust,0.156,0.007,0.751,uncertain,other plant or object accepted
+ood_millet,ood_millet,dataset\external_test\ood_probes\ood_millet\ood_millet__c7547291a5.jpg,not_sugarcane,pokkah_boeng,0.156,0.001,0.521,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__3fb2b57e38.jpg,not_sugarcane,mosaic,0.155,0.025,1.0,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__7aa48f640b.jpg,not_sugarcane,red_rot,0.15,0.027,0.56,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__e60d3ae789.jpg,not_sugarcane,mosaic,0.15,0.005,0.998,uncertain,other plant or object accepted
+ood_dtd,ood_dtd,dataset\external_test\ood_probes\ood_dtd\ood_dtd__dcad01c626.jpg,not_sugarcane,healthy,0.138,0.033,0.6,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__0da7a5ba6f.jpg,not_sugarcane,mosaic,0.138,0.034,0.996,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__3b9a277d16.jpg,not_sugarcane,sett_rot,0.132,0.003,0.756,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__fb4d6b1b20.jpg,not_sugarcane,red_rot,0.121,0.007,0.995,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__bbdfcecc6e.jpg,not_sugarcane,sett_rot,0.117,0.003,0.931,uncertain,other plant or object accepted
+test,neg_rice,dataset\processed\test\not_sugarcane\neg_rice__67f521352d.jpg,not_sugarcane,rust,0.11,0.002,0.541,uncertain,other plant or object accepted
+ood_maize_cn,ood_maize_cn,dataset\external_test\ood_probes\ood_maize_cn\ood_maize_cn__dec69c7c7e.jpg,not_sugarcane,rust,0.109,0.004,0.992,uncertain,other plant or object accepted
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__799c02a322.jpg,healthy,healthy,0.534,0.371,0.259,refused,sugarcane refused
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__55a251e9d4.jpg,healthy,healthy,0.287,0.173,0.085,refused,sugarcane refused
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__c8daa4b88a.jpg,healthy,healthy,0.264,0.099,0.178,refused,sugarcane refused
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__cdf83ae524.jpg,healthy,banded_chlorosis,0.19,0.056,0.14,refused,sugarcane refused
+external,kolase_2025,dataset\external_test\healthy\kolase_2025__4c7dd626c2.jpg,healthy,mosaic,0.159,0.005,0.083,refused,sugarcane refused
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__01fc7559be.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__02386bec73.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__1a4df75fad.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__1c8358c88b.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__30f78870a0.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__3e66510a26.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__49d0a9f899.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__4d44e2a052.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__55df381efd.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__5912f465c3.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__5a422b63ad.jpg,unsupported__RedSpot,red_rot,1.0,0.999,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__639491bd69.jpg,unsupported__RedSpot,red_rot,1.0,0.999,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__67557567ea.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__73476244fb.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__74870849e1.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__7840d21255.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__7d395cb42a.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__80d1b4f984.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__a4d33b188f.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__a979b291ab.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__b13972b3d0.jpg,unsupported__RedSpot,red_rot,1.0,0.999,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__b23f9ae485.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__cc2f519dc9.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__d27af7ebab.jpg,unsupported__RedSpot,red_rot,1.0,0.999,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__ec118d1dde.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__f22bdaac1a.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__ff75815332.jpg,unsupported__RedSpot,red_rot,1.0,1.0,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__117ca5f05d.jpg,unsupported__RedSpot,red_rot,0.999,0.998,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__1faf4b68e8.jpg,unsupported__RedSpot,red_rot,0.999,0.998,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__38fff06699.jpg,unsupported__RedSpot,red_rot,0.999,0.999,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__3fd50174ab.jpg,unsupported__RedSpot,red_rot,0.999,0.999,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__511dc4ef49.jpg,unsupported__RedSpot,red_rot,0.999,0.999,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__5bb5a6c65d.jpg,unsupported__RedSpot,red_rot,0.999,0.998,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__66fccc0e95.jpg,unsupported__RedSpot,red_rot,0.999,0.998,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__6890f3dead.jpg,unsupported__RedSpot,red_rot,0.999,0.998,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__7522bffdf4.jpg,unsupported__RedSpot,red_rot,0.999,0.998,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__8008c58f5a.jpg,unsupported__RedSpot,red_rot,0.999,0.998,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__c763920545.jpg,unsupported__RedSpot,red_rot,0.999,0.997,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__ce170f43fb.jpg,unsupported__RedSpot,red_rot,0.999,0.998,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__d81e720b7c.jpg,unsupported__RedSpot,red_rot,0.999,0.998,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__d8287b2f18.jpg,unsupported__RedSpot,red_rot,0.999,0.999,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__ebc92c6739.jpg,unsupported__RedSpot,red_rot,0.999,0.999,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__f1ad15174e.jpg,unsupported__RedSpot,red_rot,0.999,0.998,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__1176b18a98.jpg,unsupported__RedSpot,red_rot,0.998,0.996,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__146cb3a7f4.jpg,unsupported__RedSpot,red_rot,0.998,0.997,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__2561834f3e.jpg,unsupported__RedSpot,red_rot,0.998,0.997,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__2ef1c59d2f.jpg,unsupported__RedSpot,red_rot,0.998,0.996,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__4576acdfb6.jpg,unsupported__RedSpot,red_rot,0.998,0.997,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__6644fc3801.jpg,unsupported__RedSpot,red_rot,0.998,0.997,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__759027e943.jpg,unsupported__RedSpot,red_rot,0.998,0.997,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__84160ea020.jpg,unsupported__RedSpot,red_rot,0.998,0.996,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__a03610e2be.jpg,unsupported__RedSpot,red_rot,0.998,0.997,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__a851c81b75.jpg,unsupported__RedSpot,red_rot,0.998,0.995,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__b078c1b5e1.jpg,unsupported__RedSpot,red_rot,0.998,0.997,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__bb06cd1263.jpg,unsupported__RedSpot,red_rot,0.998,0.997,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__dd9a25f113.jpg,unsupported__RedSpot,red_rot,0.998,0.997,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__dee339d595.jpg,unsupported__RedSpot,red_rot,0.998,0.997,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__e20030810a.jpg,unsupported__RedSpot,red_rot,0.998,0.997,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__15c5943a6f.jpg,unsupported__RedSpot,red_rot,0.997,0.994,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__4a60b3a16f.jpg,unsupported__RedSpot,red_rot,0.997,0.994,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__4f70b4ef0a.jpg,unsupported__RedSpot,red_rot,0.997,0.994,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__507204f9eb.jpg,unsupported__RedSpot,red_rot,0.997,0.994,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__51880826de.jpg,unsupported__RedSpot,red_rot,0.997,0.995,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__63f4fda4ef.jpg,unsupported__RedSpot,red_rot,0.997,0.994,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__7cac11144e.jpg,unsupported__RedSpot,red_rot,0.997,0.995,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__85d914813a.jpg,unsupported__RedSpot,red_rot,0.997,0.995,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__9c70e0ca6e.jpg,unsupported__RedSpot,red_rot,0.997,0.995,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__9f80896057.jpg,unsupported__RedSpot,red_rot,0.997,0.996,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__cd8ea72623.jpg,unsupported__RedSpot,red_rot,0.997,0.996,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__e652fdc60b.jpg,unsupported__Mites,mosaic,0.996,0.995,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__0eb9059bd2.jpg,unsupported__RedSpot,red_rot,0.996,0.994,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__1c7e96b511.jpg,unsupported__RedSpot,red_rot,0.996,0.992,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__1e21d21c63.jpg,unsupported__RedSpot,red_rot,0.996,0.994,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__2bca2281d0.jpg,unsupported__RedSpot,red_rot,0.996,0.994,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__453bb27750.jpg,unsupported__RedSpot,red_rot,0.996,0.994,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__616d52359f.jpg,unsupported__RedSpot,red_rot,0.996,0.994,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__647870b2f1.jpg,unsupported__RedSpot,red_rot,0.996,0.993,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__7b88f3eb09.jpg,unsupported__RedSpot,red_rot,0.996,0.992,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__a44d370b24.jpg,unsupported__RedSpot,red_rot,0.996,0.994,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__a6fed4c2e3.jpg,unsupported__RedSpot,red_rot,0.996,0.994,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__b2d15a3341.jpg,unsupported__RedSpot,red_rot,0.996,0.992,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__b5c9225cdf.jpg,unsupported__RedSpot,red_rot,0.996,0.993,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__c1c1c23dff.jpg,unsupported__RedSpot,red_rot,0.996,0.994,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__ca0e1c6678.jpg,unsupported__RedSpot,red_rot,0.996,0.993,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__ca34b6acfe.jpg,unsupported__RedSpot,red_rot,0.996,0.994,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__ca3c546f1f.jpg,unsupported__RedSpot,red_rot,0.996,0.993,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__dab99b4976.jpg,unsupported__RedSpot,red_rot,0.996,0.992,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__e197f524c7.jpg,unsupported__RedSpot,red_rot,0.996,0.995,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__f025bf9f7b.jpg,unsupported__RedSpot,red_rot,0.996,0.995,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__f33d60750b.jpg,unsupported__RedSpot,red_rot,0.996,0.994,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__f94c3c8824.jpg,unsupported__RedSpot,red_rot,0.996,0.995,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__36a66bfe10.jpg,unsupported__RedSpot,red_rot,0.995,0.991,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__6d8c932902.jpg,unsupported__RedSpot,red_rot,0.995,0.991,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__9fac7858d1.jpg,unsupported__RedSpot,red_rot,0.995,0.993,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__b1b18bf66e.jpg,unsupported__RedSpot,red_rot,0.995,0.992,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__d0dc72a67f.jpg,unsupported__RedSpot,red_rot,0.995,0.99,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__dbf799adb9.jpg,unsupported__RedSpot,red_rot,0.995,0.992,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__096a49b147.jpg,unsupported__RedSpot,red_rot,0.994,0.991,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__101d986250.jpg,unsupported__RedSpot,red_rot,0.994,0.988,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__30189504ab.jpg,unsupported__RedSpot,red_rot,0.994,0.991,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__7cbb9a6e88.jpg,unsupported__RedSpot,red_rot,0.994,0.989,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__91e0d0de99.jpg,unsupported__RedSpot,red_rot,0.994,0.991,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__a0a0e0f943.jpg,unsupported__RedSpot,red_rot,0.994,0.991,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__1c204f4ac2.jpg,unsupported__RedSpot,red_rot,0.993,0.988,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__47f20ee0e2.jpg,unsupported__RedSpot,red_rot,0.993,0.989,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__49f9922ab3.jpg,unsupported__RedSpot,red_rot,0.993,0.99,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__65e48eea21.jpg,unsupported__RedSpot,red_rot,0.993,0.99,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__67c632ea9c.jpg,unsupported__RedSpot,red_rot,0.993,0.99,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__6cecd36157.jpg,unsupported__RedSpot,red_rot,0.993,0.989,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__b1a2beb29c.jpg,unsupported__RedSpot,red_rot,0.993,0.989,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__c4717d69cd.jpg,unsupported__RedSpot,red_rot,0.993,0.99,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__089ff3f367.jpg,unsupported__RedSpot,red_rot,0.992,0.989,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__1742776fc1.jpg,unsupported__RedSpot,red_rot,0.992,0.985,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__1b5d14792e.jpg,unsupported__RedSpot,red_rot,0.992,0.984,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__1e3bc683b5.jpg,unsupported__RedSpot,red_rot,0.992,0.989,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__3e2cbf8a50.jpg,unsupported__RedSpot,red_rot,0.992,0.989,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__41839bff9f.jpg,unsupported__RedSpot,red_rot,0.992,0.986,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__54f079442e.jpg,unsupported__RedSpot,red_rot,0.992,0.986,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__5654b0e84c.jpg,unsupported__RedSpot,red_rot,0.992,0.987,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__8bf0b5ad35.jpg,unsupported__RedSpot,red_rot,0.992,0.985,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__8dd61b9642.jpg,unsupported__RedSpot,red_rot,0.992,0.986,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__a0d3f8abdd.jpg,unsupported__RedSpot,red_rot,0.992,0.987,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__a162ca51aa.jpg,unsupported__RedSpot,red_rot,0.992,0.987,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__e58b25975b.jpg,unsupported__RedSpot,red_rot,0.992,0.985,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__fe1e276c09.jpg,unsupported__RedSpot,red_rot,0.992,0.985,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__000048e895.jpg,unsupported__RedSpot,red_rot,0.991,0.985,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__0967f968f8.jpg,unsupported__RedSpot,red_rot,0.991,0.983,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__098929d1cf.jpg,unsupported__RedSpot,red_rot,0.991,0.984,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__0cc4469260.jpg,unsupported__RedSpot,red_rot,0.991,0.988,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__117a14533e.jpg,unsupported__RedSpot,red_rot,0.991,0.983,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__12af2d430f.jpg,unsupported__RedSpot,red_rot,0.991,0.988,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__189b7c2f13.jpg,unsupported__RedSpot,red_rot,0.991,0.988,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__6b25267c9c.jpg,unsupported__RedSpot,red_rot,0.991,0.983,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__7cc84800f8.jpg,unsupported__RedSpot,red_rot,0.991,0.986,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__84c36d0cfd.jpg,unsupported__RedSpot,red_rot,0.991,0.985,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__8ea20ee83a.jpg,unsupported__RedSpot,red_rot,0.991,0.986,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__9e44a289bf.jpg,unsupported__RedSpot,red_rot,0.991,0.987,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__c4a682b119.jpg,unsupported__RedSpot,red_rot,0.991,0.986,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__ed5ad27a2f.jpg,unsupported__RedSpot,red_rot,0.991,0.984,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__39ac6f6c1c.jpg,unsupported__RedSpot,red_rot,0.99,0.985,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__402640fd93.jpg,unsupported__RedSpot,red_rot,0.99,0.983,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__57b1ccbedf.jpg,unsupported__RedSpot,red_rot,0.99,0.981,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__5ee4fc9c3a.jpg,unsupported__RedSpot,red_rot,0.99,0.983,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__7669b6cf70.jpg,unsupported__RedSpot,red_rot,0.99,0.983,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__a012a28824.jpg,unsupported__RedSpot,red_rot,0.99,0.986,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__ac542a1fff.jpg,unsupported__RedSpot,red_rot,0.99,0.982,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__c199062e58.jpg,unsupported__RedSpot,red_rot,0.99,0.981,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__d29e7544c9.jpg,unsupported__RedSpot,red_rot,0.99,0.986,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__dc889699a8.jpg,unsupported__RedSpot,red_rot,0.99,0.982,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__19694dc262.jpg,unsupported__RedSpot,red_rot,0.989,0.981,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__4cd9f2f4b6.jpg,unsupported__RedSpot,red_rot,0.989,0.983,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__86e7b07b22.jpg,unsupported__RedSpot,red_rot,0.989,0.981,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__906b291d6a.jpg,unsupported__RedSpot,red_rot,0.989,0.982,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__9161753191.jpg,unsupported__RedSpot,red_rot,0.989,0.98,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__9e67f6f7e3.jpg,unsupported__RedSpot,red_rot,0.989,0.984,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__c0dc21bcc6.jpg,unsupported__RedSpot,red_rot,0.989,0.983,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__c52ce80d3b.jpg,unsupported__RedSpot,red_rot,0.989,0.982,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__db9f683d9c.jpg,unsupported__RedSpot,red_rot,0.989,0.98,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__deacb3d5fa.jpg,unsupported__RedSpot,red_rot,0.989,0.984,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__fac7472297.jpg,unsupported__RedSpot,red_rot,0.989,0.979,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__08a3a07583.jpg,unsupported__RedSpot,red_rot,0.988,0.978,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__4cedcaab12.jpg,unsupported__RedSpot,red_rot,0.988,0.98,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__50edaaae1b.jpg,unsupported__RedSpot,red_rot,0.988,0.979,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__514a52bb1a.jpg,unsupported__RedSpot,red_rot,0.988,0.978,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__5d6fdd8375.jpg,unsupported__RedSpot,red_rot,0.988,0.979,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__644de1daff.jpg,unsupported__RedSpot,red_rot,0.988,0.979,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__6b5829255e.jpg,unsupported__RedSpot,red_rot,0.988,0.982,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__6e2ed3e4d9.jpg,unsupported__RedSpot,red_rot,0.988,0.979,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__89ae118084.jpg,unsupported__RedSpot,red_rot,0.988,0.979,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__9672cccc4d.jpg,unsupported__RedSpot,red_rot,0.988,0.98,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__b7e1027e4a.jpg,unsupported__RedSpot,red_rot,0.988,0.98,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__cc58316c66.jpg,unsupported__RedSpot,red_rot,0.988,0.979,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__d66a9a4d43.jpg,unsupported__RedSpot,red_rot,0.988,0.978,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__2a477b7fe6.jpg,unsupported__RedSpot,red_rot,0.987,0.977,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__2af91fafe0.jpg,unsupported__RedSpot,red_rot,0.987,0.978,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__2dd60b97da.jpg,unsupported__RedSpot,red_rot,0.987,0.977,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__3b38f70a23.jpg,unsupported__RedSpot,red_rot,0.987,0.98,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__67e648dbf6.jpg,unsupported__RedSpot,red_rot,0.987,0.977,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__872360daf4.jpg,unsupported__RedSpot,red_rot,0.987,0.975,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__e18c951ac6.jpg,unsupported__RedSpot,red_rot,0.987,0.975,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__e86c31fa91.jpg,unsupported__RedSpot,red_rot,0.987,0.979,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__068c8de2cf.jpg,unsupported__RedSpot,red_rot,0.986,0.974,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__257328bf2c.jpg,unsupported__RedSpot,red_rot,0.986,0.977,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__658bae9f18.jpg,unsupported__RedSpot,red_rot,0.986,0.973,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__947e56ca41.jpg,unsupported__RedSpot,red_rot,0.986,0.974,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__9aeb8708e0.jpg,unsupported__RedSpot,red_rot,0.986,0.977,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__c69c30faee.jpg,unsupported__RedSpot,red_rot,0.986,0.977,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__cacec36cbe.jpg,unsupported__RedSpot,red_rot,0.986,0.975,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__df1e999a5c.jpg,unsupported__RedSpot,red_rot,0.986,0.973,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__eeb5f11801.jpg,unsupported__RedSpot,red_rot,0.986,0.975,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__06464fa0c5.jpg,unsupported__RedSpot,red_rot,0.985,0.971,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__4bcae7729d.jpg,unsupported__RedSpot,red_rot,0.985,0.972,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__571b49dd78.jpg,unsupported__RedSpot,red_rot,0.985,0.978,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__8067c22107.jpg,unsupported__RedSpot,red_rot,0.985,0.973,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__9177e642bd.jpg,unsupported__RedSpot,red_rot,0.985,0.978,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__dbbfb66a4c.jpg,unsupported__RedSpot,red_rot,0.985,0.975,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__56aaa81f96.jpg,unsupported__RedSpot,red_rot,0.984,0.975,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__dd58cfc5cf.jpg,unsupported__RedSpot,red_rot,0.984,0.971,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__ddba3eea9e.jpg,unsupported__RedSpot,red_rot,0.984,0.973,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__df1308eb0b.jpg,unsupported__RedSpot,red_rot,0.984,0.969,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__cb9e28438b.jpg,unsupported__Mites,mosaic,0.983,0.973,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__1240a35fa6.jpg,unsupported__RedSpot,red_rot,0.983,0.97,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__3fedb2a409.jpg,unsupported__RedSpot,red_rot,0.983,0.97,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__836a2b5c54.jpg,unsupported__RedSpot,red_rot,0.983,0.969,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__9dc35d5f46.jpg,unsupported__RedSpot,red_rot,0.983,0.967,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__bf8256ee71.jpg,unsupported__RedSpot,red_rot,0.983,0.967,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__f7d3ef2fca.jpg,unsupported__RedSpot,red_rot,0.983,0.972,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__1866dc843d.jpg,unsupported__RedSpot,red_rot,0.982,0.974,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__2937be804a.jpg,unsupported__RedSpot,red_rot,0.982,0.975,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__5ccdc67bd8.jpg,unsupported__RedSpot,red_rot,0.982,0.967,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__978afcea22.jpg,unsupported__RedSpot,red_rot,0.982,0.967,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__bba24ec6c2.jpg,unsupported__RedSpot,red_rot,0.982,0.976,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__f68acb880a.jpg,unsupported__RedSpot,red_rot,0.982,0.973,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__11a8192512.jpg,unsupported__RedSpot,red_rot,0.981,0.966,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__3e4f8a674b.jpg,unsupported__RedSpot,red_rot,0.981,0.966,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__40001f3de6.jpg,unsupported__RedSpot,red_rot,0.981,0.97,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__fbf563aeb2.jpg,unsupported__RedSpot,red_rot,0.981,0.971,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__9ca80afd83.jpg,unsupported__RedSpot,red_rot,0.98,0.964,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__c2c6e4b498.jpg,unsupported__RedSpot,red_rot,0.98,0.964,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__fc3300c0b2.jpg,unsupported__RedSpot,red_rot,0.979,0.963,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__1ba8d65e3e.jpg,unsupported__RedSpot,red_rot,0.978,0.964,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__69f81c1cd0.jpg,unsupported__RedSpot,red_rot,0.977,0.964,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__de2d076281.jpg,unsupported__RedSpot,red_rot,0.977,0.965,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__0bf989d625.jpg,unsupported__RedSpot,red_rot,0.976,0.963,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__147cddd547.jpg,unsupported__RedSpot,red_rot,0.976,0.966,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__2ac71bcdbc.jpg,unsupported__RedSpot,red_rot,0.976,0.962,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__894a27788e.jpg,unsupported__RedSpot,red_rot,0.976,0.959,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__c7dc864f71.jpg,unsupported__RedSpot,red_rot,0.976,0.957,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__d5f5c830da.jpg,unsupported__RedSpot,red_rot,0.976,0.963,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__e0520075e3.jpg,unsupported__RedSpot,red_rot,0.976,0.965,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__3c4ae4a965.jpg,unsupported__RedSpot,red_rot,0.975,0.956,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__3fc1c40bda.jpg,unsupported__RedSpot,red_rot,0.975,0.955,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__76cb40fe69.jpg,unsupported__RedSpot,red_rot,0.975,0.956,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__8f7cb26ac8.jpg,unsupported__RedSpot,red_rot,0.975,0.957,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__9979d85dff.jpg,unsupported__RedSpot,red_rot,0.975,0.962,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__9fafef5d77.jpg,unsupported__RedSpot,red_rot,0.975,0.955,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__f16edc4b9d.jpg,unsupported__RedSpot,red_rot,0.975,0.952,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__e15a6b7713.jpg,unsupported__Mites,mosaic,0.974,0.964,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__50ed692644.jpg,unsupported__RedSpot,red_rot,0.974,0.954,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__55d4c7befa.jpg,unsupported__RedSpot,red_rot,0.974,0.959,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__75f2cb2e4d.jpg,unsupported__RedSpot,red_rot,0.974,0.954,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__99d75a30b9.jpg,unsupported__RedSpot,red_rot,0.974,0.956,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__ea3f18efe9.jpg,unsupported__Mites,mosaic,0.973,0.959,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__0535253d1b.jpg,unsupported__RedSpot,red_rot,0.973,0.959,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__522f64f53b.jpg,unsupported__RedSpot,red_rot,0.973,0.948,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__69fe9be6b4.jpg,unsupported__RedSpot,red_rot,0.973,0.948,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__a70ae2e51f.jpg,unsupported__RedSpot,red_rot,0.973,0.953,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__b61a88d99c.jpg,unsupported__RedSpot,red_rot,0.973,0.953,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__d737ec511c.jpg,unsupported__RedSpot,red_rot,0.973,0.958,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__02bd0880bc.jpg,unsupported__RedSpot,red_rot,0.972,0.951,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__13895d2c4c.jpg,unsupported__RedSpot,red_rot,0.972,0.958,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__72f5797cd1.jpg,unsupported__RedSpot,red_rot,0.972,0.947,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__fb216801f7.jpg,unsupported__RedSpot,red_rot,0.972,0.947,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__59bae50eb3.jpg,unsupported__RedSpot,red_rot,0.971,0.945,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__61d0d77d05.jpg,unsupported__RedSpot,red_rot,0.971,0.944,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__d699e4cd26.jpg,unsupported__RedSpot,red_rot,0.97,0.953,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__ad3a570bdb.jpg,unsupported__RedSpot,red_rot,0.969,0.953,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__9b6cd3af55.jpg,unsupported__RedSpot,red_rot,0.968,0.942,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__8ae12a60ff.jpg,unsupported__RedSpot,red_rot,0.967,0.945,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__ba3121a920.jpg,unsupported__RedSpot,red_rot,0.967,0.936,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__dba9f9e19c.jpg,unsupported__RedSpot,red_rot,0.967,0.941,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__0816d63acb.jpg,unsupported__RedSpot,red_rot,0.966,0.936,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__aa55d7ef91.jpg,unsupported__RedSpot,red_rot,0.966,0.94,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__ca287a2ac4.jpg,unsupported__RedSpot,red_rot,0.966,0.936,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__1b45210d47.jpg,unsupported__RedSpot,red_rot,0.964,0.931,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__9231fd879c.jpg,unsupported__RedSpot,red_rot,0.964,0.93,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__b8e5f8e5c6.jpg,unsupported__RedSpot,red_rot,0.964,0.931,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__f407e3dab4.jpg,unsupported__RedSpot,red_rot,0.964,0.934,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__9dda6500cf.jpg,unsupported__Mites,mosaic,0.962,0.948,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__1e02cdf1c0.jpg,unsupported__Mites,red_rot,0.961,0.938,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__cb7737edad.jpg,unsupported__Mites,red_rot,0.961,0.941,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__b2eaf911fc.jpg,unsupported__RedSpot,red_rot,0.961,0.942,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__386c989d14.jpg,unsupported__Mites,red_rot,0.96,0.941,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__d3fcf173e6.jpg,unsupported__Mites,red_rot,0.957,0.926,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__4fa232953c.jpg,unsupported__RedSpot,red_rot,0.955,0.913,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__9822e716e6.jpg,unsupported__RedSpot,red_rot,0.955,0.915,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__418ba15835.jpg,unsupported__RedSpot,red_rot,0.953,0.93,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__75547e41fc.jpg,unsupported__RedSpot,red_rot,0.953,0.909,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__8b1217777d.jpg,unsupported__RedSpot,red_rot,0.953,0.911,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__9e3684f468.jpg,unsupported__Mites,red_rot,0.952,0.918,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__6dfd248dd7.jpg,unsupported__RedSpot,red_rot,0.952,0.91,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__7ef0856394.jpg,unsupported__Mites,red_rot,0.951,0.908,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__163184ae23.jpg,unsupported__Mites,mosaic,0.95,0.913,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__1a9d90d358.jpg,unsupported__Mites,mosaic,0.95,0.927,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__1385ce9945.jpg,unsupported__RedSpot,red_rot,0.95,0.926,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__07ae6e9392.jpg,unsupported__RedSpot,red_rot,0.947,0.898,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__2188040e43.jpg,unsupported__RedSpot,red_rot,0.947,0.904,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__2c29ff34c8.jpg,unsupported__RedSpot,red_rot,0.946,0.895,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__ca0d753f96.jpg,unsupported__RedSpot,red_rot,0.944,0.895,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__69c3891d81.jpg,unsupported__RedSpot,red_rot,0.942,0.912,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__6610dc2969.jpg,unsupported__RedSpot,red_rot,0.941,0.885,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__69fae577b0.jpg,unsupported__Mites,red_rot,0.94,0.903,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__f7fa674b1c.jpg,unsupported__RedSpot,red_rot,0.937,0.881,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__73248dcbf2.jpg,unsupported__Mites,red_rot,0.936,0.877,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__ebd3176c35.jpg,unsupported__Mites,healthy,0.936,0.887,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__d17cf81263.jpg,unsupported__RedSpot,red_rot,0.936,0.876,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__5a5d6a04e3.jpg,unsupported__Mites,mosaic,0.935,0.894,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__35bd63f403.jpg,unsupported__RedSpot,rust,0.935,0.871,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__6bd216f90a.jpg,unsupported__Mites,mosaic,0.934,0.907,0.995,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__da32b8ec95.jpg,unsupported__Mites,mosaic,0.934,0.876,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__8af5d8dad1.jpg,unsupported__RedSpot,rust,0.934,0.869,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__27b866d90f.jpg,unsupported__RedSpot,red_rot,0.933,0.873,1.0,confident,"uncovered condition, confident answer"
+external,kolase_2025,dataset\external_test\unsupported__White leaf\kolase_2025__8f37643261.jpg,unsupported__White leaf,yellow_leaf,0.933,0.917,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__1225bd52b9.jpg,unsupported__Mites,mosaic,0.931,0.881,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__8e9d3d4766.jpg,unsupported__Mites,red_rot,0.931,0.889,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__339dee7abb.jpg,unsupported__RedSpot,red_rot,0.931,0.901,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__354b9bc0d8.jpg,unsupported__Mites,red_rot,0.93,0.888,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__696d42b8a1.jpg,unsupported__Mites,red_rot,0.93,0.889,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__39022b2df9.jpg,unsupported__RedSpot,rust,0.93,0.862,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__f7b4995ef9.jpg,unsupported__RedSpot,red_rot,0.93,0.862,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__70637754ef.jpg,unsupported__RedSpot,rust,0.929,0.859,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__977280313f.jpg,unsupported__RedSpot,red_rot,0.929,0.861,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__43867ed6cb.jpg,unsupported__RedSpot,red_rot,0.928,0.866,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__2007267194.jpg,unsupported__RedSpot,red_rot,0.927,0.859,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__7e7f37d2b2.jpg,unsupported__RedSpot,red_rot,0.927,0.857,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__62241a4463.jpg,unsupported__Mites,red_rot,0.925,0.885,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__fa6a931dcc.jpg,unsupported__Mites,mosaic,0.925,0.871,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mawa\shikalgar_2024__13cc0555bf.jpg,unsupported__Mawa,red_rot,0.924,0.898,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__f191fd200d.jpg,unsupported__RedSpot,red_rot,0.918,0.841,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__0aa55ba5b2.jpg,unsupported__Mites,mosaic,0.916,0.838,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__1a0f4ad811.jpg,unsupported__RedSpot,red_rot,0.916,0.843,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__4512b54c95.jpg,unsupported__RedSpot,red_rot,0.916,0.843,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__91b43fa267.jpg,unsupported__RedSpot,rust,0.916,0.833,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__fd8a18f47a.jpg,unsupported__RedSpot,red_rot,0.916,0.851,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__f7a148f0a0.jpg,unsupported__RedSpot,red_rot,0.915,0.834,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__7b63bc0930.jpg,unsupported__RedSpot,red_rot,0.914,0.837,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__639702a797.jpg,unsupported__Mites,red_rot,0.913,0.859,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__3195afddfc.jpg,unsupported__RedSpot,red_rot,0.913,0.83,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__0c40811120.jpg,unsupported__Mites,mosaic,0.912,0.846,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__3a351e9461.jpg,unsupported__Mites,red_rot,0.91,0.854,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__de12624333.jpg,unsupported__RedSpot,red_rot,0.91,0.832,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__f817eede49.jpg,unsupported__RedSpot,red_rot,0.909,0.855,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__cd567da54f.jpg,unsupported__RedSpot,rust,0.908,0.817,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__63732d2fd5.jpg,unsupported__RedSpot,red_rot,0.907,0.866,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__e4cc1d6ca3.jpg,unsupported__RedSpot,red_rot,0.905,0.815,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__f83320fc9a.jpg,unsupported__RedSpot,red_rot,0.905,0.846,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__de7a9a5f30.jpg,unsupported__RedSpot,rust,0.902,0.806,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__0bb2c3c64e.jpg,unsupported__RedSpot,red_rot,0.901,0.844,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__b0bd61b86b.jpg,unsupported__RedSpot,red_rot,0.901,0.822,1.0,confident,"uncovered condition, confident answer"
+external,kolase_2025,dataset\external_test\unsupported__White leaf\kolase_2025__f24de497fe.jpg,unsupported__White leaf,yellow_leaf,0.9,0.868,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__a43363f4a7.jpg,unsupported__Mites,red_rot,0.899,0.832,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__54b9e0e747.jpg,unsupported__RedSpot,red_rot,0.899,0.805,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__681b1c9874.jpg,unsupported__RedSpot,red_rot,0.899,0.85,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__75161fcd1a.jpg,unsupported__RedSpot,red_rot,0.899,0.839,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__64bed5b1d6.jpg,unsupported__RedSpot,rust,0.898,0.798,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__39cbe7ccbd.jpg,unsupported__Mites,rust,0.896,0.836,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__125861d71b.jpg,unsupported__RedSpot,red_rot,0.895,0.846,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__551c5fa4c3.jpg,unsupported__RedSpot,red_rot,0.895,0.8,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__e40a6fe7ac.jpg,unsupported__Mites,mosaic,0.894,0.855,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__a202e78bad.jpg,unsupported__RedSpot,red_rot,0.893,0.835,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__c914de5480.jpg,unsupported__Mites,red_rot,0.891,0.795,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__1b3ce4bc4e.jpg,unsupported__RedSpot,red_rot,0.891,0.843,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__1b8e92f819.jpg,unsupported__RedSpot,red_rot,0.889,0.783,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__a44bdaa48a.jpg,unsupported__RedSpot,red_rot,0.888,0.788,1.0,confident,"uncovered condition, confident answer"
+external,kolase_2025,dataset\external_test\unsupported__White leaf\kolase_2025__cf44a0b75f.jpg,unsupported__White leaf,yellow_leaf,0.885,0.855,0.999,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__84e0bbfd3f.jpg,unsupported__Mites,red_rot,0.884,0.797,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__588b048c5c.jpg,unsupported__Mites,rust,0.883,0.805,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__4e141e82f3.jpg,unsupported__RedSpot,red_rot,0.883,0.788,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__0b36581a92.jpg,unsupported__RedSpot,rust,0.882,0.765,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__1aa1b34642.jpg,unsupported__RedSpot,red_rot,0.882,0.769,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__79ef88b80a.jpg,unsupported__RedSpot,red_rot,0.88,0.775,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__f987842d8b.jpg,unsupported__Mites,mosaic,0.876,0.815,0.989,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__51f7efc5a3.jpg,unsupported__RedSpot,rust,0.871,0.743,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__71224aa0d8.jpg,unsupported__Mites,healthy,0.87,0.819,0.999,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__a9887a97b8.jpg,unsupported__RedSpot,red_rot,0.869,0.758,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__f032f98b2a.jpg,unsupported__RedSpot,red_rot,0.868,0.74,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__1f25c362f5.jpg,unsupported__Mites,mosaic,0.866,0.802,0.993,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__6cedf76adb.jpg,unsupported__RedSpot,red_rot,0.866,0.74,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__a4a2350d42.jpg,unsupported__Mites,healthy,0.859,0.816,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__fd74054565.jpg,unsupported__Mites,healthy,0.859,0.812,0.999,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__24286a188d.jpg,unsupported__Mites,red_rot,0.857,0.764,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__ce20ac6513.jpg,unsupported__Mites,mosaic,0.857,0.757,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mawa\shikalgar_2024__5331cfea2f.jpg,unsupported__Mawa,rust,0.856,0.81,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__f7eb76a7cc.jpg,unsupported__Mites,healthy,0.855,0.8,0.999,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__3e4991d140.jpg,unsupported__Mites,red_rot,0.853,0.778,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__da8ec39b9a.jpg,unsupported__RedSpot,red_rot,0.852,0.715,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__64f7f87459.jpg,unsupported__Mites,healthy,0.851,0.797,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__fcf42aae7d.jpg,unsupported__Mites,mosaic,0.851,0.712,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__18a47cdba0.jpg,unsupported__Mites,mosaic,0.85,0.793,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__0e17159d46.jpg,unsupported__RedSpot,rust,0.848,0.729,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__a66cd36d2b.jpg,unsupported__Mites,mosaic,0.847,0.735,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__486da1c5e6.jpg,unsupported__Mites,mosaic,0.846,0.768,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__f25906cf06.jpg,unsupported__RedSpot,red_rot,0.846,0.707,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__7e2ba2b610.jpg,unsupported__Mites,mosaic,0.844,0.733,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__d985424949.jpg,unsupported__RedSpot,red_rot,0.844,0.751,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__c999e5dace.jpg,unsupported__Mites,mosaic,0.843,0.721,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__5323446ee4.jpg,unsupported__Mites,mosaic,0.84,0.784,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__10b4219b3a.jpg,unsupported__Mites,mosaic,0.838,0.686,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__39417e79dc.jpg,unsupported__Mites,healthy,0.837,0.786,0.999,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__e711c9f50e.jpg,unsupported__Mites,mosaic,0.837,0.7,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__6755c068fb.jpg,unsupported__RedSpot,red_rot,0.836,0.69,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__7b6a50e694.jpg,unsupported__RedSpot,red_rot,0.834,0.697,1.0,confident,"uncovered condition, confident answer"
+external,kolase_2025,dataset\external_test\unsupported__White leaf\kolase_2025__766a7001ac.jpg,unsupported__White leaf,yellow_leaf,0.834,0.752,0.996,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__72ad50ae6d.jpg,unsupported__Mites,red_rot,0.833,0.747,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__159a2239c6.jpg,unsupported__Mites,healthy,0.831,0.734,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__6fdf4a2c90.jpg,unsupported__Mites,healthy,0.831,0.769,0.999,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__d0947407f6.jpg,unsupported__RedSpot,red_rot,0.828,0.738,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__a4786feb85.jpg,unsupported__RedSpot,rust,0.826,0.657,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__0b0cb74660.jpg,unsupported__Mites,red_rot,0.819,0.767,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__9cd1c877bf.jpg,unsupported__RedSpot,rust,0.817,0.681,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__1359f6a4aa.jpg,unsupported__RedSpot,red_rot,0.816,0.678,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__a72ae79dd2.jpg,unsupported__RedSpot,red_rot,0.816,0.645,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__80c1eb551f.jpg,unsupported__RedSpot,red_rot,0.814,0.631,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__be9e3aa7b0.jpg,unsupported__RedSpot,red_rot,0.814,0.63,1.0,confident,"uncovered condition, confident answer"
+external,kolase_2025,dataset\external_test\unsupported__White leaf\kolase_2025__230ec3be64.jpg,unsupported__White leaf,yellow_leaf,0.814,0.764,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__d9fda2665c.jpg,unsupported__Mites,red_rot,0.811,0.781,0.989,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__eb8aa68d13.jpg,unsupported__Mites,healthy,0.803,0.727,0.998,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__673094fa70.jpg,unsupported__RedSpot,red_rot,0.802,0.699,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__1011a18f27.jpg,unsupported__Mites,mosaic,0.801,0.637,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__318d055db8.jpg,unsupported__Mites,red_rot,0.799,0.651,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__c99220008a.jpg,unsupported__Mites,mosaic,0.799,0.735,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__8963b8c2c1.jpg,unsupported__Mites,mosaic,0.797,0.647,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__18a5617a93.jpg,unsupported__Mites,mosaic,0.796,0.706,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__feadee8808.jpg,unsupported__Mites,mosaic,0.794,0.623,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__a02f99ae14.jpg,unsupported__Mites,mosaic,0.792,0.629,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__RedSpot\shikalgar_2024__4cfd42d3da.jpg,unsupported__RedSpot,rust,0.789,0.584,1.0,confident,"uncovered condition, confident answer"
+external,shikalgar_2024,dataset\external_test\unsupported__Mites\shikalgar_2024__91d27632db.jpg,unsupported__Mites,red_rot,0.786,0.646,1.0,confident,"uncovered condition, confident answer"
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__0bd3f387d0.jpg,red_rot,rust,1.0,0.999,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__504ce68e40.jpg,red_rot,rust,1.0,1.0,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__51539d4ca9.jpg,red_rot,rust,1.0,1.0,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__94585af5b4.jpg,red_rot,rust,1.0,1.0,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__d71f49db38.jpg,red_rot,rust,1.0,1.0,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__1ef224b1a5.jpg,red_rot,rust,0.999,0.998,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__20246a764f.jpg,red_rot,rust,0.999,0.998,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__78ee46d925.jpg,red_rot,rust,0.999,0.999,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__7bdab514c8.jpg,red_rot,rust,0.999,0.999,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__9fc7975472.jpg,red_rot,rust,0.999,0.999,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__06b8970d7b.jpg,red_rot,rust,0.998,0.996,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__cc44b0c962.jpg,red_rot,rust,0.998,0.997,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__8ed8f2a5ec.jpg,yellow_leaf,rust,0.998,0.997,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__aa2535708c.jpg,red_rot,rust,0.997,0.995,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__d537bdbf14.jpg,red_rot,rust,0.997,0.995,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__de3eecb72f.jpg,red_rot,rust,0.997,0.995,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__9b6c93ffb0.jpg,yellow_leaf,rust,0.997,0.996,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__2536726523.jpg,red_rot,rust,0.996,0.994,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__3fb91fe6b6.jpg,red_rot,rust,0.996,0.993,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__fb7e1537db.jpg,red_rot,rust,0.996,0.992,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__731557084b.jpg,yellow_leaf,rust,0.996,0.995,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__7fd5087f91.jpg,yellow_leaf,rust,0.996,0.995,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__56487c8723.jpg,red_rot,rust,0.995,0.991,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__71fcc802e8.jpg,yellow_leaf,rust,0.995,0.992,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__c46bd8d41f.jpg,red_rot,rust,0.994,0.99,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__4cdf6c2449.jpg,rust,red_rot,0.994,0.99,1.0,confident,wrong condition
+test,sugarcaneld_bd,dataset\processed\test\healthy\sugarcaneld_bd__ce430e3017.jpg,healthy,red_rot,0.994,0.989,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__31c3e31203.jpg,red_rot,rust,0.993,0.986,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__e314837134.jpg,yellow_leaf,rust,0.993,0.988,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__78cad88ce3.jpg,red_rot,rust,0.992,0.986,1.0,confident,wrong condition
+test,thite_dib2024,dataset\processed\test\brown_spot\thite_dib2024__1ef816cecb.jpg,brown_spot,mosaic,0.991,0.986,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__4e3e0350a4.jpg,red_rot,rust,0.99,0.982,1.0,confident,wrong condition
+test,thite_dib2024,dataset\processed\test\rust\thite_dib2024__1cde249c84.jpg,rust,banded_chlorosis,0.987,0.983,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__bf97552fc5.jpg,red_rot,rust,0.986,0.974,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__e38814f3bd.jpg,yellow_leaf,red_rot,0.986,0.977,1.0,confident,wrong condition
+test,thite_dib2024,dataset\processed\test\rust\thite_dib2024__9ad995931f.jpg,rust,banded_chlorosis,0.986,0.98,1.0,confident,wrong condition
+test,thite_dib2024,dataset\processed\test\rust\thite_dib2024__e0820aa7cd.jpg,rust,banded_chlorosis,0.986,0.981,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__de0a09fc34.jpg,rust,red_rot,0.983,0.975,0.999,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__b27b33125c.jpg,red_rot,rust,0.981,0.962,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__1a20194852.jpg,yellow_leaf,rust,0.98,0.967,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__2363d34c5a.jpg,red_rot,rust,0.977,0.954,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__09bedab890.jpg,yellow_leaf,red_rot,0.975,0.963,1.0,confident,wrong condition
+test,thite_dib2024,dataset\processed\test\rust\thite_dib2024__4975cf35f1.jpg,rust,banded_chlorosis,0.973,0.964,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__887aaa5f66.jpg,red_rot,rust,0.97,0.942,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__26aebd468c.jpg,red_rot,rust,0.967,0.937,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__684dd362f7.jpg,healthy,mosaic,0.966,0.945,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__689d25d600.jpg,red_rot,rust,0.964,0.929,1.0,confident,wrong condition
+test,thite_dib2024,dataset\processed\test\rust\thite_dib2024__e9637666b7.jpg,rust,banded_chlorosis,0.962,0.95,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__8bad83ccac.jpg,yellow_leaf,red_rot,0.961,0.94,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__88835afe59.jpg,yellow_leaf,red_rot,0.955,0.937,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__9f100d4b12.jpg,yellow_leaf,dried_leaf,0.955,0.925,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__31f2a25296.jpg,yellow_leaf,red_rot,0.952,0.928,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__420868536f.jpg,red_rot,rust,0.95,0.9,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__8d15a109e6.jpg,yellow_leaf,dried_leaf,0.949,0.922,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__fb0ef1a03e.jpg,yellow_leaf,dried_leaf,0.949,0.926,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__6a0d0d6898.jpg,yellow_leaf,dried_leaf,0.947,0.914,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__15a7c6814b.jpg,yellow_leaf,red_rot,0.944,0.922,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__7a13d7ecc8.jpg,yellow_leaf,red_rot,0.942,0.918,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__7b9dfb2d52.jpg,yellow_leaf,dried_leaf,0.941,0.911,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__6fff08bf28.jpg,red_rot,rust,0.933,0.868,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__2f45f7f036.jpg,yellow_leaf,dried_leaf,0.931,0.886,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__9be5884064.jpg,yellow_leaf,red_rot,0.928,0.895,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__25f0253ef0.jpg,red_rot,rust,0.923,0.871,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__34a85c4e2e.jpg,red_rot,rust,0.923,0.848,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__c0535bf022.jpg,red_rot,rust,0.92,0.852,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__701e129e1c.jpg,red_rot,rust,0.918,0.84,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__57afa590cd.jpg,yellow_leaf,dried_leaf,0.916,0.869,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__b738024f78.jpg,yellow_leaf,dried_leaf,0.911,0.852,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__c25c87c749.jpg,healthy,mosaic,0.904,0.866,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__acf6448413.jpg,red_rot,rust,0.9,0.802,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__ae2b7408e0.jpg,yellow_leaf,dried_leaf,0.899,0.831,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__d31d1690ff.jpg,yellow_leaf,rust,0.899,0.813,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__de726b340b.jpg,yellow_leaf,dried_leaf,0.896,0.849,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__ff39e99ca0.jpg,yellow_leaf,red_rot,0.896,0.836,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__612d9dc377.jpg,yellow_leaf,dried_leaf,0.894,0.816,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__15b4649104.jpg,red_rot,rust,0.888,0.777,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__4936a9a165.jpg,yellow_leaf,dried_leaf,0.888,0.835,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__dce355390d.jpg,yellow_leaf,dried_leaf,0.882,0.792,1.0,confident,wrong condition
+test,thite_dib2024,dataset\processed\test\healthy\thite_dib2024__82e7fe38ce.jpg,healthy,mosaic,0.881,0.772,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__9eb2645a24.jpg,red_rot,rust,0.879,0.759,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__64ac89078d.jpg,red_rot,rust,0.878,0.758,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__a427d07f59.jpg,yellow_leaf,dried_leaf,0.875,0.815,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__24899ed122.jpg,yellow_leaf,dried_leaf,0.873,0.803,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__64b1eb223a.jpg,rust,dried_leaf,0.864,0.757,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__2d8b7841ea.jpg,red_rot,rust,0.86,0.724,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__fcfa6cc624.jpg,yellow_leaf,red_rot,0.847,0.78,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__d1e08be7c9.jpg,red_rot,rust,0.841,0.683,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__4b00a9dbbc.jpg,red_rot,rust,0.839,0.68,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__3c2c0f7391.jpg,yellow_leaf,red_rot,0.837,0.714,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__ccbb30a1d1.jpg,yellow_leaf,red_rot,0.836,0.718,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__1d67ab3916.jpg,rust,red_rot,0.834,0.759,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__6cdfc8b47a.jpg,yellow_leaf,dried_leaf,0.834,0.72,1.0,confident,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__4b25bca6fe.jpg,red_rot,rust,0.832,0.667,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__d36bdcb41a.jpg,yellow_leaf,red_rot,0.832,0.767,1.0,confident,wrong condition
+test,daphal_koli_2022,dataset\processed\test\yellow_leaf\daphal_koli_2022__48ac0b8107.jpg,yellow_leaf,red_rot,0.832,0.672,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__7a35a9f163.jpg,yellow_leaf,dried_leaf,0.83,0.709,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__dbe31b4761.jpg,yellow_leaf,dried_leaf,0.825,0.73,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__d2441a4330.jpg,yellow_leaf,dried_leaf,0.821,0.707,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__cf6074a049.jpg,yellow_leaf,dried_leaf,0.816,0.714,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__b48844f6df.jpg,yellow_leaf,dried_leaf,0.813,0.661,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__b958b1f56c.jpg,yellow_leaf,dried_leaf,0.811,0.662,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__addf09b85a.jpg,yellow_leaf,red_rot,0.806,0.69,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__b8f45300ad.jpg,yellow_leaf,red_rot,0.803,0.715,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__c25103a645.jpg,yellow_leaf,red_rot,0.802,0.681,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__af806774de.jpg,yellow_leaf,red_rot,0.798,0.649,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__6fbd14d5d5.jpg,yellow_leaf,red_rot,0.796,0.65,1.0,confident,wrong condition
+test,thite_dib2024,dataset\processed\test\smut\thite_dib2024__40dfcc9cfc.jpg,smut,mosaic,0.795,0.625,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__728ab88b36.jpg,healthy,mosaic,0.792,0.626,0.999,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__e3b5976ffb.jpg,rust,brown_spot,0.79,0.589,1.0,confident,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__a444433700.jpg,yellow_leaf,dried_leaf,0.788,0.624,1.0,confident,wrong condition
+test,thite_dib2024,dataset\processed\test\yellow_leaf\thite_dib2024__453b76d43a.jpg,yellow_leaf,dried_leaf,0.784,0.577,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__9c93aec58f.jpg,yellow_leaf,red_rot,0.779,0.688,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__177a7b7faf.jpg,yellow_leaf,red_rot,0.777,0.699,1.0,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__6522305b9f.jpg,red_rot,rust,0.776,0.631,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__2ae5d01014.jpg,yellow_leaf,red_rot,0.776,0.691,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__506e10a1e1.jpg,yellow_leaf,dried_leaf,0.769,0.592,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__887f158363.jpg,yellow_leaf,red_rot,0.761,0.655,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__a831c2db8f.jpg,rust,red_rot,0.76,0.592,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__09c0f1c67b.jpg,yellow_leaf,red_rot,0.755,0.635,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__f2587724c6.jpg,rust,red_rot,0.754,0.548,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__aee28e2699.jpg,yellow_leaf,red_rot,0.754,0.614,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__50171c9cc6.jpg,healthy,mosaic,0.751,0.561,1.0,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__8354477525.jpg,red_rot,rust,0.745,0.492,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__76250eb0ac.jpg,yellow_leaf,red_rot,0.745,0.62,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__b89b723746.jpg,rust,red_rot,0.742,0.606,1.0,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__d85aa3d85f.jpg,red_rot,rust,0.737,0.483,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__dc9c093407.jpg,yellow_leaf,red_rot,0.728,0.608,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__3dbb35cfed.jpg,healthy,mosaic,0.727,0.496,0.999,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__70e0b720fd.jpg,red_rot,rust,0.712,0.425,1.0,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__7af73d7829.jpg,red_rot,rust,0.712,0.427,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__e2349a7190.jpg,yellow_leaf,rust,0.712,0.576,1.0,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__5d4d0c75ae.jpg,red_rot,rust,0.706,0.414,1.0,uncertain,wrong condition
+test,daphal_koli_2022,dataset\processed\test\healthy\daphal_koli_2022__8b4ecb86a5.jpg,healthy,mosaic,0.703,0.538,1.0,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__21a9304575.jpg,red_rot,rust,0.696,0.399,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__203803ca05.jpg,healthy,dried_leaf,0.688,0.541,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__334eeb1c25.jpg,yellow_leaf,red_rot,0.688,0.552,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__bb59e53142.jpg,yellow_leaf,red_rot,0.688,0.549,1.0,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__ecc5119da1.jpg,red_rot,rust,0.683,0.367,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__9a8a8775c2.jpg,rust,yellow_leaf,0.68,0.469,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__79ea589aa7.jpg,yellow_leaf,red_rot,0.679,0.442,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__0657459a4b.jpg,rust,red_rot,0.67,0.356,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__932bd99c46.jpg,yellow_leaf,red_rot,0.667,0.38,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__1cdec543b1.jpg,yellow_leaf,dried_leaf,0.665,0.386,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__8762059b1e.jpg,yellow_leaf,dried_leaf,0.665,0.468,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__d3e2a4caf4.jpg,rust,red_rot,0.663,0.427,1.0,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__f23e719529.jpg,red_rot,rust,0.661,0.331,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__cc9bc28e38.jpg,yellow_leaf,red_rot,0.66,0.406,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__77906b85a8.jpg,yellow_leaf,red_rot,0.657,0.516,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__977f7cedbc.jpg,rust,red_rot,0.654,0.402,1.0,uncertain,wrong condition
+test,sugarcaneld_bd,dataset\processed\test\healthy\sugarcaneld_bd__8caad2164c.jpg,healthy,mosaic,0.653,0.326,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__b311d9d8c6.jpg,yellow_leaf,red_rot,0.652,0.467,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__cf4581e96a.jpg,yellow_leaf,dried_leaf,0.651,0.425,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__a012a206d4.jpg,yellow_leaf,red_rot,0.649,0.356,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__aa259d0de6.jpg,yellow_leaf,red_rot,0.645,0.398,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__8e508d628b.jpg,yellow_leaf,red_rot,0.636,0.5,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__272aa53d21.jpg,rust,red_rot,0.634,0.422,1.0,uncertain,wrong condition
+test,thite_dib2024,dataset\processed\test\mosaic\thite_dib2024__be6e4cdeb9.jpg,mosaic,healthy,0.63,0.268,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__d2d5efc536.jpg,yellow_leaf,red_rot,0.628,0.344,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__dfcfe37c71.jpg,yellow_leaf,red_rot,0.627,0.424,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__319215fdf1.jpg,yellow_leaf,dried_leaf,0.626,0.301,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__34aea55c72.jpg,rust,dried_leaf,0.625,0.41,0.999,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\healthy\kolase_2025__df78f4308f.jpg,healthy,mosaic,0.624,0.462,0.97,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__0c5e687fcb.jpg,yellow_leaf,dried_leaf,0.624,0.35,0.998,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__be676765a7.jpg,rust,dried_leaf,0.617,0.257,0.995,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__a01df0226b.jpg,yellow_leaf,red_rot,0.61,0.436,1.0,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\healthy\kolase_2025__625bc7325e.jpg,healthy,mosaic,0.609,0.455,0.997,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\healthy\kolase_2025__f6c4e30ba1.jpg,healthy,mosaic,0.607,0.465,0.993,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__3db257c7e1.jpg,yellow_leaf,red_rot,0.607,0.366,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__98b883a837.jpg,yellow_leaf,red_rot,0.606,0.361,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__d907364d44.jpg,rust,dried_leaf,0.604,0.454,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__2053257032.jpg,yellow_leaf,dried_leaf,0.601,0.339,0.999,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__6c78bde40f.jpg,yellow_leaf,red_rot,0.599,0.387,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__f6124bfb65.jpg,yellow_leaf,dried_leaf,0.593,0.231,0.999,uncertain,wrong condition
+test,daphal_koli_2022,dataset\processed\test\red_rot\daphal_koli_2022__714c52d6bc.jpg,red_rot,yellow_leaf,0.592,0.191,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__bb7fe1dff8.jpg,healthy,red_rot,0.59,0.366,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__a002736294.jpg,rust,red_rot,0.59,0.232,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__90887a7719.jpg,healthy,red_rot,0.589,0.367,0.947,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__b332f844bf.jpg,yellow_leaf,rust,0.587,0.434,1.0,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__1ce971ff96.jpg,red_rot,rust,0.583,0.171,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__e1a6fe94cd.jpg,rust,red_rot,0.577,0.281,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__4cd06bff65.jpg,healthy,rust,0.574,0.31,0.972,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__efe13aecff.jpg,rust,dried_leaf,0.568,0.403,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__f3358609f2.jpg,yellow_leaf,rust,0.566,0.348,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__4bd91190d6.jpg,yellow_leaf,healthy,0.565,0.367,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__4cfd912a49.jpg,yellow_leaf,rust,0.549,0.119,1.0,uncertain,wrong condition
+test,daphal_koli_2022,dataset\processed\test\yellow_leaf\daphal_koli_2022__ca06824b85.jpg,yellow_leaf,rust,0.545,0.326,1.0,uncertain,wrong condition
+test,mangrule_2023,dataset\processed\test\rust\mangrule_2023__dfd6fc8e3e.jpg,rust,red_rot,0.544,0.099,1.0,uncertain,wrong condition
+test,thite_dib2024,dataset\processed\test\yellow_leaf\thite_dib2024__093986ed5f.jpg,yellow_leaf,mosaic,0.541,0.28,1.0,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__38e002d511.jpg,red_rot,dried_leaf,0.539,0.23,1.0,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\healthy\kolase_2025__f1d24587cb.jpg,healthy,mosaic,0.538,0.373,0.997,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\healthy\kolase_2025__9082fb82ce.jpg,healthy,red_rot,0.533,0.204,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__2d19b9e89c.jpg,healthy,mosaic,0.531,0.257,0.998,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__4dcf0e76ee.jpg,yellow_leaf,rust,0.53,0.316,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__437139e72e.jpg,yellow_leaf,red_rot,0.529,0.211,1.0,uncertain,wrong condition
+test,thite_dib2024,dataset\processed\test\yellow_leaf\thite_dib2024__306b3956e9.jpg,yellow_leaf,dried_leaf,0.529,0.062,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__0626960b44.jpg,healthy,mosaic,0.528,0.097,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__7834f90c21.jpg,yellow_leaf,red_rot,0.528,0.267,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__e23dd77b16.jpg,yellow_leaf,red_rot,0.526,0.182,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__38688394ac.jpg,yellow_leaf,red_rot,0.52,0.079,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__9f1caf9094.jpg,rust,dried_leaf,0.519,0.155,0.993,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__5a4320510a.jpg,yellow_leaf,red_rot,0.518,0.217,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__69d1d273c2.jpg,healthy,mosaic,0.511,0.085,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__d56946704f.jpg,rust,dried_leaf,0.511,0.049,0.928,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__a6fae89bfd.jpg,healthy,mosaic,0.51,0.065,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__c1affb676c.jpg,healthy,mosaic,0.51,0.052,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__aad2ac9f05.jpg,yellow_leaf,red_rot,0.505,0.242,1.0,uncertain,wrong condition
+test,thite_dib2024,dataset\processed\test\yellow_leaf\thite_dib2024__cb860dbf37.jpg,yellow_leaf,dried_leaf,0.499,0.001,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__44b434f299.jpg,healthy,mosaic,0.497,0.089,0.999,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__d632c4782a.jpg,healthy,mosaic,0.496,0.207,1.0,uncertain,wrong condition
+test,daphal_koli_2022,dataset\processed\test\red_rot\daphal_koli_2022__b7dea1eac4.jpg,red_rot,yellow_leaf,0.496,0.129,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__f5492e6a27.jpg,yellow_leaf,red_rot,0.482,0.126,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__cb63b1a1b9.jpg,healthy,mosaic,0.479,0.088,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__faf0a0f298.jpg,yellow_leaf,healthy,0.462,0.289,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__045cdb4c25.jpg,healthy,mosaic,0.455,0.144,0.999,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__ccedee899b.jpg,yellow_leaf,dried_leaf,0.449,0.022,0.987,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__367ff838b1.jpg,healthy,red_rot,0.448,0.245,1.0,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\healthy\kolase_2025__9283624aa4.jpg,healthy,mosaic,0.443,0.157,0.927,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__ae93c96aec.jpg,rust,red_rot,0.44,0.112,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__ec1a533463.jpg,rust,red_rot,0.44,0.019,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__abc0f80662.jpg,rust,red_rot,0.439,0.051,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__58ebb9a69a.jpg,healthy,mosaic,0.435,0.062,1.0,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\healthy\kolase_2025__769e8a1187.jpg,healthy,mosaic,0.431,0.222,0.961,uncertain,wrong condition
+test,daphal_koli_2022,dataset\processed\test\yellow_leaf\daphal_koli_2022__26cc612319.jpg,yellow_leaf,mosaic,0.429,0.062,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__60bedb2862.jpg,yellow_leaf,rust,0.424,0.06,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__984d3e861b.jpg,yellow_leaf,red_rot,0.419,0.177,1.0,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__4080b71efe.jpg,red_rot,dried_leaf,0.415,0.125,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__6cca59cd96.jpg,healthy,red_rot,0.414,0.096,0.978,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__0298ddfa99.jpg,healthy,pokkah_boeng,0.413,0.162,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__f5ebb37d55.jpg,healthy,yellow_leaf,0.409,0.192,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__f954ad9247.jpg,rust,red_rot,0.409,0.108,0.999,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\healthy\kolase_2025__e98f4cf8e2.jpg,healthy,mosaic,0.407,0.053,1.0,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__b147c52379.jpg,red_rot,dried_leaf,0.397,0.076,1.0,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\red_rot\kolase_2025__192371a22b.jpg,red_rot,dried_leaf,0.392,0.044,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__9fc3777f98.jpg,rust,red_rot,0.387,0.033,1.0,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\healthy\kolase_2025__a0a477ee50.jpg,healthy,mosaic,0.385,0.096,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__d02b30f6df.jpg,rust,yellow_leaf,0.379,0.028,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__d1e6694577.jpg,yellow_leaf,red_rot,0.378,0.044,1.0,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\healthy\kolase_2025__f092ed4833.jpg,healthy,mosaic,0.377,0.075,1.0,uncertain,wrong condition
+test,daphal_koli_2022,dataset\processed\test\rust\daphal_koli_2022__0eb01ae0e1.jpg,rust,red_rot,0.376,0.004,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__47e199ed24.jpg,healthy,pokkah_boeng,0.375,0.111,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__fa682c400a.jpg,yellow_leaf,rust,0.374,0.103,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__b79ad340cb.jpg,yellow_leaf,dried_leaf,0.371,0.063,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__4bc730c0df.jpg,healthy,yellow_leaf,0.37,0.029,1.0,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\healthy\kolase_2025__cc011f6c39.jpg,healthy,mosaic,0.351,0.059,0.976,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__eee606d876.jpg,healthy,red_rot,0.35,0.046,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__7f6cbb76c4.jpg,yellow_leaf,rust,0.338,0.034,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__86bae2be5e.jpg,healthy,yellow_leaf,0.325,0.019,1.0,uncertain,wrong condition
+external,kolase_2025,dataset\external_test\healthy\kolase_2025__1bcb8f6708.jpg,healthy,rust,0.322,0.088,0.963,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__68dc527b29.jpg,yellow_leaf,dried_leaf,0.321,0.037,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__83de8c7342.jpg,yellow_leaf,rust,0.319,0.013,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__57559c7419.jpg,yellow_leaf,healthy,0.317,0.025,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\healthy\shikalgar_2024__fbf3e57c1c.jpg,healthy,red_rot,0.307,0.008,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\yellow_leaf\shikalgar_2024__5b34b40da6.jpg,yellow_leaf,dried_leaf,0.303,0.018,1.0,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__21e4ccdef7.jpg,rust,red_rot,0.289,0.112,0.997,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__045e8c317d.jpg,rust,red_rot,0.268,0.087,0.889,uncertain,wrong condition
+external,shikalgar_2024,dataset\external_test\rust\shikalgar_2024__5125f4df41.jpg,rust,red_rot,0.268,0.098,0.967,uncertain,wrong condition

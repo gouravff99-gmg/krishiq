@@ -1,0 +1,25 @@
+{
+  "input_size": 256,
+  "layout": "NCHW",
+  "channels": "RGB",
+  "scale": 0.00392156862745098,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "resize": "squash whole image, area averaging",
+  "quality": {
+    "long_side": 512,
+    "min_side": 224,
+    "blur_min": 6.0,
+    "dark_max_mean": 25.0,
+    "bright_min_mean": 235.0,
+    "clip_fraction": 0.5
+  }
+}

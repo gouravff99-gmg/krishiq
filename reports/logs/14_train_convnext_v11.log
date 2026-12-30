@@ -11,4 +11,4 @@
 {"epoch": 10, "train_loss": 0.5769002749070675, "val_acc": 0.9796251018744906, "val_macro_f1": 0.979883661986393, "val_domain_acc": 1.0, "epoch_seconds": 415.49230575561523}
 {"epoch": 11, "train_loss": 0.5706785698997536, "val_acc": 0.980440097799511, "val_macro_f1": 0.9801830086866778, "val_domain_acc": 1.0, "epoch_seconds": 411.6576552391052}
 {"epoch": 12, "train_loss": 0.5697457909982738, "val_acc": 0.9796251018744906, "val_macro_f1": 0.979261548541031, "val_domain_acc": 1.0, "epoch_seconds": 411.0819580554962}
-best val macro-F1 0.9802 -> C:\Users\G M GOURAV\Desktop\krishiq-main\experiments\convnext\runs\20261229-111139\best.pt
+best val macro-F1 0.9802 -> experiments\convnext\runs\20261229-111139\best.pt

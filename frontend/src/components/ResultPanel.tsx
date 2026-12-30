@@ -63,7 +63,7 @@ export function ResultPanel({ result, previewUrl }: { result: PredictResponse; p
           </div>
           <ConfidenceBar value={result.calibrated_confidence} threshold={result.uncertainty.confidence_threshold} />
           <p className="mt-1.5 text-xs text-ink-mute">
-            This is about one photo. How often the model is right overall is on the <a className="underline" href="/performance">Performance</a> page.
+            Prediction confidence describes this photograph. Overall accuracy describes performance across a labelled test dataset. See <a className="underline" href="/performance">Performance</a>.
           </p>
         </div>
       )}
@@ -90,7 +90,7 @@ export function ResultPanel({ result, previewUrl }: { result: PredictResponse; p
       {(result.status === "reliable" || result.status === "uncertain") && (
         <div className="mt-6">
           <div className="mb-2 flex items-center justify-between">
-            <h3 className="text-sm font-medium text-ink">Where the model looked</h3>
+            <h3 className="text-sm font-medium text-ink">What influenced the model (approximate)</h3>
             {heat && (
               <div className="inline-flex rounded-md border border-line p-0.5 text-xs" role="group" aria-label="Image view">
                 {(["photo", "heatmap"] as const).map((v) => (
@@ -101,7 +101,7 @@ export function ResultPanel({ result, previewUrl }: { result: PredictResponse; p
                     onClick={() => setView(v)}
                     className={`rounded px-2.5 py-1 font-medium ${view === v ? "bg-field-100 text-field-900" : "text-ink-mute hover:text-ink"}`}
                   >
-                    {v === "photo" ? "Photo" : "Grad-CAM"}
+                    {v === "photo" ? "Photo" : "Model explanation"}
                   </button>
                 ))}
               </div>
@@ -110,7 +110,7 @@ export function ResultPanel({ result, previewUrl }: { result: PredictResponse; p
           <div className="overflow-hidden rounded-xl border border-line bg-paper">
             <img
               src={view === "heatmap" && heat ? `data:image/png;base64,${result.explanation.gradcam_png_base64}` : previewUrl}
-              alt={view === "heatmap" ? "Grad-CAM heatmap over the photo" : "Analysed photo"}
+              alt={view === "heatmap" ? "Approximate model explanation over the photo" : "Analysed photo"}
               className="mx-auto max-h-80 w-full object-contain"
             />
           </div>

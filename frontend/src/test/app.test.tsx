@@ -27,7 +27,7 @@ describe("ResultPanel", () => {
     expect(screen.getByTestId("predicted-class")).toHaveTextContent("Red rot");
     expect(screen.getByText("95.0%")).toBeInTheDocument();
     expect(screen.getByText("Split a suspect stalk")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Grad-CAM" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Model explanation" })).toBeInTheDocument();
   });
 
   it("marks the leading class of an uncertain result as unconfirmed and gives no advice", () => {

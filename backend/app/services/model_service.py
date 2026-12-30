@@ -82,7 +82,7 @@ class ModelService:
             guidance = Guidance(title=d["name"], summary=d["summary"], next_steps=d["steps"], image_view=d["view"])
         if r.gradcam_png_b64:
             expl = Explanation(available=True, gradcam_png_base64=r.gradcam_png_b64,
-                               note="Highlighted regions influenced the model most. This is supporting evidence, not proof of diagnosis.")
+                               note="Approximate model explanation: these areas influenced the answer most. They do not outline the disease and do not prove a diagnosis.")
         else:
             expl = Explanation(available=False, note=r.gradcam_note or "No explanation is produced for images that were not analysed.")
         return PredictResponse(
@@ -102,7 +102,7 @@ class ModelService:
     def model_info(self) -> ModelInfoResponse:
         b, op = self.bundle, self.bundle["operating_point"]
         limitations = [
-            "Trained on public photo collections from India (few farms, few phone models).",
+            "Trained on public photo collections from India and Bangladesh (few farms, few phone models).",
             "Recognises only the listed classes. Other sugarcane diseases should end as uncertain, but can be mistaken for a listed one.",
             "Not yet validated on field images from Karnataka.",
         ]

@@ -18,6 +18,7 @@ def test_model_info_lists_classes_and_limits(client):
     assert [c["class_id"] for c in r["supported_classes"]] == ["healthy", "mosaic", "red_rot"]
     assert any("PILOT" in l for l in r["limitations"])
     assert any("unverified" in l for l in r["limitations"])
+    assert any("Bangladesh" in l for l in r["limitations"])
     assert "/" not in str(r["deployment"].get("runtime"))  # no filesystem paths leak
 
 

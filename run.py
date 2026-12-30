@@ -21,7 +21,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 PY = ROOT / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-BACKEND_PORT = int(os.getenv("KRISHIK_BACKEND_PORT", "8000"))
+
+
+def load_env_file() -> dict[str, str]:
+    """KEY=VALUE lines from .env (optional). Real environment variables win."""
+    f = ROOT / ".env"
+    if not f.exists():
+        return {}
+    pairs = (l.split("=", 1) for l in f.read_text(encoding="utf-8").splitlines() if "=" in l and not l.lstrip().startswith("#"))
+    return {k.strip(): v.strip() for k, v in pairs if k.strip() not in os.environ}
+
+
+BACKEND_PORT = int({**load_env_file(), **os.environ}.get("KRISHIK_BACKEND_PORT", "8000"))
 FRONTEND_PORT = 5173
 
 
@@ -60,15 +71,6 @@ def wait_http(url: str, proc: subprocess.Popen, seconds: int = 90) -> bool:
         except Exception:
             time.sleep(1)
     return False
-
-
-def load_env_file() -> dict[str, str]:
-    """KEY=VALUE lines from .env (optional). Real environment variables win."""
-    f = ROOT / ".env"
-    if not f.exists():
-        return {}
-    pairs = (l.split("=", 1) for l in f.read_text(encoding="utf-8").splitlines() if "=" in l and not l.lstrip().startswith("#"))
-    return {k.strip(): v.strip() for k, v in pairs if k.strip() not in os.environ}
 
 
 def main() -> int:

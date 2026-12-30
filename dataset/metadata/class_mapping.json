@@ -38,6 +38,12 @@
     {"source": "bandal_2024", "original": "Leaf Mite", "standard": null, "decision": "unsupported_probe", "verification": "Not a supported class."},
     {"source": "bandal_2024", "original": "Leaf Scorch", "standard": null, "decision": "unsupported_probe", "verification": "Not a supported class."},
 
+    {"source": "spbdd_2026", "original": "Healthy", "standard": "healthy", "decision": "map", "verification": "two annotators and an expert, by visible symptoms; no pathogen test"},
+    {"source": "spbdd_2026", "original": "Mild", "standard": "pokkah_boeng", "decision": "map", "verification": "two annotators and an expert, by visible symptoms; no pathogen test"},
+    {"source": "spbdd_2026", "original": "Moderate", "standard": "pokkah_boeng", "decision": "map", "verification": "two annotators and an expert, by visible symptoms; no pathogen test"},
+    {"source": "spbdd_2026", "original": "Severe", "standard": "pokkah_boeng", "decision": "map", "verification": "two annotators and an expert, by visible symptoms; no pathogen test"},
+    {"source": "mandya_vcfarm_2026", "original": "unlabelled", "standard": null, "decision": "unlabelled", "verification": "the source gives no disease labels"},
+
     {"source": "daphal_koli_2022", "original": "Healthy", "standard": "healthy",     "decision": "map", "verification": "source label; no expert-validation statement in source"},
     {"source": "daphal_koli_2022", "original": "Mosaic",  "standard": "mosaic",      "decision": "map", "verification": "source label; no expert-validation statement in source"},
     {"source": "daphal_koli_2022", "original": "RedRot",  "standard": "red_rot",     "decision": "map", "verification": "source label; no expert-validation statement in source"},

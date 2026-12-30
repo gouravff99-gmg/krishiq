@@ -1,6 +1,6 @@
 """Build leakage-resistant train / validation / test / external splits and resized copies.
 
-    python -m ml.data_preprocessing.build_splits
+    python -m ml.data_preprocessing.build_splits [--with-unlicensed]
 
 Rules
 * Labels come only from dataset/metadata/class_mapping.json; an unmapped label aborts the run.
@@ -23,6 +23,7 @@ Rules
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from concurrent.futures import ProcessPoolExecutor
@@ -40,6 +41,7 @@ SEED = 42
 LONG_SIDE = 512
 UNSUPPORTED_PREFIX = "unsupported__"
 NOT_SUGARCANE = "not_sugarcane"
+UNLABELLED = "unlabelled"  # sugarcane, disease unknown: trains the sugarcane check only
 
 
 def load_mapping() -> dict[tuple[str, str], dict]:
@@ -60,6 +62,8 @@ def assign_labels(inv: pd.DataFrame, roles: dict[str, str]) -> pd.DataFrame:
         if r is None:
             unknown.add((src, orig))
             labels.append(None), decisions.append("unmapped")
+        elif r["decision"] == "unlabelled":
+            labels.append(UNLABELLED), decisions.append("unlabelled")
         elif r["decision"] == "map":
             labels.append(r["standard"]), decisions.append("map")
         elif r["decision"] == "unsupported_probe":
@@ -85,11 +89,20 @@ def group_split(df: pd.DataFrame) -> pd.Series:
     return split
 
 
-def _resize_copy(job: tuple[str, str]) -> bool:
-    src, dst = job
+def trim_black(img: np.ndarray) -> np.ndarray:
+    """Cut off black padding: no phone photo has it, and it could be learned as a sign of a disease."""
+    lit = img.max(2) > 16
+    ys, xs = np.flatnonzero(lit.mean(1) > 0.2), np.flatnonzero(lit.mean(0) > 0.2)
+    return img[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1] if len(ys) and len(xs) else img
+
+
+def _resize_copy(job: tuple[str, str, bool]) -> bool:
+    src, dst, padded = job
     img = cv2.imdecode(np.fromfile(src, np.uint8), cv2.IMREAD_COLOR)  # imread cannot open non-ASCII paths on Windows
     if img is None:
         return False
+    if padded:
+        img = trim_black(img)
     h, w = img.shape[:2]
     k = LONG_SIDE / max(h, w)
     if k < 1:
@@ -101,10 +114,17 @@ def _resize_copy(job: tuple[str, str]) -> bool:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--with-unlicensed", action="store_true", help="add sources marked needs_permission; do not release a model trained on them without it")
+    unlicensed = ap.parse_args().with_unlicensed
     manifest = yaml.safe_load((ROOT / "ml/configs/datasets.yaml").read_text(encoding="utf-8"))["datasets"]
+    left_out = {d["key"] for d in manifest if d.get("needs_permission") and not unlicensed}
+    flagged = lambda flag: {d["key"] for d in manifest if d.get(flag)}  # noqa: E731
     roles = {d["key"]: d["role"] for d in manifest}
     inv = pd.read_csv(METADATA / "inventory.csv")
-    inv = inv[inv.readable.astype(bool)].copy()
+    inv = inv[inv.readable.astype(bool) & ~inv.source.isin(left_out)].copy()
+    inv = inv[~(inv.source.isin(flagged("own_split")) & inv.path.str.contains(r"[\\/]test[\\/]"))]
+    inv.loc[inv.source.isin(flagged("unlabelled")), "original_label"] = UNLABELLED
     log: dict[str, int] = {"readable": len(inv)}
     barred = {(d["key"], label) for d in manifest for label in d.get("exclude_labels", [])}
     keep = [pair not in barred for pair in zip(inv.source, inv.original_label)]
@@ -131,7 +151,10 @@ def main() -> None:
 
     inv["role"] = inv.source.map(roles)
     pool = inv[inv.role.isin(["train_pool", "negative_pool"])].copy()
-    pool["split"] = group_split(pool)
+    own, bare = pool.source.isin(flagged("own_split")), pool.source.isin(flagged("unlabelled"))
+    pool["split"] = "train"
+    pool.loc[~own & ~bare, "split"] = group_split(pool[~own & ~bare])
+    pool.loc[own & pool.path.str.contains(r"[\\/]val[\\/]"), "split"] = "validation"
 
     ext = inv[inv.role.isin(["external_test", "external_split", "calibration", "train_and_calibration"])].copy()
     leaked = ext.dup_group.isin(set(pool.dup_group))
@@ -166,7 +189,7 @@ def main() -> None:
             dst = EXTERNAL / "ood_probes" / r.source / name
         out_paths.append(str(dst.relative_to(ROOT)))
         if not dst.exists():
-            jobs.append((str(ROOT / r.path), str(dst)))
+            jobs.append((str(ROOT / r.path), str(dst), r.source in flagged("padded")))
     with ProcessPoolExecutor(3) as pool_ex:
         ok = list(pool_ex.map(_resize_copy, jobs, chunksize=32))
     if not all(ok):
@@ -179,7 +202,7 @@ def main() -> None:
     PROCESSED.mkdir(parents=True, exist_ok=True)
     splits.to_csv(PROCESSED / "splits.csv", index=False)
     classes = sorted(c for c in splits[splits.split == "train"].label.unique()
-                     if c != NOT_SUGARCANE and not c.startswith(UNSUPPORTED_PREFIX))
+                     if c not in (NOT_SUGARCANE, UNLABELLED) and not c.startswith(UNSUPPORTED_PREFIX))
     (PROCESSED / "classes.json").write_text(json.dumps(classes, indent=2), encoding="utf-8")
     digest = hashlib.sha256(splits[["path", "label", "split"]].to_csv(index=False).encode()).hexdigest()[:12]
     (PROCESSED / "VERSION").write_text(f"{date.today()}-{digest}\n", encoding="utf-8")

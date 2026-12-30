@@ -43,5 +43,6 @@ V1 is **not complete**: nothing has run on a physical phone yet. "Verified" belo
 - [ ] On each phone: flight mode on, take a photo, analyse it, open history. Feel the haptics. Try the flash. Listen with TalkBack.
 - [ ] Have an agriculture expert read the disease texts and look at the "RedSpot" photos.
 - [ ] Decide about the CC BY-SA source ([DATASET_LICENSES.md](DATASET_LICENSES.md)).
+- [ ] If the chosen model was trained with SPBDD (`build_splits --with-unlicensed`): written permission from its authors. Otherwise use the model without it.
 - [ ] Create and back up a signing key.
 - [ ] Collect labelled field photos from Karnataka and test on them.

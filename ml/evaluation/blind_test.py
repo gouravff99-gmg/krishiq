@@ -31,6 +31,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image, ImageOps
 
+from ml.data_preprocessing.build_splits import trim_black
 from ml.data_preprocessing.transforms import eval_transform, load_rgb
 from ml.duplicate_detection.find_duplicates import near_pairs, phash_bits, union_find
 from ml.paths import METADATA, RAW, REPORTS, ROOT
@@ -84,9 +85,7 @@ def prepare() -> None:
                 print("unreadable", f.name, e)
                 continue
             if key == "spbdd":
-                lit = np.asarray(im).max(2) > 16
-                ys, xs = np.flatnonzero(lit.mean(1) > 0.2), np.flatnonzero(lit.mean(0) > 0.2)
-                im = im.crop((xs[0], ys[0], xs[-1] + 1, ys[-1] + 1))
+                im = Image.fromarray(trim_black(np.asarray(im)))
             dst = OUT / key / f"{i:05d}.jpg"
             dst.parent.mkdir(parents=True, exist_ok=True)
             a, k = np.asarray(im), min(1.0, 512 / max(im.size))
@@ -154,6 +153,8 @@ def score(name: str, result) -> dict:
     d["answer"] = np.select([d.cane < op["sugarcane_threshold"], d.p < op["confidence_threshold"]], ["refused", "uncertain"], "confident")
     d["hit"] = (d.top == d.label) & (d.answer != "refused")
     d.to_csv(OUT / f"answers_{name}.csv", index=False)
+    # one experimental model trains on the authors' train and val plants of `spbdd`, so only their test plants count, for every model
+    d = d[(d.source != "spbdd") | d.file.str.contains(r"[\\/]test[\\/]")]
     d, out = d[d.counts], {"model": name, "threshold": op["confidence_threshold"], "sources": {}}
     for src, g in d.groupby("source"):
         k = g[g.label.isin(names)]

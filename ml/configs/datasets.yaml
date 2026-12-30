@@ -141,8 +141,9 @@ datasets:
     title: Sugarcane Leaf Image Dataset Collected from V.C. Farm, Mandya
     authors: N N. K., R N., H P R. J., D M R. S.
     licence: CC BY 4.0
-    role: skip
-    skip_reason: 3,388 field photos from Karnataka WITHOUT disease labels. Best candidate for a blind test once a plant pathologist has labelled them.
+    role: train_pool
+    unlabelled: true  # teaches only "this is sugarcane, seen in Karnataka"; every disease counts as unknown
+    note: 3,388 field photos from Karnataka WITHOUT disease labels; a sample is used. Best candidate for a labelled Karnataka test, so photos outside the sample are never touched.
 
   - key: mandya_leaf_stalk_2026
     folder: source_10_mandya_leaf_stalk
@@ -236,8 +237,11 @@ datasets:
     title: Sugarcane Pokkah Boeng Disease Dataset (Guangxi, China)
     authors: Shukichi (GitHub)
     licence: none stated
-    role: skip
-    skip_reason: Blind test only, until the authors state a licence. 620 mild and 35 moderate cases published so far.
+    role: train_pool
+    needs_permission: true  # only used with build_splits --with-unlicensed, for a model that may not be released before the authors agree
+    own_split: true  # the authors' split by plant: train and val are used, test stays in ml/evaluation/blind_test.py
+    padded: true
+    note: 640 diseased and 841 healthy photos published so far, 224 px with black padding, which is cut off.
 
   # ---- Not sugarcane: teach the domain detector. Grasses that look like cane matter most. ----
   - key: neg_rice

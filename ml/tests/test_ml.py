@@ -83,7 +83,7 @@ def test_class_mapping_is_consistent():
         key = (r["source"], r["original"])
         assert key not in seen, f"duplicate mapping {key}"
         seen.add(key)
-        assert r["decision"] in {"map", "exclude", "unsupported_probe"}
+        assert r["decision"] in {"map", "exclude", "unsupported_probe", "unlabelled"}
         if r["decision"] == "map":
             assert r["standard"] in classes
         else:

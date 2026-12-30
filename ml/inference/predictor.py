@@ -70,7 +70,7 @@ class Predictor:
         self.model.load_state_dict(torch.load(bundle_dir / "model.pt", map_location="cpu", weights_only=True))
         self.model.eval().to(self.dev)
         self.t = float(self.cfg["temperature"])
-        self.conf_thr = float(self.cfg["operating_point"]["confidence_threshold"])
+        self.limits = cal.limits(self.cfg["operating_point"], len(self.classes))
         self.cane_thr = float(self.cfg["operating_point"]["sugarcane_threshold"])
         self.tf = eval_transform(self.size)
 
@@ -90,12 +90,12 @@ class Predictor:
         cane = float(torch.sigmoid(domain)[0])
         order = np.argsort(-probs)
         top = [{"class": self.classes[i], "probability": float(probs[i])} for i in order[:3]]
-        base = dict(top_k=top, sugarcane_probability=cane, sugarcane_threshold=self.cane_thr, confidence_threshold=self.conf_thr,
+        base = dict(top_k=top, sugarcane_probability=cane, sugarcane_threshold=self.cane_thr, confidence_threshold=min(1.0, float(self.limits[order[0]])),
                     quality_metrics=q.metrics)
         if not cane >= self.cane_thr:  # also refuses NaN
             return Prediction("unsupported", **base)
         best = int(order[0])
-        status = "reliable" if probs[best] >= self.conf_thr else "uncertain"
+        status = "reliable" if probs[best] >= self.limits[best] else "uncertain"
         pred = Prediction(status, predicted_class=self.classes[best],
                           confidence=float(probs[best]), **base)
         if explain:

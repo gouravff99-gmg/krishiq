@@ -216,3 +216,13 @@ def test_balanced_sampling_is_even_over_diseases_and_scenes():
     assert n == 107
     np.testing.assert_allclose([w[:90].sum(), w[90:100].sum(), w[100:].sum()], [50, 50, 7])
     np.testing.assert_allclose(w[:80].sum(), w[80])  # eighty shots of one leaf weigh as much as one shot of another
+
+
+def test_a_disease_seen_on_one_farm_only_is_never_reliable():
+    from ml.evaluation.evaluate import NEVER, outcomes
+
+    op = {"confidence_threshold": 0.7, "sugarcane_threshold": 0.5, "class_limits": [0.7, NEVER], "multi": True}
+    p = {"logits": np.array([[9.0, -9.0], [-9.0, 40.0], [0.5, -9.0]]), "sugarcane": np.ones(3)}
+    assert outcomes(p, 1.0, op).tolist() == [0, -1, -1]
+    del op["class_limits"]  # models exported earlier have one limit for all
+    assert outcomes(p, 1.0, op).tolist() == [0, 1, -1]

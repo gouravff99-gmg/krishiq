@@ -32,6 +32,7 @@ from ml.data_preprocessing.transforms import MEAN, STD, eval_transform, load_rgb
 from ml.edge import EdgeModel  # noqa: E402
 from ml.paths import MODELS, PROCESSED, REPORTS  # noqa: E402
 from ml.training.models import build_model  # noqa: E402
+from ml.uncertainty import calibration as cal  # noqa: E402
 from ml.uncertainty import quality  # noqa: E402
 
 SCHEMA = 2  # must equal ModelBundle.SCHEMA in the Android app
@@ -52,7 +53,7 @@ def run_all(fn, df: pd.DataFrame, size: int) -> list[np.ndarray]:
 def answers(out: list[np.ndarray], op: dict) -> np.ndarray:
     """Final app answer per image: -2 not sugarcane, -1 uncertain, else class index."""
     _, probs, cane, _ = out
-    best = np.where(probs.max(1) >= op["confidence_threshold"], probs.argmax(1), -1)
+    best = np.where(probs.max(1) >= cal.limits(op, probs.shape[1])[probs.argmax(1)], probs.argmax(1), -1)
     return np.where(cane < op["sugarcane_threshold"], -2, best)
 
 

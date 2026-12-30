@@ -36,6 +36,10 @@ MAX_LOST = 0.02      # share of the calibration photos (all sugarcane) that may 
 # Shikalgar's "RedSpot": many photos look like red rot on the midrib, but nobody has confirmed it. Neither answer can be
 # called right or wrong, so these photos do not set the limit. They are always reported on their own.
 UNDECIDED = "unsupported__RedSpot"
+# A class trained on photos of a single farm scores well there and may fail everywhere else (pokkah boeng: 41 of 41 at home, 4 of 145 in
+# China). Its answers stay "uncertain" until a test on other farms shows that they can be trusted; such classes are listed here.
+PROVEN_ELSEWHERE: dict[str, str] = {}
+NEVER = 1.01
 FIELD_SEED = 7      # fixed variations, different from the ones used to pick the epoch
 
 
@@ -100,7 +104,7 @@ def metrics(p: dict, classes: list[str], t: float, multi: bool = False) -> dict:
 def outcomes(p: dict, t: float, op: dict) -> np.ndarray:
     """What the app answers per photo: -2 not sugarcane, -1 uncertain, else the class index of a reliable result."""
     probs = cal.probabilities(p["logits"], t, op.get("multi", False))
-    best = np.where(probs.max(1) >= op["confidence_threshold"], probs.argmax(1), -1)
+    best = np.where(probs.max(1) >= cal.limits(op, probs.shape[1])[probs.argmax(1)], probs.argmax(1), -1)
     return np.where(p["sugarcane"] < op["sugarcane_threshold"], -2, best)
 
 
@@ -168,11 +172,24 @@ def main() -> None:
     def at_limit(p: dict) -> tuple[float, float]:
         """Share of supported photos answered with confidence, and how many of those answers are wrong."""
         probs = cal.probabilities(p["logits"], t, multi)
-        sure = probs.max(1) >= conf_thr
+        sure = probs.max(1) >= np.array(class_limits)[probs.argmax(1)]
         return float(sure.mean()), float((probs.argmax(1) != p["labels"])[sure].mean())
 
+    farms = splits[splits.split == "train"].groupby("label").source.nunique()
+
+    def class_limit(i: int) -> float:
+        if farms.get(classes[i], 0) < 2 and classes[i] not in PROVEN_ELSEWHERE:
+            return NEVER
+        p = pick(preds["calibration"], preds["calibration"]["sugarcane"] >= cane_thr)
+        probs = cal.probabilities(p["logits"], t, multi)
+        named = probs.argmax(1) == i
+        if named.sum() < 20:  # too few answers to set a limit of its own
+            return conf_thr
+        return max(conf_thr, cal.threshold_for_risk(probs.max(1)[named], (p["labels"] == i)[named], SHIFTED_RISK)[0])
+
+    class_limits = [float(class_limit(i)) for i in range(len(classes))]
     (val_cov, val_risk), (new_cov, new_risk) = at_limit(val), at_limit(new)
-    op = {"multi": multi, "target_risk": TARGET_RISK, "shifted_risk": SHIFTED_RISK, "confidence_threshold": conf_thr,
+    op = {"multi": multi, "class_limits": class_limits, "target_risk": TARGET_RISK, "shifted_risk": SHIFTED_RISK, "confidence_threshold": conf_thr,
           "threshold_validation": familiar_thr, "threshold_calibration_source": shifted_thr,
           "val_coverage": val_cov, "val_selective_risk": val_risk,
           "calibration_coverage": new_cov, "calibration_selective_risk": new_risk,

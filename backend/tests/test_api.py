@@ -41,7 +41,7 @@ def test_reliable_result_quotes_only_a_measured_track_record(client, monkeypatch
 
 
 def test_uncertain_when_below_confidence_threshold(client, monkeypatch):
-    monkeypatch.setattr(service.predictor, "conf_thr", 1.01)
+    monkeypatch.setattr(service.predictor, "limits", [1.01] * len(service.predictor.classes))
     j = post(client, image_bytes()).json()
     assert j["status"] == "uncertain"
     assert j["guidance"] is None  # no treatment advice on a guess

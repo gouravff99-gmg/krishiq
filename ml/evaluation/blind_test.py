@@ -35,6 +35,7 @@ from ml.data_preprocessing.build_splits import trim_black
 from ml.data_preprocessing.transforms import eval_transform, load_rgb
 from ml.duplicate_detection.find_duplicates import near_pairs, phash_bits, union_find
 from ml.paths import METADATA, RAW, REPORTS, ROOT
+from ml.uncertainty import calibration as cal
 
 OUT = ROOT / "dataset/blind_test"
 GAP = 20  # seconds
@@ -136,8 +137,6 @@ def run_bundle(folder: Path, paths: list[str]):
 def run_model(spec: str, paths: list[str]):
     from ml.evaluation.evaluate import infer, load_run
     from ml.training.models import device
-    from ml.uncertainty import calibration as cal
-
     arch, run = spec.split("/")
     model, meta, folder, _ = load_run(arch, run)
     ev, dev = json.loads((folder / "eval.json").read_text(encoding="utf-8")), device()
@@ -150,7 +149,7 @@ def score(name: str, result) -> dict:
     probs, cane, names, op = result(d.path.tolist())
     names = np.array(names)
     d["top"], d["p"], d["cane"] = names[probs.argmax(1)], probs.max(1), cane
-    d["answer"] = np.select([d.cane < op["sugarcane_threshold"], d.p < op["confidence_threshold"]], ["refused", "uncertain"], "confident")
+    d["answer"] = np.select([d.cane < op["sugarcane_threshold"], d.p < cal.limits(op, len(names))[probs.argmax(1)]], ["refused", "uncertain"], "confident")
     d["hit"] = (d.top == d.label) & (d.answer != "refused")
     d.to_csv(OUT / f"answers_{name}.csv", index=False)
     # one experimental model trains on the authors' train and val plants of `spbdd`, so only their test plants count, for every model

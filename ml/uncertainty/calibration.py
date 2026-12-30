@@ -62,6 +62,11 @@ def domain_threshold(sugarcane_probs: np.ndarray, max_lost: float) -> float:
     return float(min(0.5, np.quantile(sugarcane_probs, max_lost)))
 
 
+def limits(op: dict, n: int) -> np.ndarray:
+    """Confidence each class needs for a reliable answer. Above 1: never reliable, because it was only ever seen on one farm."""
+    return np.asarray(op.get("class_limits") or [op["confidence_threshold"]] * n, float)
+
+
 def threshold_for_risk(conf: np.ndarray, correct: np.ndarray, target_risk: float) -> tuple[float, float, float]:
     """Smallest confidence threshold whose accepted set has selective risk <= target (max coverage).
     Returns (threshold, coverage, achieved_risk). Falls back to the most confident sample's score."""

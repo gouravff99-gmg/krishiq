@@ -56,6 +56,18 @@ Photos no model of this project was trained, tuned or chosen on. The rules were 
 * Nobody has checked the labels of either set. The photos of one set probably come from few fields, so the true uncertainty is larger than the brackets.
 * From now on these sets are no longer unseen. They stay out of training and tuning, but a final claim needs new photos.
 
+### Two more blind sets, 31 December 2026, same model
+| | Soundar, 300 camera photos | SPBDD, China, the authors' test plants only |
+|---|---|---|
+| Accuracy | 66.5 % (59.8–73.4) of 200 | – |
+| Red rot found | 71 of 100 | – |
+| Pokkah boeng found | – | **4 of 145** (71 plants), 57 % called healthy |
+| Healthy | 62 of 100, 23 called mosaic | 139 of 171 |
+| Bacterial blight, not covered | 76 % uncertain, 24 % confident wrong answer | – |
+
+Pokkah boeng is not usable outside its training farm. Nearly all SPBDD cases are graded mild (pale young leaves), while the training photos show strongly twisted tops, so part of the gap is severity.
+A sample of the Bandal photos, taken before any training on them: 79.9 % of 462 right; red rot 86 %, rust 98 %, healthy 89 %, mosaic 13 of 72.
+
 ## The new approach
 1. One yes/no per condition instead of one choice (`--head multi`), so "red rot" and "rust" can both be true.
 2. Training leaves with several conditions, made from training photos (`ml/data_preprocessing/coinfection.py`): spots painted on the blade, and two photos joined.

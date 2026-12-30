@@ -13,6 +13,7 @@ Rules
   domain detector only and never count as a disease class.
 * external_split source -> a seeded, group-aware third becomes "calibration" (sets the thresholds), the rest "external".
   Never trained on, except the labels in `train_labels`: of those, a third goes to training and a third to each of the others.
+* calibration sources -> "calibration" split as a whole.
 * external_test sources -> "external" split; images near-duplicate to anything in the train pool are
   dropped so external numbers stay independent. Unsupported-condition probes stay in "external" with
   their own label (sugarcane that must not get a confident diagnosis).
@@ -132,11 +133,11 @@ def main() -> None:
     pool = inv[inv.role.isin(["train_pool", "negative_pool"])].copy()
     pool["split"] = group_split(pool)
 
-    ext = inv[inv.role.isin(["external_test", "external_split"])].copy()
+    ext = inv[inv.role.isin(["external_test", "external_split", "calibration"])].copy()
     leaked = ext.dup_group.isin(set(pool.dup_group))
     log["external_dropped_as_near_duplicate_of_train_pool"] = int(leaked.sum())
     ext = ext[~leaked]
-    ext["split"] = "external"
+    ext["split"] = np.where(ext.role == "calibration", "calibration", "external")
     part = ext[ext.role == "external_split"]
     if len(part):
         thirds = [part.index[i] for _, i in StratifiedGroupKFold(n_splits=3, shuffle=True, random_state=SEED).split(part, part.label, part.dup_group)]
@@ -162,7 +163,7 @@ def main() -> None:
         out_paths.append(str(dst.relative_to(ROOT)))
         if not dst.exists():
             jobs.append((str(ROOT / r.path), str(dst)))
-    with ProcessPoolExecutor(6) as pool_ex:
+    with ProcessPoolExecutor(3) as pool_ex:
         ok = list(pool_ex.map(_resize_copy, jobs, chunksize=32))
     if not all(ok):
         raise SystemExit(f"{ok.count(False)} images failed to convert")

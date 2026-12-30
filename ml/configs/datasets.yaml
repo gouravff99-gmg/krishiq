@@ -13,6 +13,7 @@
 #   train_pool    -> split into train / validation / internal test
 #   negative_pool -> photos that are NOT sugarcane; split like train_pool, they train only the domain detector
 #   external_split -> not trained on (except `train_labels`); a seeded third sets the app's thresholds, the rest is external test
+#   calibration   -> not trained on; the whole source sets the app's thresholds
 #   external_test -> never seen during training or model selection
 #   skip          -> documented, not used (reason given)
 datasets:
@@ -55,8 +56,9 @@ datasets:
     title: Sugarcane Disease Dataset
     authors: Shikalgar A., Jadhav S., Surve A., Bamane S., Kamble A.
     licence: CC BY 4.0
-    role: external_split
-    train_labels: [dried_leaf]  # the only field photos of dried leaves; without them they were called rust, red rot or sett rot
+    role: train_pool  # until 30 December 2026 the external test; replaced there by the blind test (ml/evaluation/blind_test.py)
+    exclude_labels: [RedSpot]  # looks like red rot on the midrib, but nobody has confirmed it: neither answer may be taught
+    mixed_labels: true  # field leaves with several conditions and one label: other common conditions count as unknown, not absent
 
   - key: kolase_2025
     folder: source_4_kolase
@@ -70,7 +72,7 @@ datasets:
     title: Sugarcane Disease Image Dataset
     authors: Jadhav D., Kolase K.
     licence: CC BY 4.0
-    role: external_test
+    role: calibration  # sets temperature and limits, never trained on
     note: 2.8 GB. Healthy / Red Rot / White Leaf. White Leaf is not a supported class -> used as an "unsupported condition" probe.
 
   - key: thite_v2023

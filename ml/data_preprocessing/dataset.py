@@ -4,6 +4,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 import torch
+import yaml
 from torch.utils.data import Dataset
 
 from ml.data_preprocessing.build_splits import NOT_SUGARCANE
@@ -12,6 +13,8 @@ from ml.data_preprocessing.transforms import load_rgb
 from ml.paths import ROOT
 
 UNFAMILIAR, FOREIGN = -1, -2  # sugarcane without a supported label; not sugarcane at all
+MIXED_SOURCES = {d["key"] for d in yaml.safe_load((ROOT / "ml/configs/datasets.yaml").read_text(encoding="utf-8"))["datasets"] if d.get("mixed_labels")}
+COMMON = {"rust", "red_rot", "yellow_leaf", "dried_leaf", "brown_spot"}  # conditions that share a leaf in the field
 
 
 class ManifestDataset(Dataset):
@@ -36,6 +39,7 @@ class MultiConditionDataset(ManifestDataset):
     def __init__(self, df: pd.DataFrame, classes: list[str], transform, spots: float = 0.4, joined: float = 0.2):
         super().__init__(df, classes, transform)
         self.classes, self.spots, self.joined = classes, spots, joined
+        self.mixed = df.source.isin(MIXED_SOURCES).to_numpy()
         self.known = torch.nonzero(self.labels >= 0).flatten()
 
     def _one(self, i: int, rng: np.random.Generator):
@@ -43,9 +47,12 @@ class MultiConditionDataset(ManifestDataset):
         t = torch.zeros(len(self.classes))
         if y >= 0:
             t[y] = 1
+            if self.mixed[i] and self.classes[y] != "healthy":  # one label, but often more than one condition on the leaf
+                for c in COMMON - {self.classes[y]}:
+                    t[self.classes.index(c)] = -1
             if self.classes[y] in self.SPOTTED and rng.random() < self.spots:
                 img = add_spots(img, rng)
-                for c in ("rust", "brown_spot"):
+                for c in {"rust", "brown_spot"} - {self.classes[y]}:
                     t[self.classes.index(c)] = -1
                 if self.classes[y] == "healthy":
                     t[y] = 0

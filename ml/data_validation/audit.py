@@ -5,9 +5,11 @@ source, original_label, path, readable, format, width, height, sha256, phash,
 blur (variance of Laplacian), brightness, dark/bright clipping, and flags.
 
     python -m ml.data_validation.audit
+    python -m ml.data_validation.audit --add neg_millet_bf   # only these sources, added to the existing inventory
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -82,20 +84,28 @@ def flags(r: pd.Series) -> str:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--add", nargs="+", metavar="KEY")
+    add = ap.parse_args().add
     manifest = {d["folder"]: d for d in yaml.safe_load((ROOT / "ml/configs/datasets.yaml").read_text(encoding="utf-8"))["datasets"]}
     jobs = []
     for src in sorted(RAW.iterdir()):
         ext = src / "extracted"
         if manifest.get(src.name, {"role": "skip"})["role"] == "skip" or not ext.is_dir():
             continue
+        if add and manifest[src.name]["key"] not in add:
+            continue
         for p in sorted(ext.rglob("*")):
             if p.is_file() and p.suffix.lower() in IMG_EXT and "__MACOSX" not in p.parts and not p.name.startswith("._"):
                 jobs.append((manifest[src.name]["key"], str(p), str(ext)))
     print(f"auditing {len(jobs)} files")
-    with ProcessPoolExecutor(6) as pool:  # one worker per core exhausts a 16 GB laptop
+    with ProcessPoolExecutor(2 if add else 6) as pool:  # one worker per core exhausts a 16 GB laptop
         rows = list(pool.map(inspect, jobs, chunksize=32))
     df = pd.DataFrame(rows)
     df["flags"] = df.apply(flags, axis=1)
+    if add:
+        old = pd.read_csv(METADATA / "inventory.csv")
+        df = pd.concat([old[~old.source.isin(add)], df], ignore_index=True)
     METADATA.mkdir(parents=True, exist_ok=True)
     df.to_csv(METADATA / "inventory.csv", index=False)
     print(df.groupby(["source", "original_label"]).size().to_string())

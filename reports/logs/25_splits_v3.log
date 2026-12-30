@@ -1,0 +1,58 @@
+{
+  "readable": 23341,
+  "excluded_look_alikes": 687,
+  "excluded_by_mapping": 237,
+  "exact_duplicate_copies_dropped": 1946,
+  "label_conflict_images_dropped": 181,
+  "external_dropped_as_near_duplicate_of_train_pool": 0,
+  "final_counts": {
+    "calibration": 238,
+    "ood_dtd": 599,
+    "ood_flowers102": 600,
+    "ood_maize_cn": 400,
+    "ood_millet": 400,
+    "ood_people": 250,
+    "ood_rice_bd": 383,
+    "test": 2567,
+    "train": 12405,
+    "validation": 2435
+  },
+  "classes": [
+    "banded_chlorosis",
+    "brown_spot",
+    "dried_leaf",
+    "grassy_shoot",
+    "healthy",
+    "mosaic",
+    "pokkah_boeng",
+    "red_rot",
+    "rust",
+    "sett_rot",
+    "smut",
+    "yellow_leaf"
+  ],
+  "version": "2026-12-30-f76a7999653f"
+}
+split                           calibration  ood_dtd  ood_flowers102  ood_maize_cn  ood_millet  ood_people  ood_rice_bd  test  train  validation
+label                                                                                                                                           
+banded_chlorosis                          0        0               0             0           0           0            0    41    279          68
+brown_spot                                0        0               0             0           0           0            0   252    976         171
+dried_leaf                                0        0               0             0           0           0            0   116    529          96
+grassy_shoot                              0        0               0             0           0           0            0    68    221          57
+healthy                                  49        0               0             0           0           0            0   283   1410         264
+mosaic                                    0        0               0             0           0           0            0   145    615         127
+not_sugarcane                             0      599             600           400         400         250          383   763   3818         754
+pokkah_boeng                              0        0               0             0           0           0            0    41    206          45
+red_rot                                 132        0               0             0           0           0            0   158    782         162
+rust                                      0        0               0             0           0           0            0   178    896         157
+sett_rot                                  0        0               0             0           0           0            0    91    481          80
+smut                                      0        0               0             0           0           0            0    18    158          30
+unsupported__Early Shoot Borer            0        0               0             0           0           0            0    24    141          33
+unsupported__EyeSpot                      0        0               0             0           0           0            0     8     56          11
+unsupported__Mawa                         0        0               0             0           0           0            0     8     37           7
+unsupported__Mites                        0        0               0             0           0           0            0    57    234          72
+unsupported__RedLeafSpot                  0        0               0             0           0           0            0     6     30           7
+unsupported__RingSpot                     0        0               0             0           0           0            0    11     61          11
+unsupported__White leaf                  57        0               0             0           0           0            0     0      0           0
+unsupported__wolly aphid.216              0        0               0             0           0           0            0    28    138          25
+yellow_leaf                               0        0               0             0           0           0            0   271   1337         258

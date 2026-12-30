@@ -51,13 +51,16 @@ def load_split(split: str) -> tuple[pd.DataFrame, list[str]]:
 
 def balanced_weights(df: pd.DataFrame, classes: list[str], per_class: int) -> tuple[torch.Tensor, int]:
     """Sampling weights and epoch length: every disease is drawn `per_class` times, spread evenly over its scenes, so forty shots
-    of one leaf do not count forty times. Photos without a supported disease keep their natural share.
+    of one leaf do not count forty times. Conditions the app does not cover get at most twice that together, other plants and objects
+    their natural share.
     This gives varied views of the same photos, not new photos: it balances the diseases, it cannot replace field data."""
     known = df.label.isin(classes)
     scene = df.groupby(["label", "dup_group"]).path.transform("size")
     share = 1 / scene
     w = (per_class * share / share.groupby(df.label).transform("sum")).where(known, 1.0)
-    return torch.tensor(w.to_numpy(), dtype=torch.double), int(per_class * known.groupby(df.label).any().sum() + (~known).sum())
+    uncovered = ~known & (df.label != "not_sugarcane")
+    w[uncovered] = min(1.0, 2 * per_class / max(1, uncovered.sum()))
+    return torch.tensor(w.to_numpy(), dtype=torch.double), round(w.sum())
 
 
 def two_head_loss(out: torch.Tensor, y: torch.Tensor, class_w: torch.Tensor, cfg: dict) -> torch.Tensor:

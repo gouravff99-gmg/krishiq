@@ -202,6 +202,43 @@ datasets:
     role: skip
     skip_reason: Not independent. 1,394 of 1,769 files match photos of daphal_koli_2022, which we train on (perceptual hash, up to 10 of 64 bits). As a test it would leak.
 
+  - key: bandal_2024
+    folder: source_15_sidbandal
+    provider: url
+    files:
+      - filename: sidbandal.zip
+        url: https://www.kaggle.com/api/v1/datasets/download/sidbandal/sugarcane-leaf-disease
+        size: 456418703
+        sha256: f94ef0cd7c181f3bd02ee1c969ffc414491c968cae108ecf846d504525fc8543
+    page: https://www.kaggle.com/datasets/sidbandal/sugarcane-leaf-disease
+    title: Sugarcane_leaf_disease (Roboflow export, 10 October 2024)
+    authors: Sid Bandal
+    licence: MIT, as stated by the publisher
+    role: train_pool
+    mixed_labels: true
+    note: 10,273 field photos, stretched to 640 px, no augmentation. Place and labelling method are not stated. Many leaves show spots and a red midrib together. Eye spot and potassium shortage are not supported classes.
+
+  - key: soundar_2022
+    folder: source_16_soundar
+    provider: url
+    page: https://www.kaggle.com/datasets/prabhakaransoundar/sugarcane-disease-dataset
+    title: Sugarcane Disease Dataset (100 bacterial blight, 100 healthy, 100 red rot)
+    authors: Prabhakaran Soundar
+    licence: unknown, as stated by Kaggle
+    role: skip
+    skip_reason: Blind test only.
+
+  - key: spbdd_2026
+    folder: source_17_spbdd
+    provider: github
+    page: https://github.com/Shukichi/SPBDD-Sugarcane-Pokkah-Boeng-Dataset
+    commit: 76518a00e21879d2edcee5e55c084c9e6f39d067
+    title: Sugarcane Pokkah Boeng Disease Dataset (Guangxi, China)
+    authors: Shukichi (GitHub)
+    licence: none stated
+    role: skip
+    skip_reason: Blind test only, until the authors state a licence. 620 mild and 35 moderate cases published so far.
+
   # ---- Not sugarcane: teach the domain detector. Grasses that look like cane matter most. ----
   - key: neg_rice
     folder: neg_rice

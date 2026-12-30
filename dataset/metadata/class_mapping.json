@@ -28,6 +28,16 @@
     {"source": "thite_dib2024", "original": "Smut",             "standard": "smut",             "decision": "map", "verification": "source expert-confirmed"},
     {"source": "thite_dib2024", "original": "Sett Rot",         "standard": "sett_rot",         "decision": "map", "verification": "source expert-confirmed; note sett rot is primarily a disease of planted setts"},
 
+    {"source": "bandal_2024", "original": "Healthy", "standard": "healthy", "decision": "map", "verification": "source label; labelling method not stated"},
+    {"source": "bandal_2024", "original": "Red Rot", "standard": "red_rot", "decision": "map", "verification": "source label; labelling method not stated"},
+    {"source": "bandal_2024", "original": "Common Rust", "standard": "rust", "decision": "map", "verification": "source label; labelling method not stated"},
+    {"source": "bandal_2024", "original": "Mosaic Virus", "standard": "mosaic", "decision": "map", "verification": "source label; labelling method not stated"},
+    {"source": "bandal_2024", "original": "Eyespot", "standard": null, "decision": "unsupported_probe", "verification": "Not a supported class."},
+    {"source": "bandal_2024", "original": "Potassium Deficit", "standard": null, "decision": "unsupported_probe", "verification": "Not a supported class."},
+    {"source": "bandal_2024", "original": "Nitrogen Deficit", "standard": null, "decision": "unsupported_probe", "verification": "Not a supported class."},
+    {"source": "bandal_2024", "original": "Leaf Mite", "standard": null, "decision": "unsupported_probe", "verification": "Not a supported class."},
+    {"source": "bandal_2024", "original": "Leaf Scorch", "standard": null, "decision": "unsupported_probe", "verification": "Not a supported class."},
+
     {"source": "daphal_koli_2022", "original": "Healthy", "standard": "healthy",     "decision": "map", "verification": "source label; no expert-validation statement in source"},
     {"source": "daphal_koli_2022", "original": "Mosaic",  "standard": "mosaic",      "decision": "map", "verification": "source label; no expert-validation statement in source"},
     {"source": "daphal_koli_2022", "original": "RedRot",  "standard": "red_rot",     "decision": "map", "verification": "source label; no expert-validation statement in source"},

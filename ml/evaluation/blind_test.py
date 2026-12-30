@@ -11,6 +11,8 @@ Rules, written down before the first result was seen (30 December 2026):
   not photos, because fifty shots of one leaf are not fifty leaves. Photos near-identical to any project photo are dropped.
 * `rushizzz` mixes sources: 1,712 of its photos repeat this project's own data (dropped), others are web search thumbnails
   ("OIP") whose labels nobody checked. Of its sugarcane photos only those with a camera file name count. Also decided before scoring.
+* Added on 31 December 2026, before their first score: `soundar` (300 camera photos) and `spbdd` (pokkah boeng, China; no licence stated
+  either). In `spbdd` one plant is one scene, and the black padding, which no phone photo has, is cut off.
 * Labels are taken as the source states them. Doubtful labels are reported, never corrected or removed.
 * Accuracy = the leading condition equals the label, over all photos of supported conditions. Refused photos count as wrong.
 """
@@ -43,6 +45,9 @@ SOURCES = {
                                         "Wolly Aphid": None, "no_sugarcane": "-"}),
     "alikhan": ("source_13_alikhan", {"Healthy": "healthy", "healthy": "healthy",
                                        "Unhealthy": "red_rot", "unhealthy": "red_rot"}),
+    "soundar": ("source_16_soundar", {"Healthy": "healthy", "Red Rot": "red_rot", "Bacterial Blight": None}),
+    # severity grades of one disease; several photos per plant, padded to a square with black
+    "spbdd": ("source_17_spbdd", {"Healthy": "healthy", "Mild": "pokkah_boeng", "Moderate": "pokkah_boeng", "Severe": "pokkah_boeng"}),
 }
 
 
@@ -78,6 +83,10 @@ def prepare() -> None:
             except OSError as e:
                 print("unreadable", f.name, e)
                 continue
+            if key == "spbdd":
+                lit = np.asarray(im).max(2) > 16
+                ys, xs = np.flatnonzero(lit.mean(1) > 0.2), np.flatnonzero(lit.mean(0) > 0.2)
+                im = im.crop((xs[0], ys[0], xs[-1] + 1, ys[-1] + 1))
             dst = OUT / key / f"{i:05d}.jpg"
             dst.parent.mkdir(parents=True, exist_ok=True)
             a, k = np.asarray(im), min(1.0, 512 / max(im.size))
@@ -93,6 +102,8 @@ def prepare() -> None:
     for _, g in d.dropna(subset=["time"]).groupby(["source", "label"]):
         g = g.sort_values("time")
         pairs += [(a, b) for a, b, dt in zip(g.index[:-1], g.index[1:], g.time.diff()[1:], strict=True) if dt <= GAP]
+    plants = d[d.source == "spbdd"].file.map(lambda f: Path(f).stem.split("_")[0])
+    pairs += [(g[0], x) for g in plants.groupby(plants).groups.values() for x in g[1:]]
     d["scene"] = union_find(len(d), pairs)
     d["in_project"] = [i in seen for i in range(len(d))]
     camera = d.file.map(lambda f: bool(re.match(r"(IMG_?|PXL_)?\d{8}_\d{6}", Path(f).stem)))

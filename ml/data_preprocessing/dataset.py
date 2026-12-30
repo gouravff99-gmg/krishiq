@@ -45,11 +45,13 @@ class MultiConditionDataset(ManifestDataset):
     def _one(self, i: int, rng: np.random.Generator):
         img, y = load_rgb(self.paths[i]), int(self.labels[i])
         t = torch.zeros(len(self.classes))
+        name = self.classes[y] if y >= 0 else ""
+        if self.mixed[i] and name != "healthy":  # one label, but often more than one condition on the leaf
+            # An uncovered problem was told apart from rust, spots and yellowing by its source: potassium shortage is not yellow leaf disease.
+            for c in COMMON - {name} if name else {"red_rot", "dried_leaf"}:
+                t[self.classes.index(c)] = -1
         if y >= 0:
             t[y] = 1
-            if self.mixed[i] and self.classes[y] != "healthy":  # one label, but often more than one condition on the leaf
-                for c in COMMON - {self.classes[y]}:
-                    t[self.classes.index(c)] = -1
             if self.classes[y] in self.SPOTTED and rng.random() < self.spots:
                 img = add_spots(img, rng)
                 for c in {"rust", "brown_spot"} - {self.classes[y]}:

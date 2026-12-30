@@ -9,6 +9,11 @@ export const ClassProbability = z.object({
   summary: z.string(),
 });
 
+export const Heatmap = z
+  .object({ rows: z.number().int().positive(), columns: z.number().int().positive(), values: z.array(z.number().min(0).max(1)) })
+  .refine((h) => h.values.length === h.rows * h.columns);
+export type Heatmap = z.infer<typeof Heatmap>;
+
 export const PredictStatus = z.enum(["reliable", "uncertain", "unsupported", "invalid_image"]);
 
 export const PredictResponse = z.object({
@@ -27,6 +32,10 @@ export const PredictResponse = z.object({
     available: z.boolean(),
     gradcam_png_base64: z.string().nullable(),
     note: z.string(),
+    // absent when the server is older than this page
+    method: z.string().nullish(),
+    heatmap: Heatmap.nullish(),
+    warning: z.string().nullish(),
   }),
   guidance: z
     .object({

@@ -1,6 +1,6 @@
-import { useState } from "react";
 import type { PredictResponse, PredictStatus } from "../types/api";
 import { pct } from "../utils/format";
+import { ExplanationView } from "./ExplanationView";
 
 const STATUS: Record<PredictStatus, { label: string; tone: string; badge: string }> = {
   reliable: { label: "Reliable prediction", tone: "border-field-600/30 bg-field-50", badge: "bg-field-800 text-white" },
@@ -27,9 +27,7 @@ function ConfidenceBar({ value, threshold }: { value: number; threshold: number 
 
 export function ResultPanel({ result, previewUrl }: { result: PredictResponse; previewUrl: string }) {
   const s = STATUS[result.status];
-  const [view, setView] = useState<"photo" | "heatmap">("photo");
   const possible = result.status === "uncertain" && result.predicted_class ? [result.predicted_class, ...result.alternatives] : result.alternatives;
-  const heat = result.explanation.available && result.explanation.gradcam_png_base64;
 
   return (
     <section aria-labelledby="result-title" aria-live="polite" className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
@@ -87,36 +85,7 @@ export function ResultPanel({ result, previewUrl }: { result: PredictResponse; p
         </div>
       )}
 
-      {(result.status === "reliable" || result.status === "uncertain") && (
-        <div className="mt-6">
-          <div className="mb-2 flex items-center justify-between">
-            <h3 className="text-sm font-medium text-ink">What influenced the model (approximate)</h3>
-            {heat && (
-              <div className="inline-flex rounded-md border border-line p-0.5 text-xs" role="group" aria-label="Image view">
-                {(["photo", "heatmap"] as const).map((v) => (
-                  <button
-                    key={v}
-                    type="button"
-                    aria-pressed={view === v}
-                    onClick={() => setView(v)}
-                    className={`rounded px-2.5 py-1 font-medium ${view === v ? "bg-field-100 text-field-900" : "text-ink-mute hover:text-ink"}`}
-                  >
-                    {v === "photo" ? "Photo" : "Model explanation"}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-          <div className="overflow-hidden rounded-xl border border-line bg-paper">
-            <img
-              src={view === "heatmap" && heat ? `data:image/png;base64,${result.explanation.gradcam_png_base64}` : previewUrl}
-              alt={view === "heatmap" ? "Approximate model explanation over the photo" : "Analysed photo"}
-              className="mx-auto max-h-80 w-full object-contain"
-            />
-          </div>
-          <p className="mt-2 text-xs text-ink-mute">{result.explanation.note}</p>
-        </div>
-      )}
+      {(result.status === "reliable" || result.status === "uncertain") && <ExplanationView key={previewUrl} result={result} previewUrl={previewUrl} />}
 
       {result.guidance && (
         <div className="mt-6 rounded-xl border border-line p-4">

@@ -28,10 +28,20 @@ class Uncertainty(BaseModel):
     quality_issues: list[str] = []
 
 
+class Heatmap(BaseModel):
+    """Coarse grid, row by row, 0 (no influence) to 1 (strongest in this photo). Stretch it over the whole photo."""
+    rows: int
+    columns: int
+    values: list[float]
+
+
 class Explanation(BaseModel):
     available: bool
-    gradcam_png_base64: str | None = None
+    gradcam_png_base64: str | None = None  # photo with the map on it, for clients that do not draw `heatmap` themselves
     note: str
+    method: str | None = None
+    heatmap: Heatmap | None = None
+    warning: str | None = None
 
 
 class PredictResponse(BaseModel):

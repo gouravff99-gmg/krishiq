@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ServerStatus } from "../components/ServerStatus";
@@ -7,6 +7,7 @@ import { DiagnosePage } from "../pages/DiagnosePage";
 import { PerformancePage } from "../pages/PerformancePage";
 import { api } from "../services/api";
 import { checkFile } from "../utils/format";
+import { halfArea, paint, sample } from "../utils/heatmap";
 import { invalid, modelInfo, reliable, uncertain } from "./fixtures";
 
 afterEach(() => vi.restoreAllMocks());
@@ -25,9 +26,37 @@ describe("ResultPanel", () => {
   it("shows the diagnosis, confidence and guidance for a reliable result", () => {
     render(<ResultPanel result={reliable} previewUrl="blob:x" />);
     expect(screen.getByTestId("predicted-class")).toHaveTextContent("Red rot");
-    expect(screen.getByText("95.0%")).toBeInTheDocument();
+    expect(screen.getAllByText("95.0%")).toHaveLength(2); // in the result and next to the explanation
     expect(screen.getByText("Split a suspect stalk")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Model explanation" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Overlay" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Heatmap" })).not.toBeInTheDocument(); // this answer has the finished picture only
+  });
+
+  it("switches between photo, heatmap and overlay, with opacity, legend and a warning", async () => {
+    const heatmap = { rows: 2, columns: 2, values: [0, 0, 0, 1] };
+    const user = userEvent.setup();
+    render(<ResultPanel previewUrl="blob:x" result={{ ...reliable, explanation: { ...reliable.explanation, method: "Grad-CAM", heatmap, warning: "edge of the picture" } }} />);
+    expect(screen.queryByTestId("heat")).not.toBeInTheDocument(); // the untouched photo comes first
+    await user.click(screen.getByRole("button", { name: "Overlay" }));
+    fireEvent.change(screen.getByRole("slider", { name: /opacity/i }), { target: { value: "40" } });
+    expect(screen.getByTestId("heat")).toHaveStyle({ opacity: "0.4" });
+    expect(screen.getByText("Strongest in this photo")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Heatmap" }));
+    expect(screen.queryByRole("slider")).not.toBeInTheDocument();
+    expect(screen.getByText("Grad-CAM")).toBeInTheDocument();
+    expect(screen.getByText("edge of the picture")).toBeInTheDocument();
+    fireEvent.error(document.querySelector("img")!);
+    expect(screen.getByRole("alert")).toHaveTextContent("could not be displayed");
+  });
+
+  it("draws the grid in the right place and leaves unimportant areas uncoloured", () => {
+    const grid = { rows: 8, columns: 8, values: Array.from({ length: 64 }, (_, i) => (i === 8 + 6 ? 1 : 0)) }; // second row, seventh column
+    expect(sample(grid, 6.5 / 8, 1.5 / 8)).toBeCloseTo(1);
+    expect(sample(grid, 1.5 / 8, 6.5 / 8)).toBe(0);
+    const px = paint(grid, 64, true);
+    expect(px[(12 * 64 + 52) * 4 + 3]).toBeGreaterThan(240);
+    expect(px[(52 * 64 + 12) * 4 + 3]).toBe(0);
+    expect(halfArea(grid)).toBeCloseTo(1 / 64);
   });
 
   it("marks the leading class of an uncertain result as unconfirmed and gives no advice", () => {
@@ -41,7 +70,7 @@ describe("ResultPanel", () => {
   it("lists quality problems for an invalid image and hides the heatmap section", () => {
     render(<ResultPanel result={invalid} previewUrl="blob:x" />);
     expect(screen.getByText("Image is too blurry.")).toBeInTheDocument();
-    expect(screen.queryByText("Where the model looked")).not.toBeInTheDocument();
+    expect(screen.queryByText("What influenced the model")).not.toBeInTheDocument();
   });
 });
 

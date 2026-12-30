@@ -32,6 +32,29 @@ def test_reliable_prediction_with_gradcam(client):
     assert j["guidance"]["next_steps"]
     assert j["explanation"]["available"]
     assert base64.b64decode(j["explanation"]["gradcam_png_base64"]).startswith(b"\x89PNG")
+    heat = j["explanation"]["heatmap"]
+    assert j["explanation"]["method"] == "Grad-CAM" and len(heat["values"]) == heat["rows"] * heat["columns"] == 49
+    assert min(heat["values"]) == 0 and max(heat["values"]) == 1
+
+
+def test_a_failing_explanation_keeps_the_prediction(client, monkeypatch):
+    from ml.explainability import gradcam
+
+    def broken(*_):
+        raise RuntimeError("no gradients")
+
+    monkeypatch.setattr(gradcam, "grid", broken)
+    j = post(client, image_bytes()).json()
+    assert j["status"] == "reliable" and j["predicted_class"]
+    assert not j["explanation"]["available"] and j["explanation"]["heatmap"] is None and "failed" in j["explanation"]["note"]
+    monkeypatch.setattr(gradcam, "grid", lambda *_: None)
+    assert "empty" in post(client, image_bytes()).json()["explanation"]["note"]
+
+
+def test_the_network_runs_once_per_photo(client, monkeypatch):
+    calls, run = [], service.predictor.model.forward_features
+    monkeypatch.setattr(service.predictor.model, "forward_features", lambda x: calls.append(1) or run(x))
+    assert post(client, image_bytes()).json()["explanation"]["available"] and len(calls) == 1
 
 
 def test_reliable_result_quotes_only_a_measured_track_record(client, monkeypatch):

@@ -1,5 +1,9 @@
 # Changelog
 
+## Website – 31 December 2026
+* **Explanation panel rebuilt:** original photo, heatmap and overlay, opacity slider, legend, method, confidence and a warning when the influence lies near the edge of the picture. Leaf colours stay natural.
+* The map now comes from the prediction itself, without a second run: same predictions, less time and memory ([GRADCAM_VALIDATION_REPORT.md](GRADCAM_VALIDATION_REPORT.md)). The Android app is unchanged.
+
 ## In progress – 30 December 2026, night
 * **Ask**, a new tab: an assistant in Kannada, Hindi and English, by text or voice, entirely on the phone ([CHAT_ASSISTANT.md](CHAT_ASSISTANT.md)). New permission: microphone.
 * The same assistant on the website, at the bottom right of every page.

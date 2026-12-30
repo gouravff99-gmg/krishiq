@@ -226,3 +226,42 @@ def test_a_disease_seen_on_one_farm_only_is_never_reliable():
     assert outcomes(p, 1.0, op).tolist() == [0, -1, -1]
     del op["class_limits"]  # models exported earlier have one limit for all
     assert outcomes(p, 1.0, op).tolist() == [0, 1, -1]
+
+
+@pytest.mark.parametrize("arch", ["mobilenetv3", "efficientnet_b0", "convnext"])
+def test_single_pass_gradcam_equals_the_reference(arch):
+    import torch
+
+    from ml.explainability import gradcam
+    from ml.training.models import build_model
+
+    torch.manual_seed(1)
+    model = build_model(arch, 5, 224, pretrained=False).eval()
+    x = torch.randn(1, 3, 224, 224)
+    with torch.no_grad():
+        fmap = model.forward_features(x)
+    for c in (0, 3):
+        g = gradcam.grid(model, arch, fmap, c)
+        ref = gradcam.heatmap(model, arch, x.clone().requires_grad_(True), c)
+        big = cv2.resize(g.astype(np.float32), (224, 224))
+        np.testing.assert_allclose(big / big.max(), ref / ref.max(), atol=1e-3)
+
+
+def test_heatmap_is_aligned_quiet_and_refuses_to_guess():
+    from ml.explainability import gradcam
+
+    assert gradcam.normalise(np.zeros((8, 8))) is None and gradcam.normalise(np.full((8, 8), np.nan)) is None
+    assert gradcam.normalise(-np.ones((8, 8))) is None  # evidence against the class is not shown as evidence for it
+    cam = np.zeros((8, 8), np.float32)
+    cam[1, 6] = 1  # top right
+    photo = np.full((300, 500, 3), (60, 140, 50), np.uint8)
+    out = gradcam.overlay(photo, cam)
+    changed = np.abs(out.astype(int) - photo).sum(2)
+    y, x = np.unravel_index(changed.argmax(), changed.shape)
+    assert abs(y - 300 * 1.5 / 8) < 20 and abs(x - 500 * 6.5 / 8) < 32  # stretched to a photo that is not square
+    assert (out[200:, :250] == photo[200:, :250]).all()  # no influence, no colour: the leaf stays as it is
+    edge = np.zeros((8, 8), np.float32)
+    edge[0] = 1
+    middle = np.zeros((8, 8), np.float32)
+    middle[3:5, 3:5] = 1
+    assert gradcam.edge_share(edge) > 0.9 and gradcam.edge_share(middle) < 0.05

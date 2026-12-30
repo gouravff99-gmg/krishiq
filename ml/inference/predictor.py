@@ -14,6 +14,7 @@ from __future__ import annotations
 import base64
 import io
 import json
+import logging
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -23,11 +24,12 @@ import torch
 from PIL import Image, ImageOps
 
 from ml.data_preprocessing.transforms import eval_transform
-from ml.explainability.gradcam import heatmap, overlay
-from ml.training.models import build_model, logits_and_features
+from ml.explainability import gradcam
+from ml.training.models import build_model
 from ml.uncertainty import calibration as cal
 from ml.uncertainty.quality import assess
 
+log = logging.getLogger("krishik.model")
 MAX_PIXELS = 40_000_000  # decompression-bomb guard
 
 
@@ -43,6 +45,8 @@ class Prediction:
     quality_issues: list[str] = field(default_factory=list)
     quality_metrics: dict = field(default_factory=dict)
     gradcam_png_b64: str | None = None
+    heatmap: np.ndarray | None = None  # coarse grid, 0..1; stretched over the photo it is exact, because the model saw the photo squashed
+    heat_at_edge: bool = False  # much of the influence lies where background usually is
     gradcam_note: str | None = None
 
 
@@ -85,7 +89,9 @@ class Predictor:
 
         x = self.tf(image=rgb)["image"].unsqueeze(0).to(self.dev)
         with torch.no_grad():
-            logits, domain, _ = logits_and_features(self.model, x)
+            fmap = self.model.forward_features(x)
+            out = self.model.get_classifier()(self.model.forward_head(fmap, pre_logits=True))
+            logits, domain = out[:, :-1], out[:, -1]
         probs = cal.probabilities(logits.cpu().numpy(), self.t, self.cfg["operating_point"].get("multi", False))[0]
         cane = float(torch.sigmoid(domain)[0])
         order = np.argsort(-probs)
@@ -100,14 +106,18 @@ class Predictor:
                           confidence=float(probs[best]), **base)
         if explain:
             try:
-                cam = heatmap(self.model, self.arch, x.clone().requires_grad_(True), best)
+                if gradcam.has_closed_form(self.arch):  # reuses the prediction's own feature map: no second run
+                    cam = gradcam.grid(self.model, self.arch, fmap, best)
+                else:
+                    cam = gradcam.heatmap(self.model, self.arch, x.clone().requires_grad_(True), best)
                 if cam is None:
                     pred.gradcam_note = "Explanation unavailable: the attribution map was empty for this image."
                 else:
-                    # the model saw the whole image squashed, so stretching the map back is exact
+                    pred.heatmap, pred.heat_at_edge = cam, gradcam.edge_share(cam) > gradcam.EDGE_HEAT
                     k = min(1.0, 512 / max(rgb.shape[:2]))
                     shown = cv2.resize(rgb, (int(rgb.shape[1] * k), int(rgb.shape[0] * k)), interpolation=cv2.INTER_AREA)
-                    pred.gradcam_png_b64 = png_b64(overlay(shown, cam))
-            except Exception:
+                    pred.gradcam_png_b64 = png_b64(gradcam.overlay(shown, cam))
+            except Exception:  # the prediction stands without its explanation
+                log.exception("Grad-CAM failed")
                 pred.gradcam_note = "Explanation unavailable: Grad-CAM failed for this image."
         return pred

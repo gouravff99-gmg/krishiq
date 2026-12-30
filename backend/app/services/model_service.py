@@ -8,7 +8,7 @@ import threading
 from app.core.config import settings
 from app.core.disease_info import DISEASES, info
 from app.schemas.prediction import (
-    ClassProbability, Explanation, Guidance, ModelInfoResponse, PredictResponse, SupportedClass, Uncertainty,
+    ClassProbability, Explanation, Guidance, Heatmap, ModelInfoResponse, PredictResponse, SupportedClass, Uncertainty,
 )
 
 log = logging.getLogger("krishik.model")
@@ -26,6 +26,9 @@ def load_failure(e: Exception) -> str:
 
 DISCLAIMER = ("KRISHIK is a decision-support tool, not a replacement for an agronomist. It recognises only the "
               "listed conditions and has been evaluated on public datasets, not yet in Karnataka field trials.")
+
+EDGE_WARNING = ("More than half of the influence lies near the edge of the picture. In our tests on other farms such answers were wrong "
+                "about twice as often. Try another photo with the affected part in the middle.")
 
 MESSAGES = {
     "reliable": "The photo matches a supported condition with enough confidence.",
@@ -81,7 +84,10 @@ class ModelService:
             d = info(r.predicted_class)
             guidance = Guidance(title=d["name"], summary=d["summary"], next_steps=d["steps"], image_view=d["view"])
         if r.gradcam_png_b64:
-            expl = Explanation(available=True, gradcam_png_base64=r.gradcam_png_b64,
+            grid = r.heatmap if r.heatmap is not None and max(r.heatmap.shape) <= 32 else None  # a full-size fallback map stays in the picture
+            expl = Explanation(available=True, gradcam_png_base64=r.gradcam_png_b64, method="Grad-CAM",
+                               heatmap=grid is not None and Heatmap(rows=grid.shape[0], columns=grid.shape[1], values=[round(float(v), 3) for v in grid.ravel()]) or None,
+                               warning=EDGE_WARNING if r.heat_at_edge else None,
                                note="Approximate model explanation: these areas influenced the answer most. They do not outline the disease and do not prove a diagnosis.")
         else:
             expl = Explanation(available=False, note=r.gradcam_note or "No explanation is produced for images that were not analysed.")

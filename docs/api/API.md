@@ -19,7 +19,7 @@ Response `200` (`PredictResponse`):
 | `calibrated_confidence` | Temperature-scaled top-1 probability (`reliable`/`uncertain`), else `null` |
 | `alternatives` | The next two classes (`reliable`/`uncertain`) |
 | `uncertainty` | `confidence_threshold`, `sugarcane_probability`, `sugarcane_threshold`, `quality_issues[]` |
-| `explanation` | `{available, gradcam_png_base64, note}`; `available=false` with a reason when not produced |
+| `explanation` | `{available, gradcam_png_base64, note, method, heatmap, warning}`; `available=false` with a reason when not produced. `heatmap` is `{rows, columns, values[]}`, row by row, 0..1, to be stretched over the whole photo; `warning` is set when more than half of the influence lies near the edge of the picture. The last three are optional and were added on 31 December 2026 |
 | `guidance` | `{title, summary, next_steps[], image_view}` for reliable predictions |
 | `model_version`, `disclaimer` | Provenance and scope statement |
 

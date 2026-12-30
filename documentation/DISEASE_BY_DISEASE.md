@@ -25,3 +25,14 @@ Every other condition gets its own confidence limit when there are enough calibr
 ## What each condition needs
 About 200 leaves or plants, from at least three farms, labelled by a plant pathologist: half to train, half to test.
 Order of need: pokkah boeng, mosaic, smut, grassy shoot, sett rot, brown spot, banded chlorosis, yellow leaf.
+
+## Second search for photos, 31 December 2026
+Hugging Face, Kaggle, Zenodo and DataCite again. The file lists of 23 Kaggle sets were compared with our own files by size and checksum, without downloading them:
+* **Copies of what we have:** brown spot, banded chlorosis, sett rot, pokkah boeng, grassy shoot, smut, mosaic and dried leaf photos in the mixed sets are the same files as Thite et al. and Daphal & Koli, or rotated and recoloured versions of them.
+* **New, usable:** Kalhoro 2026, Pakistan, CC BY 4.0: 375 mosaic, 206 grassy shoot, 439 leaf scald. Mendeley asks for a download by hand: https://data.mendeley.com/datasets/rzh99cj2rj/1
+* **New, for testing only:** DTM1Kv1, Jember, Indonesia, 1,004 camera photos. **Kept unseen for the final test of the next model.** First outside test of yellow leaf since Shikalgar became training data.
+* **New, not usable for training:** the grassy shoot and pokkah boeng folders of `mmonur/sugarcane-leaf-disease-data` hold about 611 files each that are not ours; licence unknown, origin not stated.
+
+## 20,000 views per disease
+From the second new model on, every disease is shown 20,000 times over the whole training, at the owner's request. These are varied views of the photos we have, not new photos.
+A smut photo is then seen about 131 times, a red rot photo 7 times. More views balance the diseases; they cannot teach what another farm looks like.

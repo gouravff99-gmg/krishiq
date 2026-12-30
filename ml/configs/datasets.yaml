@@ -444,3 +444,13 @@ datasets:
     role: ood_probe
     sample: 300
     note: Photos of people.
+
+  - key: jember_2024
+    folder: source_20_jember
+    provider: url
+    page: https://www.kaggle.com/datasets/novalsofyan/dtm1kv1
+    title: DTM1Kv1, sugarcane leaves from the Mumbul plantation, Jember, Indonesia
+    authors: Noval Sofyan (Kaggle)
+    licence: "Database: Open Database, Contents: (c) Original Authors"
+    role: skip
+    skip_reason: Final blind test only, because the photos belong to their authors. 1,004 camera photos (healthy 307, red rot 302, rust 295, yellow leaf 100). Not to be scored before the next model has been chosen with the other blind sets (ml/evaluation/replace.py).

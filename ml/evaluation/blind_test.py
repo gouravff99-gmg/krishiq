@@ -9,12 +9,15 @@ Rules, written down before the first result was seen (30 December 2026):
   licence, so they may only be looked at and measured here, never trained on, copied into the app or passed on.
 * Photos of the same leaf are one scene (same perceptual hash group, or taken within GAP seconds). Intervals resample scenes,
   not photos, because fifty shots of one leaf are not fifty leaves. Photos near-identical to any project photo are dropped.
+* `rushizzz` mixes sources: 1,712 of its photos repeat this project's own data (dropped), others are web search thumbnails
+  ("OIP") whose labels nobody checked. Of its sugarcane photos only those with a camera file name count. Also decided before scoring.
 * Labels are taken as the source states them. Doubtful labels are reported, never corrected or removed.
 * Accuracy = the leading condition equals the label, over all photos of supported conditions. Refused photos count as wrong.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 from datetime import datetime
@@ -33,11 +36,13 @@ from ml.paths import METADATA, RAW, REPORTS, ROOT
 OUT = ROOT / "dataset/blind_test"
 GAP = 20  # seconds
 SAME_SCENE_BITS, SAME_PHOTO_BITS = 10, 6
+# "Unhealthy" is red rot: the page of `alikhan` describes the set as "binary classification for the red rot".
 # folder name in the source -> class; None = sugarcane with a condition the app does not cover; "-" = not sugarcane
 SOURCES = {
     "rushizzz": ("source_12_rushizzz", {"RedRot": "red_rot", "Healthy": "healthy", "Mosaic": "mosaic", "Rust": "rust",
                                         "Wolly Aphid": None, "no_sugarcane": "-"}),
-    "alikhan": ("source_13_alikhan", {"Healthy": "healthy", "RedRot": "red_rot", "Red Rot": "red_rot", "Redrot": "red_rot", "red_rot": "red_rot"}),
+    "alikhan": ("source_13_alikhan", {"Healthy": "healthy", "healthy": "healthy",
+                                       "Unhealthy": "red_rot", "unhealthy": "red_rot"}),
 }
 
 
@@ -60,7 +65,12 @@ def prepare() -> None:
         unknown = {f.parent.name for f in files} - set(labels)
         if unknown:
             raise SystemExit(f"{key}: folders without a decision: {sorted(unknown)}")
+        copies = set()
         for i, f in enumerate(files):
+            digest = hashlib.sha256(f.read_bytes()).hexdigest()
+            if digest in copies:  # the same file twice counts once
+                continue
+            copies.add(digest)
             try:
                 with Image.open(f) as im:
                     im.draft("RGB", (1100, 1100))
@@ -85,8 +95,10 @@ def prepare() -> None:
         pairs += [(a, b) for a, b, dt in zip(g.index[:-1], g.index[1:], g.time.diff()[1:], strict=True) if dt <= GAP]
     d["scene"] = union_find(len(d), pairs)
     d["in_project"] = [i in seen for i in range(len(d))]
+    camera = d.file.map(lambda f: bool(re.match(r"(IMG_?|PXL_)?\d{8}_\d{6}", Path(f).stem)))
+    d["counts"] = ~d.in_project & ((d.source != "rushizzz") | camera | (d.label == "not_sugarcane"))
     d.to_csv(OUT / "index.csv", index=False)
-    print(d.groupby(["source", "label"]).agg(photos=("path", "size"), scenes=("scene", "nunique"), already_in_project=("in_project", "sum")).to_string())
+    print(d.groupby(["source", "label"]).agg(photos=("path", "size"), scenes=("scene", "nunique"), already_in_project=("in_project", "sum"), counts=("counts", "sum")).to_string())
 
 
 def interval(hit: np.ndarray, scene: np.ndarray, n: int = 2000) -> tuple[float, float]:
@@ -131,7 +143,7 @@ def score(name: str, result) -> dict:
     d["answer"] = np.select([d.cane < op["sugarcane_threshold"], d.p < op["confidence_threshold"]], ["refused", "uncertain"], "confident")
     d["hit"] = (d.top == d.label) & (d.answer != "refused")
     d.to_csv(OUT / f"answers_{name}.csv", index=False)
-    d, out = d[~d.in_project], {"model": name, "threshold": op["confidence_threshold"], "sources": {}}
+    d, out = d[d.counts], {"model": name, "threshold": op["confidence_threshold"], "sources": {}}
     for src, g in d.groupby("source"):
         k = g[g.label.isin(names)]
         sure = k[k.answer == "confident"]

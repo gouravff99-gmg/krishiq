@@ -12,7 +12,7 @@ Seen on 24 of the 53, not measured: a red or dark midrib (red rot) **and** many 
 In the training photos looked at, red rot leaves are mostly clean. The model had to name exactly one condition and learned "spots = rust".
 
 The same pattern explains much of the yellow leaf errors (71 % found): those leaves often also have rust-like spots, dry edges or red midrib streaks.
-"Healthy called mosaic" at Kolase is 12 photos of two or three leaves.
+"Healthy called mosaic" at Kolase is 11 photos of two or three leaves.
 
 **Consequence:** one label per leaf limits what any single-choice model can score on these tests.
 
@@ -21,7 +21,7 @@ The same pattern explains much of the yellow leaf errors (71 % found): those lea
 |---|---|---|
 | Maize, 400 | 18, all "mosaic" | only the two leaf-spot diseases (Bipolaris, Curvularia); the other four classes: none |
 | Pearl millet, 400 | 24, all "rust" | 17 millet rust, 7 blast |
-| Rice, 383 | 39 | mostly healthy fields and bacterial blight |
+| Rice, 383 | 39 | half of them bacterial blight or healthy fields |
 
 Cause: the training photos of maize show insect damage only, those of sorghum only seed heads, and there was no millet.
 A stricter sugarcane limit (0.9 instead of 0.5) would cut millet from 24 to 5 and lose 1.1 % of real sugarcane, but would not remove one maize error.

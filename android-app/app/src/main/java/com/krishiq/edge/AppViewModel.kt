@@ -4,6 +4,7 @@ import android.app.Application
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.datastore.preferences.core.Preferences
@@ -14,6 +15,9 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.krishiq.edge.chat.ChatEngine
+import com.krishiq.edge.chat.Lang
+import com.krishiq.edge.chat.Scan
 import com.krishiq.edge.data.PredictionRow
 import com.krishiq.edge.data.loadDiseases
 import com.krishiq.edge.data.openPhoto
@@ -47,6 +51,7 @@ val HAPTICS = booleanPreferencesKey("haptics")
 val REDUCED_MOTION = booleanPreferencesKey("reduced_motion")
 val WELCOMED = booleanPreferencesKey("welcomed")
 val THEME = stringPreferencesKey("theme")
+val CHAT_LANG = stringPreferencesKey("chat_language")
 
 enum class Theme { SYSTEM, LIGHT, DARK }
 
@@ -56,6 +61,8 @@ class Settings(p: Preferences) {
     val reducedMotion = p[REDUCED_MOTION] ?: false
     val welcomed = p[WELCOMED] ?: false
     val theme = Theme.entries.find { it.name == p[THEME] } ?: Theme.SYSTEM
+    /** Until one is chosen, the phone's own language if the assistant speaks it. */
+    val chatLang = Lang.entries.find { it.name == p[CHAT_LANG] } ?: Lang.entries.find { it.code == java.util.Locale.getDefault().language } ?: Lang.EN
 }
 
 sealed interface ModelState {
@@ -76,6 +83,8 @@ class Shown(val analysis: Analysis, val photo: Bitmap?, val row: PredictionRow?,
     /** The entrance animation plays once per result, not on every return to the screen. */
     var revealed = false
 }
+
+class Message(val text: String, val mine: Boolean, val lang: Lang, val choose: Boolean = false)
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val history = (app as KrishiqApp).history
@@ -99,6 +108,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private var analysing: Job? = null
 
     val diseases = loadDiseases(app)
+
+    val chatEngine by lazy {
+        fun asset(name: String) = getApplication<Application>().assets.open("chat/$name").use { it.readBytes() }
+        ChatEngine(asset("model.json").decodeToString(), asset("model.bin"), asset("answers.json").decodeToString())
+    }
+    /** The conversation lives in memory only and is gone when the app closes. */
+    val messages = mutableStateListOf<Message>()
+    private var topic: String? = null
+    private var pending = "what"
     val rows = history.rows.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     val storageBytes = history.rows.map { history.size() }.flowOn(Dispatchers.IO).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0L)
     /** Null until read from disk; an unreadable file falls back to the defaults. */
@@ -202,6 +220,23 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             shown = Shown(row.toAnalysis(), bitmap, row)
             onDone()
         }
+    }
+
+    fun ask(question: String, chosen: Lang, last: PredictionRow?) {
+        val lang = ChatEngine.languageOf(question, chosen)
+        val scan = last?.toAnalysis()?.let { a -> Scan(a.status, a.matches.firstOrNull()?.classId, ((a.matches.firstOrNull()?.probability ?: 0.0) * 100).toInt().coerceIn(0, 99)) }
+        val reply = chatEngine.reply(question, lang, topic, scan)
+        topic = reply.topic
+        if (reply.choose) pending = chatEngine.understand(question).first
+        messages += Message(question, true, lang)
+        messages += Message(reply.text, false, lang, reply.choose)
+    }
+
+    /** A disease chosen from the list after "which disease do you mean?". */
+    fun pickTopic(disease: String, lang: Lang) {
+        topic = disease
+        messages += Message(chatEngine.name(disease, lang), true, lang)
+        messages += Message(chatEngine.explain(disease, pending, lang), false, lang)
     }
 
     fun delete(row: PredictionRow) = viewModelScope.launch(Dispatchers.IO) { history.delete(row) }

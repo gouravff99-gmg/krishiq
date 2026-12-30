@@ -15,6 +15,8 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -96,7 +98,7 @@ class JourneyTest {
 
     @After fun restore() {
         ui.runOnUiThread {
-            vm.set(HAPTICS, true); vm.set(REDUCED_MOTION, false); vm.set(THEME, Theme.SYSTEM.name); vm.set(SAVE_RESULTS, true)
+            vm.set(HAPTICS, true); vm.set(REDUCED_MOTION, false); vm.set(THEME, Theme.SYSTEM.name); vm.set(CHAT_LANG, "EN"); vm.set(SAVE_RESULTS, true)
         }
         waitFor { !vm.busy }
         if (::kept.isInitialized) runBlocking { saved().filter { it.id !in kept }.forEach { history.delete(it) } }
@@ -106,6 +108,27 @@ class JourneyTest {
         ui.runOnUiThread { vm.analyse() }
         waitFor { vm.finished || vm.analysisFailed }
         assertEquals(status, vm.shown!!.analysis.status)
+    }
+
+    @Test fun assistantAnswersInThreeLanguagesAndKeepsTheDisease() {
+        ui.runOnUiThread { vm.set(CHAT_LANG, "EN") }
+        ui.onNodeWithText(s(R.string.chat)).performClick()
+        shot("chat")
+        fun ask(q: String): String {
+            val before = vm.messages.size
+            ui.onNodeWithTag("question").performTextInput(q)
+            ui.onNodeWithContentDescription(s(R.string.chat_send)).performClick()
+            waitFor { vm.messages.size == before + 2 }
+            return onUi { vm.messages.last().text }
+        }
+        assertTrue(ask("What is red rot?").startsWith("Red rot"))
+        assertTrue(ask("what should i do").startsWith("Red rot")) // no name needed the second time
+        shot("chat_en")
+        assertTrue(ask("ತುಕ್ಕು ರೋಗಕ್ಕೆ ಯಾವ ಔಷಧಿ").startsWith("ತುಕ್ಕು ರೋಗ"))
+        shot("chat_kn")
+        assertTrue(ask("कंडुआ रोग के लक्षण").startsWith("कंडुआ रोग"))
+        shot("chat_hi")
+        ui.onNodeWithContentDescription(s(R.string.chat_mic)).assertIsDisplayed()
     }
 
     @Test fun welcomeTabsAndInformationPages() {

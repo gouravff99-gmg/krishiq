@@ -48,3 +48,4 @@ keystore.properties
 .ruff_cache/
 *.egg-info/
 dataset/blind_test/**
+dataset/chat/

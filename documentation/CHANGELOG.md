@@ -1,5 +1,10 @@
 # Changelog
 
+## In progress – 30 December 2026, night
+* **Ask**, a new tab: an assistant in Kannada, Hindi and English, by text or voice, entirely on the phone ([CHAT_ASSISTANT.md](CHAT_ASSISTANT.md)). New permission: microphone.
+* Uploads of ten sizes and formats give the same answer as the original in 97–100 % of cases; black-and-white files do not ([upload_test.md](../reports/evaluation/upload_test.md)).
+* Training data v3 and a model that can see several conditions on one leaf, in training ([RED_ROT_ANALYSIS.md](RED_ROT_ANALYSIS.md)).
+
 ## Not released – 30 December 2026
 * **The reports now describe the model that is in the app** (bundle `v1.2.0`). They still called it a candidate that is not in the app.
 * Grad-CAM check, scenario tests and list of mistakes repeated with that model. They had only been run on the previous one.

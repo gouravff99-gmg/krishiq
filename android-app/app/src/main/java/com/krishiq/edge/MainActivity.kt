@@ -49,6 +49,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.krishiq.edge.ui.AboutScreen
 import com.krishiq.edge.ui.CameraScreen
+import com.krishiq.edge.ui.ChatScreen
 import com.krishiq.edge.ui.DiseaseScreen
 import com.krishiq.edge.ui.DiseasesScreen
 import com.krishiq.edge.ui.EaseOut
@@ -101,6 +102,7 @@ private class Tab(val route: String, val label: Int, val icon: Int)
 
 private val TABS = listOf(
     Tab("home", R.string.home, R.drawable.ic_home),
+    Tab("chat", R.string.chat, R.drawable.ic_chat),
     Tab("history", R.string.history, R.drawable.ic_history),
     Tab("diseases", R.string.diseases, R.drawable.ic_guide),
     Tab("settings", R.string.settings, R.drawable.ic_settings),
@@ -159,6 +161,7 @@ private fun App(vm: AppViewModel, dark: Boolean, barIcons: (Boolean) -> Unit) {
                         shown.isTab() -> saved.SaveableStateProvider(screen) {
                             when (screen) {
                                 "home" -> HomeScreen(vm, go, pickTab)
+                                "chat" -> ChatScreen(vm)
                                 "history" -> HistoryScreen(vm, go)
                                 "diseases" -> DiseasesScreen(vm, go)
                                 "settings" -> SettingsScreen(vm, go)

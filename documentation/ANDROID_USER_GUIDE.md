@@ -21,6 +21,12 @@ KRISHIQ works without internet. Your photos stay on the phone.
 * **Model explanation** colours the areas that influenced the answer. It is approximate: it does not outline the disease or prove it.
 * Tap the photo to see it full screen. Pinch or double-tap to zoom.
 
+## Ask a question
+Open **Ask**, choose English, ಕನ್ನಡ or हिन्दी, and write, or tap the microphone and speak. Check the text, then send it.
+* It explains the 12 conditions: what they look like, the cause, what to do. "What should I do?" also works after a photo or an earlier question.
+* It answers in the language you write. Kannada or Hindi in English letters works too.
+* The microphone needs Android 12 or later and the phone's offline speech recognition for your language. Without it, use the microphone on your keyboard.
+
 ## What it cannot do
 * It knows 12 conditions. Another disease or insect can look like one of them; mite damage is often mistaken.
 * A leaf with two diseases gets one main answer. Look at the other possibilities.

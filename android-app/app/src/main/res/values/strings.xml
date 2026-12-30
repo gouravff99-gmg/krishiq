@@ -4,6 +4,10 @@
     <string name="back">Back</string>
     <string name="scan_leaf">Scan sugarcane leaf</string>
     <string name="upload_image">Upload photo</string>
+    <string name="chat">Ask</string>
+    <string name="chat_mic">Ask by voice</string>
+    <string name="chat_mic_stop">Stop listening</string>
+    <string name="chat_send">Send question</string>
     <string name="history">History</string>
     <string name="history_empty">No results yet</string>
     <string name="diseases">Diseases</string>
@@ -170,7 +174,7 @@
     <string name="about">About and privacy</string>
     <string name="about_body">KRISHIQ EDGE helps sugarcane growers compare a photo with conditions it was trained on. It supports your decision. It does not replace an agriculture expert.</string>
     <string name="privacy">Privacy</string>
-    <string name="privacy_body">Photos are analysed on this phone. The app has no internet permission, so it cannot send them anywhere. It does not ask for your location, your name or your files.\n\nSaved results stay in the app\'s private storage until you delete them or uninstall the app. They are not included in phone backups.</string>
+    <string name="privacy_body">Photos are analysed on this phone. The app has no internet permission, so it cannot send them anywhere. Questions in the assistant are answered on this phone and forgotten when the app closes. Voice questions use only the phone\'s own offline speech recognition. It does not ask for your location, your name or your files.\n\nSaved results stay in the app\'s private storage until you delete them or uninstall the app. They are not included in phone backups.</string>
     <string name="credits">Open data and software</string>
     <string name="credits_body">Training and test photos: Thite et al. 2024, Daphal &amp; Koli 2022, Shikalgar et al. 2024 and Kolase &amp; Jadhav 2025 (CC BY 4.0), SugarcaneLD-BD (CC BY-SA 4.0), Mangrule &amp; Afreen 2023 (CC0), Open Images (CC BY 2.0) and AgML collections (CC BY 4.0).\n\nThe model runs with ONNX Runtime (MIT licence).</string>
     <string name="cause_line">Cause: %1$s</string>

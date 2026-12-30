@@ -7,7 +7,9 @@ import android.media.ExifInterface
 import android.net.Uri
 import android.os.Debug
 import android.os.Bundle
+import androidx.lifecycle.ViewModelProvider
 import androidx.room.Room
+import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.krishiq.edge.data.AppDatabase
@@ -24,6 +26,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -37,7 +40,7 @@ class DeviceTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val app = instrumentation.targetContext
     private val testAssets = instrumentation.context.assets
-    private val classifier by lazy { Classifier.load { n -> app.assets.open(n).use { it.readBytes() } } }
+    private val classifier get() = (app.applicationContext as KrishiqApp).classifier()
 
     private fun file(name: String, bytes: ByteArray) = File(app.cacheDir, name).apply { writeBytes(bytes) }
     private fun photo(name: String) = file(name, testAssets.open("photos/$name").use { it.readBytes() })
@@ -60,6 +63,17 @@ class DeviceTest {
         }
         report("parity: ${expected.length() - wrong.size}/${expected.length()} photos identical")
         assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
+    }
+
+    @Test fun reopeningTheAppDoesNotLoadASecondModel() {
+        fun openedModel(): Classifier = ActivityScenario.launch(MainActivity::class.java).use { screen ->
+            lateinit var vm: AppViewModel
+            screen.onActivity { vm = ViewModelProvider(it)[AppViewModel::class.java] }
+            val end = System.currentTimeMillis() + 30_000
+            while (vm.model !is ModelState.Ready && System.currentTimeMillis() < end) Thread.sleep(50)
+            (vm.model as ModelState.Ready).classifier
+        }
+        assertSame(openedModel(), openedModel())
     }
 
     @Test fun largeCameraPhotoIsHandled() {
@@ -145,6 +159,8 @@ class DeviceTest {
             a.inferenceMs
         }
         whole.sort(); model.sort()
+        c.close()
+        classifier.analyse(px) // so that the memory below is that of the app: one loaded model
         val mem = Debug.MemoryInfo().also(Debug::getMemoryInfo).totalPss / 1024
         report("benchmark on ${android.os.Build.MODEL} (${android.os.Build.SUPPORTED_ABIS[0]}, Android ${android.os.Build.VERSION.RELEASE}): " +
             "load $loadMs ms; resize+model median ${model[30]} ms, p95 ${model[57]} ms; with quality check median ${whole[30]} ms; app memory $mem MB")

@@ -1,0 +1,8 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="24" android:viewportHeight="24">
+    <!-- ic_leaf without the launcher icon's empty border -->
+    <group android:translateX="-5" android:translateY="-4">
+        <path android:pathData="M13,26V6" android:strokeColor="#E3EEE1" android:strokeWidth="2.4" android:strokeLineCap="round" />
+        <path android:pathData="M10.5,16h5" android:strokeColor="#E3EEE1" android:strokeWidth="2" android:strokeLineCap="round" />
+        <path android:pathData="M14,15c2,-6 6.5,-8.5 11,-8.5 -1,5.5 -4.5,9.5 -11,10.5" android:fillColor="#9CC28F" />
+    </group>
+</vector>

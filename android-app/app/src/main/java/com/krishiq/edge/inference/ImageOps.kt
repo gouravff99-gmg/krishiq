@@ -1,5 +1,6 @@
 package com.krishiq.edge.inference
 
+import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
 
@@ -27,11 +28,21 @@ object ImageOps {
         }
     }
 
-    fun shrink(p: Pixels, width: Int, height: Int): Pixels {
+    /** What cv2.INTER_AREA does instead as soon as one side has to grow: two neighbours per pixel, on both sides. */
+    private fun neighbours(src: Int, dst: Int): Array<Span> {
+        val scale = src.toDouble() / dst
+        return Array(dst) { i ->
+            val at = floor(i * scale).toInt()
+            val f = (i + 1 - (at + 1) / scale).let { if (it <= 0) 0.0 else it - floor(it) }
+            if (at >= src - 1) Span(src - 1, floatArrayOf(1f)) else Span(at, floatArrayOf((1 - f).toFloat(), f.toFloat()))
+        }
+    }
+
+    fun resize(p: Pixels, width: Int, height: Int): Pixels {
         if (width == p.width && height == p.height) return p
-        require(width <= p.width && height <= p.height) { "shrink() cannot enlarge" }
-        val xs = spans(p.width, width)
-        val ys = spans(p.height, height)
+        val grows = width > p.width || height > p.height
+        val xs = if (grows) neighbours(p.width, width) else spans(p.width, width)
+        val ys = if (grows) neighbours(p.height, height) else spans(p.height, height)
         val out = IntArray(width * height)
         val acc = FloatArray(width * 3)
         for (y in 0 until height) {
@@ -62,7 +73,7 @@ object ImageOps {
 
     /** Whole photo squashed to size x size, RGB, planar, (v / 255 - mean) / std. */
     fun toTensor(p: Pixels, size: Int, mean: FloatArray, std: FloatArray): FloatArray {
-        val s = shrink(p, size, size).argb
+        val s = resize(p, size, size).argb
         val n = size * size
         val out = FloatArray(3 * n)
         for (i in 0 until n) for (c in 0..2) {
@@ -73,7 +84,7 @@ object ImageOps {
 
     fun quality(p: Pixels, rules: QualityRules): QualityReport {
         val scale = 512.0 / max(p.width, p.height)
-        val s = if (scale < 1) shrink(p, max(1, (p.width * scale).toInt()), max(1, (p.height * scale).toInt())) else p
+        val s = if (scale < 1) resize(p, max(1, (p.width * scale).toInt()), max(1, (p.height * scale).toInt())) else p
         val w = s.width
         val h = s.height
         val gray = IntArray(w * h) { i ->

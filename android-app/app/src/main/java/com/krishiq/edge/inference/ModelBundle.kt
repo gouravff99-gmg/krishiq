@@ -15,6 +15,8 @@ class ModelException(val problem: ModelProblem, cause: Throwable? = null) : Exce
 class ModelBundle(
     val modelVersion: String,
     val architecture: String,
+    val datasetVersion: String,
+    val evaluatedOn: String?,
     val labels: List<String>,
     val inputSize: Int,
     val mean: FloatArray,
@@ -58,6 +60,8 @@ class ModelBundle(
             return ModelBundle(
                 modelVersion = b.getString("model_version"),
                 architecture = b.getString("architecture"),
+                datasetVersion = b.getString("dataset_version"),
+                evaluatedOn = b.optString("evaluated_on").ifEmpty { null },
                 labels = json("labels.json").getJSONArray("labels").let { a -> List(a.length(), a::getString) },
                 inputSize = pre.getInt("input_size"),
                 mean = pre.getJSONArray("mean").floats(),

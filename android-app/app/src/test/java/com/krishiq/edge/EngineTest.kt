@@ -54,7 +54,7 @@ class EngineTest {
 
     private fun files(schema: Int = ModelBundle.SCHEMA): MutableMap<String, ByteArray> {
         val m = mutableMapOf(
-            "bundle.json" to """{"schema_version":$schema,"model_version":"t","architecture":"a","operating_point":{"confidence_threshold":0.8,"sugarcane_threshold":0.5}}""",
+            "bundle.json" to """{"schema_version":$schema,"model_version":"t","architecture":"a","dataset_version":"d","operating_point":{"confidence_threshold":0.8,"sugarcane_threshold":0.5}}""",
             "labels.json" to """{"labels":["x","y"]}""",
             "preprocessing.json" to """{"input_size":224,"mean":[0,0,0],"std":[1,1,1],"quality":{"min_side":224,"blur_min":6,"dark_max_mean":25,"bright_min_mean":235,"clip_fraction":0.5}}""",
             "metrics.json" to "{}", "model.onnx" to "weights",

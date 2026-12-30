@@ -7,7 +7,8 @@ import ai.onnxruntime.OrtSession
 import java.nio.FloatBuffer
 
 /** On-device inference. Not thread-safe: call from one background dispatcher. */
-class Classifier private constructor(val bundle: ModelBundle, private val env: OrtEnvironment, private val session: OrtSession) {
+class Classifier private constructor(val bundle: ModelBundle, private val env: OrtEnvironment, private val session: OrtSession) : AutoCloseable {
+    override fun close() = session.close()
 
     fun analyse(photo: Pixels): Analysis {
         val quality = ImageOps.quality(photo, bundle.quality)

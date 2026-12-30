@@ -85,6 +85,9 @@ class History(context: Context, private val dao: PredictionDao = open(context).p
     private val photos = File(context.filesDir, "photos")
     val rows: Flow<List<PredictionRow>> = dao.all()
 
+    /** Space used by saved photos, in bytes. */
+    fun size() = photos.listFiles()?.sumOf(File::length) ?: 0L
+
     fun photoFile(row: PredictionRow) = File(photos, row.photo)
 
     /** Throws IOException when the phone is too full to keep the photo. */

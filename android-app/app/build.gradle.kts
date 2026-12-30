@@ -19,8 +19,8 @@ android {
         applicationId = "com.krishiq.edge"
         minSdk = 28 // ImageDecoder: applies EXIF rotation and reads JPEG/PNG/WebP/HEIC
         targetSdk = 37
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 6
+        versionName = "2.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -39,14 +39,16 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
-            signingConfig = signingConfigs.findByName("release")
+            // -Pemulator: the same shrunken build for an Intel emulator, whose ARM translation crashes on this app
+            ndk { abiFilters += if (hasProperty("emulator")) listOf("x86_64") else listOf("arm64-v8a", "armeabi-v7a") }
+            // without a keystore: installable for testing, but not publishable
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
 
     buildFeatures { compose = true; buildConfig = true }
     // The trained model is packaged straight from the ML export, so app and evaluation use the same files.
-    sourceSets["main"].assets.srcDir("../../models/edge/v1.1.0")
+    sourceSets["main"].assets.srcDir("../../models/edge/v1.2.0")
     androidResources { noCompress += "onnx" }
 }
 
@@ -68,4 +70,7 @@ dependencies {
     testImplementation("org.json:json:20240303") // android.jar only has stubs of org.json on the JVM
     androidTestImplementation("androidx.test:runner:1.7.0")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
+    androidTestImplementation(platform("androidx.compose:compose-bom:2026.05.01"))
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0") // older versions crash on Android 16 and later
 }

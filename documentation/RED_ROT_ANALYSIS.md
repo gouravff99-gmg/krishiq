@@ -65,7 +65,8 @@ Photos no model of this project was trained, tuned or chosen on. The rules were 
 | Healthy | 62 of 100, 23 called mosaic | 139 of 171 |
 | Bacterial blight, not covered | 76 % uncertain, 24 % confident wrong answer | – |
 
-Pokkah boeng is not usable outside its training farm. Nearly all SPBDD cases are graded mild (pale young leaves), while the training photos show strongly twisted tops, so part of the gap is severity.
+Pokkah boeng is not usable outside its training farm. The training photos explain it: of 16 looked at (each from another duplicate group), 8 show cut stalks on the same tiled floor and 7 the same few plants in one field. The model has hardly seen the disease, only that place.
+The perfect score of this class in the internal test (41 of 41) therefore means nothing. Nearly all SPBDD cases are graded mild, which makes them harder as well.
 A sample of the Bandal photos, taken before any training on them: 79.9 % of 462 right; red rot 86 %, rust 98 %, healthy 89 %, mosaic 13 of 72.
 
 ## The new approach

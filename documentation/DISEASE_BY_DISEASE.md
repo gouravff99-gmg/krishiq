@@ -11,7 +11,7 @@
 | Dried leaf | 2 | Shikalgar 160; Quevedo 170 pictures | 100 % (same farm partly trained); 41 % | whole stands of dry cane are not recognised |
 | Mosaic | 2, now 3 | Rushizzz 84, Bandal 72 | 11 %, 18 % | weak |
 | Smut | **1** | Quevedo 170 pictures, 65 scenes; 4 specialist photos | 42 % (51 % per scene); 3 of 4 | half are refused as "not sugarcane" |
-| Pokkah boeng | **1** | SPBDD test 145; Assam 150 pictures of about 5 scenes | 4 %; 5 % | not usable |
+| Pokkah boeng | **1** | SPBDD test 145; Assam 150 pictures of about 5 scenes | 3 %; 5 % | not usable |
 | Brown spot, sett rot, grassy shoot, banded chlorosis | **1** | none found | unknown | unknown |
 
 Searched on 31 December 2026 for the last row: Kaggle, Hugging Face, GitHub, Zenodo, Figshare, Mendeley, Flickr, Wikimedia, Openverse, iNaturalist, GBIF, Bugwood, Europe PMC and Open-i.

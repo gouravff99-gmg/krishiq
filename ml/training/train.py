@@ -16,7 +16,6 @@ import platform
 import random
 import time
 from datetime import datetime
-from pathlib import Path
 
 import mlflow
 import numpy as np
@@ -26,6 +25,7 @@ import yaml
 from sklearn.metrics import f1_score
 from torch import nn
 from torch.nn import functional as F
+from timm.utils import ModelEmaV2
 from torch.utils.data import DataLoader
 
 from ml.data_preprocessing.dataset import FOREIGN, ManifestDataset
@@ -96,7 +96,7 @@ def main() -> None:
     train_ds = ManifestDataset(train_df, classes, train_transform(size, cfg["seed"]))
     # validate on field-varied copies: robustness is what the epoch and the model are chosen for
     val_ds = ManifestDataset(val_df, classes, train_transform(size, cfg["seed"]))
-    dl = dict(num_workers=cfg["num_workers"], persistent_workers=cfg["num_workers"] > 0)
+    dl = dict(num_workers=cfg["num_workers"])  # new workers every epoch, so they pick up the per-epoch seed set below
     shuffle_rng = torch.Generator()
     train_loader = DataLoader(train_ds, bs, shuffle=True, drop_last=True, generator=shuffle_rng, **dl)
     val_loader = DataLoader(val_ds, bs * 2, shuffle=False, **dl)
@@ -106,6 +106,7 @@ def main() -> None:
     w = torch.tensor(w / w.mean(), dtype=torch.float32, device=dev)
 
     model = build_model(args.arch, len(classes), size).to(dev)
+    ema = ModelEmaV2(model, decay=cfg["ema_decay"])
     head = set(map(id, model.get_classifier().parameters()))
     opt = torch.optim.AdamW(
         [
@@ -141,7 +142,7 @@ def main() -> None:
         if ck["meta"] != meta:
             changed = sorted(k for k in meta if ck["meta"].get(k) != meta[k])
             raise SystemExit(f"cannot resume {run_id}: settings or data changed: {changed}")
-        model.load_state_dict(ck["model"]), opt.load_state_dict(ck["opt"]), sched.load_state_dict(ck["sched"])
+        model.load_state_dict(ck["model"]), ema.module.load_state_dict(ck["ema"]), opt.load_state_dict(ck["opt"]), sched.load_state_dict(ck["sched"])
         best_f1, bad_epochs, history, first_epoch = ck["best_f1"], ck["bad_epochs"], ck["history"], ck["epoch"] + 1
         print(f"resuming {run_id} at epoch {first_epoch}")
     scaler = torch.amp.GradScaler(dev.type, enabled=dev.type == "cuda")
@@ -169,11 +170,12 @@ def main() -> None:
                 scaler.scale(loss).backward()
                 scaler.step(opt)
                 scaler.update()
+                ema.update(model)
                 sched.step()
                 tl += loss.item() * len(y)
                 n += len(y)
             val_ds.transform.set_random_seed(cfg["seed"])  # the same variations every epoch
-            yt, yp, yd = predict(model, val_loader, dev, args.max_batches)
+            yt, yp, yd = predict(ema.module, val_loader, dev, args.max_batches)
             sugarcane, known = yt != FOREIGN, yt >= 0
             yt, yp = yt[known], yp[known]
             rec = {
@@ -187,11 +189,11 @@ def main() -> None:
             print(json.dumps(rec), flush=True)
             if rec["val_macro_f1"] > best_f1:
                 best_f1, bad_epochs = rec["val_macro_f1"], 0
-                torch.save({"state_dict": model.state_dict(), "meta": meta, "epoch": epoch}, out / "best.pt")
+                torch.save({"state_dict": ema.module.state_dict(), "meta": meta, "epoch": epoch}, out / "best.pt")
             else:
                 bad_epochs += 1
             tmp = out / "last.pt.tmp"  # write then rename: a crash mid-save must not destroy the resume point
-            torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "meta": meta,
+            torch.save({"model": model.state_dict(), "ema": ema.module.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "meta": meta,
                         "epoch": epoch, "history": history, "best_f1": best_f1, "bad_epochs": bad_epochs}, tmp)
             tmp.replace(out / "last.pt")
             if bad_epochs >= cfg["patience"]:

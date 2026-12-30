@@ -1,6 +1,7 @@
 """Export models/best_model to the versioned bundle the Android app ships, and prove it is equivalent.
 
     python scripts/deployment/export_edge.py --version v1.0.0 [--format fp32|fp16|int8] [--force]
+    python scripts/deployment/export_edge.py --version v1.0.0 --text-only   # only refresh the disease guide
 
 Builds FP32, FP16-weights and static-INT8 variants of the self-contained graph (ml/edge.py), runs all of them on
 the whole internal test split and writes reports/deployment/edge_report.md. A variant is ACCEPTED only
@@ -112,13 +113,29 @@ def build_variants(edge: EdgeModel, size: int, out: Path, calib: pd.DataFrame) -
     return {"fp32": fp32, "fp16": fp16, "int8": int8}
 
 
+def write_checksums(dst: Path) -> None:
+    names = ["model.onnx", "bundle.json", "labels.json", "preprocessing.json", "metrics.json", "diseases.json"]
+    sums = [f"{hashlib.sha256((dst / n).read_bytes()).hexdigest()}  {n}" for n in names]
+    (dst / "checksums.txt").write_text("\n".join(sums) + "\n", encoding="utf-8", newline="\n")
+
+
+def write_json(path: Path, content: dict) -> None:
+    path.write_text(json.dumps(content, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", default="v1.0.0")
     ap.add_argument("--format", choices=["fp32", "fp16", "int8"], default="fp16")
     ap.add_argument("--force", action="store_true", help="replace an existing bundle of this version")
+    ap.add_argument("--text-only", action="store_true", help="rewrite diseases.json of an existing bundle; the model stays as it is")
     a = ap.parse_args()
     dst = MODELS / "edge" / a.version
+    if a.text_only:
+        classes = json.loads((dst / "labels.json").read_text(encoding="utf-8"))["labels"]
+        write_json(dst / "diseases.json", {c: DISEASES[c] for c in classes})
+        write_checksums(dst)
+        return print(f"refreshed the disease guide in {dst.relative_to(ROOT)}")
     if (dst / "model.onnx").exists() and not a.force:
         raise SystemExit(f"{dst.relative_to(ROOT)} already holds a model; use a new --version or --force")
 
@@ -164,7 +181,7 @@ def main() -> None:
     ev = json.loads((MODELS / "model_reports" / f"{b['arch']}_eval.json").read_text(encoding="utf-8"))
     files = {
         "bundle.json": {"schema_version": SCHEMA, "model_version": f"{a.version}-{b['model_version']}", "architecture": b["arch"],
-                        "format": a.format, "dataset_version": b["dataset_version"], "pilot": b["pilot"], "temperature": b["temperature"],
+                        "format": a.format, "dataset_version": b["dataset_version"], "evaluated_on": b["exported_at"][:10], "pilot": b["pilot"], "temperature": b["temperature"],
                         "operating_point": op, "input": {"name": "input", "shape": [1, 3, size, size], "type": "float32"},
                         "outputs": {"probs": "calibrated class probabilities, order of labels.json",
                                     "sugarcane": "probability that the photo shows sugarcane; below sugarcane_threshold = not sugarcane",
@@ -182,9 +199,8 @@ def main() -> None:
     dst.mkdir(parents=True, exist_ok=True)
     shutil.copy(variants[a.format], dst / "model.onnx")
     for name, content in files.items():
-        (dst / name).write_text(json.dumps(content, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
-    sums = [f"{hashlib.sha256((dst / n).read_bytes()).hexdigest()}  {n}" for n in ["model.onnx", *files]]
-    (dst / "checksums.txt").write_text("\n".join(sums) + "\n", encoding="utf-8", newline="\n")
+        write_json(dst / name, content)
+    write_checksums(dst)
 
     rep = REPORTS / "deployment"
     rep.mkdir(parents=True, exist_ok=True)

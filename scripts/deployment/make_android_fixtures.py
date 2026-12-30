@@ -25,7 +25,8 @@ SRC = ROOT / "android-app/app/src"
 def preprocessing() -> None:
     rng = np.random.default_rng(7)
     cases = []
-    for w, h, size in ((61, 83, 16), (96, 64, 32), (600, 450, 224)):
+    # the last three have to grow on both sides or on one: photos may be smaller than the model input
+    for w, h, size in ((61, 83, 16), (96, 64, 32), (600, 450, 224), (224, 224, 256), (240, 300, 256), (300, 230, 256)):
         # smooth colour field + noise: has both gradients and detail
         img = cv2.resize(rng.integers(0, 256, (6, 5, 3), np.uint8), (w, h), interpolation=cv2.INTER_CUBIC).astype(int)
         img = np.clip(img + rng.integers(-12, 13, img.shape), 0, 255).astype(np.uint8)

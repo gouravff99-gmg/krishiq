@@ -164,3 +164,15 @@ def test_outcomes_unusual_sugarcane_is_uncertain_not_refused():
 
     p = {"logits": np.array([[9.0, 0], [0.1, 0], [9.0, 0]]), "sugarcane": np.array([0.9, 0.6, 0.1])}
     assert outcomes(p, 1.0, {"confidence_threshold": 0.8, "sugarcane_threshold": 0.5}).tolist() == [0, -1, -2]
+
+
+def test_screen_imitations_keep_shape_and_repeat_with_the_seed():
+    from ml.data_preprocessing.screen import ScreenAugment, rephotograph
+
+    img = np.random.default_rng(0).integers(0, 255, (120, 160, 3), np.uint8)
+    for hard in (False, True):
+        a, b = rephotograph(img, 5, hard), rephotograph(img, 5, hard)
+        assert a.dtype == np.uint8 and a.shape[2] == 3 and np.array_equal(a, b) and not np.array_equal(a, rephotograph(img, 6, hard))
+    for seed in range(20):
+        out = ScreenAugment(p=1).apply(img, seed=seed)
+        assert out.shape == img.shape and out.dtype == np.uint8

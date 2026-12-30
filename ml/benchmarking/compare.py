@@ -24,7 +24,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import torch  # noqa: E402
 
-from ml.paths import EXPERIMENTS, MODELS, PROCESSED, REPORTS  # noqa: E402
+from ml.paths import EXPERIMENTS, MODELS, REPORTS  # noqa: E402
 from ml.uncertainty import calibration as cal  # noqa: E402
 
 ARCHS = ["mobilenetv3", "efficientnet_b0", "convnext"]

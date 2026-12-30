@@ -8,11 +8,12 @@ common:
   patience: 3              # early stopping on macro-F1 of field-varied validation photos
   weight_decay: 0.05
   head_lr_mult: 10         # new classifier head learns faster than the pretrained backbone
+  ema_decay: 0.999         # the validated and saved weights are a running average: steadier on unfamiliar farms
   domain_weight: 1.0       # sugarcane / not-sugarcane loss relative to the disease loss
   unfamiliar_weight: 0.5   # photos without a supported disease are pushed towards "no class stands out"
   class_weighting: inv_sqrt_freq
   seed: 42
-  num_workers: 0       # measured faster than spawned workers on macOS arm64 / 8 GB unified memory
+  num_workers: 2       # 0 on machines with 8 GB of memory
   batch_size: auto         # cuda 64, mps / xpu 32, cpu 16
 
 archs:
@@ -22,6 +23,7 @@ archs:
     lr: 3.0e-4
   convnext:
     lr: 1.0e-4
+    img_size: 256          # small lesions; measured on calibration photos (documentation/IMAGE_PREPROCESSING_OPTIMISATION.md)
   efficientnet:
     lr: 3.0e-4
   dinov2:

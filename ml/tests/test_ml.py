@@ -265,3 +265,18 @@ def test_heatmap_is_aligned_quiet_and_refuses_to_guess():
     middle = np.zeros((8, 8), np.float32)
     middle[3:5, 3:5] = 1
     assert gradcam.edge_share(edge) > 0.9 and gradcam.edge_share(middle) < 0.05
+
+
+def test_a_new_model_must_pass_the_written_rule():
+    from ml.evaluation.replace import judge
+
+    def answers(rust, healthy):
+        n = 100
+        hit = [i < rust for i in range(n)] + [i < healthy for i in range(n)]
+        return pd.DataFrame({"path": range(2 * n), "source": "a", "label": ["rust"] * n + ["healthy"] * n, "scene": range(2 * n), "hit": hit, "answer": "confident"})
+
+    old = answers(50, 90)
+    assert judge(old, answers(80, 90))[0]
+    assert not judge(old, answers(52, 90))[0]  # better, but within chance
+    assert not judge(old, answers(90, 80))[0]  # better on average, but healthy leaves got worse
+    assert not judge(old, old)[0]

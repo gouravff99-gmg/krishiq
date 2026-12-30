@@ -27,7 +27,7 @@ Both outputs share the backbone, so the phone still runs a single model. They ar
 
 Removing the distance gate also removed a 6 MB matrix from the model bundle.
 
-Results: [performance](MODEL_PERFORMANCE_REPORT.md), [calibration](OOD_AND_CALIBRATION_REPORT.md), [benchmark](NEW_MODEL_BENCHMARK_REPORT.md), [scenario tests](REAL_WORLD_IMAGE_TEST_REPORT.md).
+Results: [performance](MODEL_EVALUATION_REPORT.md), [calibration](CALIBRATION_AND_OOD_REPORT.md), [benchmark](MODEL_BENCHMARK_REPORT.md), [scenario tests](REAL_WORLD_IMAGE_TEST_REPORT.md).
 
 ## What changed where
 | Part | Files |

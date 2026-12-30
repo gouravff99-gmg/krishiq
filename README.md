@@ -11,13 +11,21 @@ KRISHIK takes one photo of a sugarcane leaf or plant and returns one of four hon
 
 A sugarcane photo is never refused for looking unusual, and a guess is never presented as a diagnosis. Scope is **sugarcane only**.
 
-> **Current status:** see [`docs/development/PROJECT_STATUS.md`](docs/development/PROJECT_STATUS.md).
+> **Current status:** see [`documentation/V1_RELEASE_CHECKLIST.md`](documentation/V1_RELEASE_CHECKLIST.md).
 > All accuracy figures live in generated reports under `reports/`; this README quotes none, so it
 > cannot go stale or overstate results.
 
 ---
 
-## Architecture
+## KRISHIQ EDGE, the Android app
+`android-app/` holds the main product: camera or photo → trained model → result, entirely on the phone. It has no internet permission.
+[Build and install](documentation/ANDROID_SETUP_GUIDE.md) · [Use](documentation/ANDROID_USER_GUIDE.md) ·
+[Architecture](documentation/SYSTEM_ARCHITECTURE.md) · [Measured accuracy](documentation/MODEL_EVALUATION_REPORT.md) ·
+[Tests](documentation/TEST_REPORT.md) · [Train a model](documentation/TRAINING_GUIDE.md)
+
+The rest of this page describes the web version and the training code.
+
+## Architecture (web)
 React app → FastAPI → `ml.inference.Predictor` (quality gate → one network with a sugarcane head and a disease head → temperature-scaled
 confidence → Grad-CAM). Thresholds are fitted on validation data and photos from another farm and shipped in
 `models/best_model/bundle.json`. Details and a directory map: [`docs/architecture/ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md).
@@ -31,7 +39,7 @@ docs/       architecture, api, dataset, development
 ```
 
 ## Technology
-Python 3.11 · PyTorch 2.5 · torchvision · timm (ConvNeXt-Tiny, EfficientNet-B3, DINOv2 ViT-S/14) ·
+Python 3.11 · PyTorch 2.5 · torchvision · timm (ConvNeXt-Tiny; MobileNetV3-Large and EfficientNet-B0 were compared) ·
 Albumentations · OpenCV · scikit-learn · pytorch-grad-cam · MLflow · (optional) DVC · ONNX / ONNX
 Runtime · FastAPI · Pydantic · Uvicorn · React 19 · TypeScript · Vite 6 · Tailwind CSS 4 · zod · Vitest.
 
@@ -76,7 +84,7 @@ their AgML mirrors on Hugging Face, because Mendeley itself puts downloads behin
 ```
 Individual steps: [`ml/README.md`](ml/README.md). Label decisions: [`dataset/metadata/class_mapping.json`](dataset/metadata/class_mapping.json).
 
-**Evaluation** (`reports/evaluation/model_comparison.md`): accuracy, per-class precision/recall,
+**Evaluation** (`reports/evaluation/final/model_comparison.md`): accuracy, per-class precision/recall,
 macro/weighted F1, confusion matrices, classification report, training curves, calibration (ECE,
 NLL before/after temperature scaling), risk–coverage (AURC), selective accuracy at the deployed
 operating point, what happens to photos without a correct answer, latency and size. Selection uses validation data and the calibration source, never the test sets.
@@ -88,7 +96,7 @@ and `http://localhost:8000/docs`.
 ## ONNX / edge
 `scripts/deployment/export_onnx.py` exports FP32, FP16 and INT8 (dynamic) models and accepts a
 variant only if top-1 agreement with PyTorch ≥ 99 % and no class loses > 0.01 F1. Android notes
-(ONNX Runtime Mobile with NNAPI/XNNPACK; LiteRT alternative) are in `reports/deployment/onnx_report.md`.
+are in [`reports/deployment/edge_report.md`](reports/deployment/edge_report.md); the phone bundle is made by `scripts/deployment/export_edge.py`.
 
 ## Tests
 ```bash
@@ -103,7 +111,7 @@ cd frontend && npm test && npm run lint && npm run build
 | UI says *Model not loaded* | No `models/best_model/bundle.json`; run the training stage. |
 | `download_datasets.py` reports `MANUAL_DOWNLOAD_REQUIRED` | Download the named file from the printed Mendeley page in a browser into the printed folder, re-run verify. |
 | `build_splits` aborts with *Unmapped labels* | A source contains a folder name not in `class_mapping.json`; add an explicit decision. |
-| MPS out of memory | `python -m ml.training.train --arch dinov2 --batch-size 16`. |
+| MPS out of memory | `python -m ml.training.train --arch convnext --batch-size 16`. |
 | Port 5173/8000 busy | Stop the other process or set `KRISHIK_BACKEND_PORT`. |
 
 ## Known limitations

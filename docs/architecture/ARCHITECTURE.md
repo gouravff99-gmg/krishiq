@@ -70,7 +70,7 @@ Driver: `scripts/training/run_pipeline.py`; optional DVC mirror: `dvc.yaml`.
   metrics describe the deployed behaviour.
 * **Abstention is layered.** Quality gate → is it sugarcane → calibrated confidence. The two questions have separate
   heads and losses. A feature-distance gate was removed: it refused every sugarcane photo from a new farm
-  (`documentation/OOD_AND_CALIBRATION_REPORT.md`).
+  (`documentation/CALIBRATION_AND_OOD_REPORT.md`).
 * **Leakage control.** Near-duplicate groups never cross train/val/test; external images that are
   near-duplicates of the training pool are dropped.
 * **Fair benchmark.** Same splits, input size (224), augmentation, schedule, early stopping and

@@ -1,3 +1,5 @@
+> Historical: the state before the Android app, as of 2026-12-10. Current status: [`documentation/V1_RELEASE_CHECKLIST.md`](../../documentation/V1_RELEASE_CHECKLIST.md).
+
 # KRISHIK project status
 
 _Last updated: 2026-12-10 23:45 IST. A phase is "Completed" only after it has been run and verified._

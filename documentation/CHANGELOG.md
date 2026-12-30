@@ -1,5 +1,51 @@
 # Changelog
 
+## Not released – 30 December 2026
+* **The reports now describe the model that is in the app** (bundle `v1.2.0`). They still called it a candidate that is not in the app.
+* Grad-CAM check, scenario tests and list of mistakes repeated with that model. They had only been run on the previous one.
+* Web: the known limits named India only; training photos also come from Bangladesh.
+* `run.py` ignored `KRISHIK_BACKEND_PORT` in `.env`; `npm run dev` did not.
+* Web build tools: a dependency with a known weakness (`minimatch`) updated.
+
+## App 2.1.0 – 30 December 2026
+* The design of 1.2.0 is back, at the owner's request. The toy design of 2.0.0 is kept in `android-app/v2-toy-design-backup.zip`.
+* The newer model (bundle `v1.2.0`) and its image-processing fix stay. The `VIBRATE` permission is gone.
+
+## App 2.0.0 – 29 December 2026
+* New look after Channapatna toys: spinning top, ring stacks, drawn conditions, picture diary, quiz.
+* Ring stacks can be pushed, the top flies into the camera, and the model explanation can be dragged over the photo. Haptics have graded strength on Android 13 and later (new permission `VIBRATE`, granted without asking). See [UI_UX_IMPLEMENTATION.md](UI_UX_IMPLEMENTATION.md).
+* Fixed: turning vibration on in the settings could not be felt.
+
+## Not released – 29 December 2026, evening
+* "AI attention" is now "Model explanation", clearly marked as approximate. New sentence on confidence and accuracy. App and website; **the app has to be rebuilt to show it**.
+* Tests for never-seen farms, simulated screens and real screens; list of hard examples.
+* New training recipe and a candidate model. **The app still uses the old model.** Eight new reports, starting with [REAL_WORLD_ACCURACY_REPORT.md](REAL_WORLD_ACCURACY_REPORT.md).
+* The Assam dataset was rejected: copies, many of them from our training sources.
+
+## App 1.2.0 – 29 December 2026
+The model is unchanged (bundle `v1.1.0`). Saved results from 1.1.0 still open.
+
+### Added
+* Welcome pages, tab bar (rail on wide screens), dark theme, screen transitions, reduced motion, haptics, all with settings that are stored.
+* Home: recent results with pictures, model status, photo tips.
+* Camera: framing corners, focus ring, flash, camera switch, retake.
+* Result: confidence bar with the limit for a reliable result, plant part, top three, explanation of the confidence, original / AI attention switch, full-screen zoom.
+* Disease guide: cause of each disease, with sources.
+* About and privacy page, storage use, confirmation before a result is deleted.
+* `ml/evaluation/gradcam_check.py`: tests whether the heatmap is right and whether it matters.
+* `JourneyTest`: UI tests with the real model. `export_edge.py --text-only`.
+* The remaining V1 documents. Four reports were renamed: `DATASET_REPORT`, `MODEL_BENCHMARK_REPORT`, `MODEL_EVALUATION_REPORT`, `CALIBRATION_AND_OOD_REPORT`.
+
+### Fixed
+* Turning the phone during an analysis lost the result screen.
+* Leaving the photo page during an analysis could show the old result with the next photo.
+* Retaking a photo went back to the home screen instead of the camera.
+* On Android 9 to 11, leaving with Back and reopening loaded a second copy of the model (over 100 MB).
+* The known limits named India only; training photos also come from Bangladesh.
+
+### Changed
+* Release builds without a keystore are signed with the debug key, so they can be installed for testing. They must not be published.
+
 ## V1.1.0 – 29 December 2026
 
 ### Fixed

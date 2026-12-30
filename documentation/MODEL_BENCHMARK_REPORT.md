@@ -39,7 +39,7 @@ It costs about 47 MB more download and six times the computing time of MobileNet
 
 ## Final training
 All three failed on dried leaves in the field. The winner was therefore trained again with 157 field photos of dried leaves added, which raised its external accuracy from
-64.6 % to 82.4 %. See [MODEL_PERFORMANCE_REPORT.md](MODEL_PERFORMANCE_REPORT.md).
+64.6 % to 82.4 %. See [MODEL_EVALUATION_REPORT.md](MODEL_EVALUATION_REPORT.md).
 
 ## Android
 | Measured on the Android 17 emulator (x86_64) | |

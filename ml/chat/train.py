@@ -2,7 +2,7 @@
 
     python -m ml.chat.train
 
-Reads phrases.yaml and knowledge.yaml, writes android-app/app/src/main/assets/chat/{answers.json, model.bin, model.json},
+Reads phrases.yaml and knowledge.yaml, writes {answers.json, model.bin, model.json} for the app and the website,
 the Kotlin test fixture and reports/evaluation/chat.md. Test questions never enter training.
 """
 from __future__ import annotations
@@ -18,6 +18,7 @@ from ml.chat.engine import DIM, features, normalise, softmax
 from ml.paths import REPORTS, ROOT
 
 HERE, ASSETS = ROOT / "ml/chat", ROOT / "android-app/app/src/main/assets/chat"
+WEB = ROOT / "frontend/public/chat"  # the website uses the same files
 MIN_ASK, MIN_TOPIC, SURE_TOPIC = 0.35, 0.40, 0.90  # below: "I did not understand" / no disease named
 ABOUT_DISEASE = ("what", "cause", "act", "dose")
 
@@ -113,12 +114,15 @@ def main() -> None:
         labels, w, b = fit(x, [r[col] for r in rows])
         q, s = quantise(w)
         model[head] = {"labels": labels, "w": q, "scale": s, "bias": b}
-    ASSETS.mkdir(parents=True, exist_ok=True)
-    (ASSETS / "model.bin").write_bytes(model["topic"]["w"].tobytes() + model["ask"]["w"].tobytes())
+    files = {"model.bin": model["topic"]["w"].tobytes() + model["ask"]["w"].tobytes()}
     meta = {"dim": DIM, "min_ask": MIN_ASK, "min_topic": MIN_TOPIC, "sure_topic": SURE_TOPIC, "about_disease": ABOUT_DISEASE, "other_crops": sorted(CROPS), "sugarcane": sorted(CANE),
             **{h: {"labels": model[h]["labels"], "scale": model[h]["scale"], "bias": [round(float(v), 6) for v in model[h]["bias"]]} for h in ("topic", "ask")}}
-    (ASSETS / "model.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8", newline="\n")
-    (ASSETS / "answers.json").write_text(json.dumps(answers_json(), ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    files["model.json"] = json.dumps(meta, ensure_ascii=False).encode()
+    files["answers.json"] = json.dumps(answers_json(), ensure_ascii=False, indent=1).encode()
+    for folder in (ASSETS, WEB):
+        folder.mkdir(parents=True, exist_ok=True)
+        for name, data in files.items():
+            (folder / name).write_bytes(data)
 
     fixture, wrong, lines = [], [], []
     for lang, s, topic, want in test:

@@ -1,0 +1,542 @@
+{
+ "phrases": {
+  "confirm": {
+   "en": "Before any chemical treatment, confirm with your Krishi Vigyan Kendra (KVK), sugar factory cane officer or agriculture department.",
+   "kn": "ಯಾವುದೇ ರಾಸಾಯನಿಕ ಬಳಸುವ ಮೊದಲು ನಿಮ್ಮ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ (KVK), ಸಕ್ಕರೆ ಕಾರ್ಖಾನೆಯ ಕಬ್ಬು ಅಧಿಕಾರಿ ಅಥವಾ ಕೃಷಿ ಇಲಾಖೆಯಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+   "hi": "कोई भी रसायन डालने से पहले अपने कृषि विज्ञान केंद्र (KVK), चीनी मिल के गन्ना अधिकारी या कृषि विभाग से पुष्टि करें।"
+  },
+  "no_cause": {
+   "en": "A healthy leaf has no disease, so there is no cause to name.",
+   "kn": "ಆರೋಗ್ಯಕರ ಎಲೆಯಲ್ಲಿ ರೋಗ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಕಾರಣವೂ ಇಲ್ಲ.",
+   "hi": "स्वस्थ पत्ती में रोग नहीं होता, इसलिए कोई कारण भी नहीं है।"
+  },
+  "about_scan": {
+   "en": "About your last photo:",
+   "kn": "ನಿಮ್ಮ ಕೊನೆಯ ಫೋಟೋ ಬಗ್ಗೆ:",
+   "hi": "आपकी पिछली फोटो के बारे में:"
+  },
+  "scan_reliable": {
+   "en": "The result was {name}, with {percent}% confidence. It can still be wrong.",
+   "kn": "ಫಲಿತಾಂಶ: {name}, {percent}% ಖಚಿತತೆ. ಇದು ತಪ್ಪಾಗಿರಲೂಬಹುದು.",
+   "hi": "नतीजा: {name}, {percent}% भरोसे के साथ। यह गलत भी हो सकता है।"
+  },
+  "scan_uncertain": {
+   "en": "The result was not certain. The most likely condition was {name}, not confirmed. Photograph another affected leaf closer up, in daylight.",
+   "kn": "ಫಲಿತಾಂಶ ಖಚಿತವಾಗಿಲ್ಲ. ಹೆಚ್ಚು ಸಾಧ್ಯತೆ {name}, ಆದರೆ ದೃಢಪಟ್ಟಿಲ್ಲ. ರೋಗ ಇರುವ ಇನ್ನೊಂದು ಎಲೆಯ ಫೋಟೋವನ್ನು ಹಗಲು ಬೆಳಕಿನಲ್ಲಿ ಹತ್ತಿರದಿಂದ ತೆಗೆಯಿರಿ.",
+   "hi": "नतीजा पक्का नहीं था। सबसे ज़्यादा संभावना {name} की है, पर पुष्टि नहीं हुई। दिन की रोशनी में किसी दूसरी रोगी पत्ती की पास से फोटो लें।"
+  },
+  "scan_other": {
+   "en": "The photo could not be used, or it was not recognised as sugarcane. Fill the picture with one leaf, in daylight and in focus.",
+   "kn": "ಆ ಫೋಟೋವನ್ನು ಬಳಸಲಾಗಲಿಲ್ಲ ಅಥವಾ ಅದು ಕಬ್ಬು ಎಂದು ಗುರುತಿಸಲಾಗಲಿಲ್ಲ. ಹಗಲು ಬೆಳಕಿನಲ್ಲಿ, ಸ್ಪಷ್ಟವಾಗಿ, ಒಂದು ಎಲೆ ಫೋಟೋ ತುಂಬುವಂತೆ ತೆಗೆಯಿರಿ.",
+   "hi": "वह फोटो काम नहीं आई या उसमें गन्ना नहीं पहचाना गया। दिन की रोशनी में, साफ फोकस के साथ, एक पत्ती से पूरी फोटो भरें।"
+  },
+  "no_scan": {
+   "en": "There is no saved result yet. Photograph a leaf first, then ask me about it.",
+   "kn": "ಇನ್ನೂ ಯಾವುದೇ ಫಲಿತಾಂಶ ಉಳಿಸಿಲ್ಲ. ಮೊದಲು ಎಲೆಯ ಫೋಟೋ ತೆಗೆಯಿರಿ, ನಂತರ ನನ್ನನ್ನು ಕೇಳಿ.",
+   "hi": "अभी कोई नतीजा सहेजा नहीं गया है। पहले पत्ती की फोटो लें, फिर मुझसे पूछें।"
+  },
+  "which": {
+   "en": "Which disease do you mean? Choose one or type its name.",
+   "kn": "ಯಾವ ರೋಗದ ಬಗ್ಗೆ ಕೇಳುತ್ತಿದ್ದೀರಿ? ಒಂದನ್ನು ಆರಿಸಿ ಅಥವಾ ಹೆಸರು ಬರೆಯಿರಿ.",
+   "hi": "आप किस रोग के बारे में पूछ रहे हैं? एक चुनें या उसका नाम लिखें।"
+  },
+  "unsure": {
+   "en": "I did not understand that. I can explain sugarcane leaf diseases, their causes and what to do, and your last photo result.",
+   "kn": "ನನಗೆ ಅರ್ಥವಾಗಲಿಲ್ಲ. ಕಬ್ಬಿನ ಎಲೆ ರೋಗಗಳು, ಅವುಗಳ ಕಾರಣ, ಏನು ಮಾಡಬೇಕು ಮತ್ತು ನಿಮ್ಮ ಕೊನೆಯ ಫೋಟೋ ಫಲಿತಾಂಶದ ಬಗ್ಗೆ ನಾನು ಹೇಳಬಲ್ಲೆ.",
+   "hi": "मैं समझ नहीं पाया। मैं गन्ने की पत्तियों के रोग, उनके कारण, क्या करें और आपकी पिछली फोटो के नतीजे के बारे में बता सकता हूं।"
+  },
+  "welcome": {
+   "en": "Hello! Ask me about sugarcane leaf diseases, what to do, or your last photo. Write or use the microphone. My answers can be wrong; ask an expert before you act.",
+   "kn": "ನಮಸ್ಕಾರ! ಕಬ್ಬಿನ ಎಲೆ ರೋಗಗಳು, ಏನು ಮಾಡಬೇಕು ಅಥವಾ ನಿಮ್ಮ ಕೊನೆಯ ಫೋಟೋ ಬಗ್ಗೆ ಕೇಳಿ. ಬರೆಯಿರಿ ಅಥವಾ ಮೈಕ್ ಬಳಸಿ. ನನ್ನ ಉತ್ತರ ತಪ್ಪಾಗಿರಬಹುದು; ಕ್ರಮ ಕೈಗೊಳ್ಳುವ ಮೊದಲು ತಜ್ಞರನ್ನು ಕೇಳಿ.",
+   "hi": "नमस्ते! गन्ने की पत्तियों के रोग, क्या करें या अपनी पिछली फोटो के बारे में पूछें। लिखें या माइक इस्तेमाल करें। मेरा जवाब गलत हो सकता है; कदम उठाने से पहले विशेषज्ञ से पूछें।"
+  },
+  "try_1": {
+   "en": "What is red rot?",
+   "kn": "ಕೆಂಪು ಕೊಳೆ ರೋಗ ಎಂದರೇನು?",
+   "hi": "लाल सड़न रोग क्या है?"
+  },
+  "try_2": {
+   "en": "How do I control rust?",
+   "kn": "ತುಕ್ಕು ರೋಗ ನಿಯಂತ್ರಣ ಹೇಗೆ?",
+   "hi": "रतुआ रोग का नियंत्रण कैसे करें?"
+  },
+  "try_3": {
+   "en": "Explain my last photo",
+   "kn": "ನನ್ನ ಕೊನೆಯ ಫೋಟೋ ಫಲಿತಾಂಶ ಹೇಳಿ",
+   "hi": "मेरी पिछली फोटो का नतीजा बताओ"
+  },
+  "hint": {
+   "en": "Your question",
+   "kn": "ನಿಮ್ಮ ಪ್ರಶ್ನೆ",
+   "hi": "आपका सवाल"
+  },
+  "listening": {
+   "en": "Listening…",
+   "kn": "ಕೇಳುತ್ತಿದ್ದೇನೆ…",
+   "hi": "सुन रहा हूं…"
+  },
+  "voice_missing": {
+   "en": "This phone has no offline speech recognition for this language. Add the language under the phone's speech settings, or use the microphone on your keyboard.",
+   "kn": "ಈ ಫೋನ್‌ನಲ್ಲಿ ಈ ಭಾಷೆಗೆ ಆಫ್‌ಲೈನ್ ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಇಲ್ಲ. ಫೋನ್‌ನ ಧ್ವನಿ ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ ಭಾಷೆಯನ್ನು ಸೇರಿಸಿ ಅಥವಾ ಕೀಬೋರ್ಡ್‌ನ ಮೈಕ್ ಬಳಸಿ.",
+   "hi": "इस फोन में इस भाषा की ऑफलाइन आवाज़ पहचान नहीं है। फोन की आवाज़ सेटिंग में भाषा जोड़ें या कीबोर्ड का माइक इस्तेमाल करें।"
+  },
+  "web_voice_note": {
+   "en": "Speak now. Your browser may send the recording to its maker to recognise it.",
+   "kn": "ಈಗ ಮಾತನಾಡಿ. ಧ್ವನಿ ಗುರುತಿಸಲು ನಿಮ್ಮ ಬ್ರೌಸರ್ ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ಅದರ ಕಂಪನಿಗೆ ಕಳುಹಿಸಬಹುದು.",
+   "hi": "अब बोलें। आवाज़ पहचानने के लिए आपका ब्राउज़र रिकॉर्डिंग अपनी कंपनी को भेज सकता है।"
+  },
+  "web_voice_missing": {
+   "en": "Voice does not work in this browser. Brave and Firefox block it: open this page in Chrome or Edge, or type your question.",
+   "kn": "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ. Brave ಮತ್ತು Firefox ಇದನ್ನು ತಡೆಯುತ್ತವೆ: ಈ ಪುಟವನ್ನು Chrome ಅಥವಾ Edge ನಲ್ಲಿ ತೆರೆಯಿರಿ, ಅಥವಾ ಪ್ರಶ್ನೆ ಬರೆಯಿರಿ.",
+   "hi": "इस ब्राउज़र में आवाज़ काम नहीं करती। Brave और Firefox इसे रोकते हैं: यह पेज Chrome या Edge में खोलें, या सवाल लिखें।"
+  },
+  "web_voice_permission": {
+   "en": "Allow the microphone for this page in the browser, then try again.",
+   "kn": "ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಈ ಪುಟಕ್ಕೆ ಮೈಕ್ ಅನುಮತಿ ನೀಡಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+   "hi": "ब्राउज़र में इस पेज के लिए माइक की अनुमति दें, फिर दोबारा कोशिश करें।"
+  },
+  "web_offline": {
+   "en": "This chat runs in your browser. On this website, photos go to the KRISHIQ server for the analysis and are not stored. The Android app does everything on the phone, without internet.",
+   "kn": "ಈ ಚಾಟ್ ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ. ಈ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಫೋಟೋಗಳು ಪರೀಕ್ಷೆಗಾಗಿ KRISHIQ ಸರ್ವರ್‌ಗೆ ಹೋಗುತ್ತವೆ, ಅಲ್ಲಿ ಉಳಿಸುವುದಿಲ್ಲ. ಆಂಡ್ರಾಯ್ಡ್ ಆಪ್ ಎಲ್ಲವನ್ನೂ ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಫೋನ್‌ನಲ್ಲೇ ಮಾಡುತ್ತದೆ.",
+   "hi": "यह चैट आपके ब्राउज़र में ही चलती है। इस वेबसाइट पर फोटो जांच के लिए KRISHIQ सर्वर पर जाती है और वहां सहेजी नहीं जाती। एंड्रॉइड ऐप सब कुछ बिना इंटरनेट फोन पर ही करता है।"
+  },
+  "voice_not_heard": {
+   "en": "I did not hear anything. Tap the microphone and speak again.",
+   "kn": "ಏನೂ ಕೇಳಿಸಲಿಲ್ಲ. ಮೈಕ್ ಒತ್ತಿ ಮತ್ತೆ ಮಾತನಾಡಿ.",
+   "hi": "कुछ सुनाई नहीं दिया। माइक दबाकर फिर बोलें।"
+  },
+  "voice_failed": {
+   "en": "Voice input did not work. Type your question instead.",
+   "kn": "ಧ್ವನಿ ಕೆಲಸ ಮಾಡಲಿಲ್ಲ. ಪ್ರಶ್ನೆಯನ್ನು ಬರೆಯಿರಿ.",
+   "hi": "आवाज़ से काम नहीं हुआ। सवाल लिखकर पूछें।"
+  },
+  "voice_permission": {
+   "en": "Allow the microphone in the phone settings to ask by voice.",
+   "kn": "ಧ್ವನಿಯಿಂದ ಕೇಳಲು ಫೋನ್ ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ ಮೈಕ್ ಅನುಮತಿಸಿ.",
+   "hi": "आवाज़ से पूछने के लिए फोन की सेटिंग में माइक की अनुमति दें।"
+  }
+ },
+ "answers": {
+  "hello": {
+   "en": "Hello! Ask me about sugarcane leaf diseases or about your last photo.",
+   "kn": "ನಮಸ್ಕಾರ! ಕಬ್ಬಿನ ಎಲೆ ರೋಗಗಳ ಬಗ್ಗೆ ಅಥವಾ ನಿಮ್ಮ ಕೊನೆಯ ಫೋಟೋ ಬಗ್ಗೆ ಕೇಳಿ.",
+   "hi": "नमस्ते! गन्ने की पत्तियों के रोग या अपनी पिछली फोटो के बारे में पूछें।"
+  },
+  "thanks": {
+   "en": "You are welcome. Keep watching your field every week.",
+   "kn": "ಧನ್ಯವಾದ. ಪ್ರತಿ ವಾರ ನಿಮ್ಮ ಹೊಲವನ್ನು ಗಮನಿಸುತ್ತಿರಿ.",
+   "hi": "धन्यवाद। हर हफ्ते अपने खेत को देखते रहें।"
+  },
+  "help": {
+   "en": "I can tell you what 12 sugarcane leaf conditions look like, what causes them and what to do next. I can also explain your last photo result and how to take a good photo. I work without internet.",
+   "kn": "12 ಬಗೆಯ ಕಬ್ಬಿನ ಎಲೆ ಸ್ಥಿತಿಗಳ ಲಕ್ಷಣ, ಕಾರಣ ಮತ್ತು ಮುಂದೆ ಏನು ಮಾಡಬೇಕು ಎಂದು ಹೇಳಬಲ್ಲೆ. ನಿಮ್ಮ ಕೊನೆಯ ಫೋಟೋ ಫಲಿತಾಂಶ ಮತ್ತು ಒಳ್ಳೆಯ ಫೋಟೋ ತೆಗೆಯುವ ವಿಧಾನವನ್ನೂ ವಿವರಿಸಬಲ್ಲೆ. ನಾನು ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಕೆಲಸ ಮಾಡುತ್ತೇನೆ.",
+   "hi": "मैं गन्ने की पत्ती की 12 स्थितियों के लक्षण, कारण और आगे क्या करें, यह बता सकता हूं। आपकी पिछली फोटो का नतीजा और अच्छी फोटो लेने का तरीका भी समझा सकता हूं। मैं बिना इंटरनेट के काम करता हूं।"
+  },
+  "photo": {
+   "en": "Fill the picture with one affected leaf, in daylight and in focus. Avoid glare and deep shadow. For smut, photograph the shoot tip; for grassy shoot, the whole clump. Any photo size works: the app resizes it itself.",
+   "kn": "ರೋಗ ಇರುವ ಒಂದು ಎಲೆ ಫೋಟೋ ತುಂಬುವಂತೆ, ಹಗಲು ಬೆಳಕಿನಲ್ಲಿ, ಸ್ಪಷ್ಟವಾಗಿ ತೆಗೆಯಿರಿ. ಹೊಳಪು ಮತ್ತು ಗಾಢ ನೆರಳು ಬೇಡ. ಕಾಡಿಗೆ ರೋಗಕ್ಕೆ ಕಬ್ಬಿನ ತುದಿ, ಹುಲ್ಲಿನ ಮೊಳಕೆ ರೋಗಕ್ಕೆ ಇಡೀ ಗುಂಪಿನ ಫೋಟೋ ತೆಗೆಯಿರಿ. ಫೋಟೋ ಯಾವ ಅಳತೆಯದಾದರೂ ಆಪ್ ಸರಿಹೊಂದಿಸುತ್ತದೆ.",
+   "hi": "एक रोगी पत्ती से पूरी फोटो भरें, दिन की रोशनी में और साफ फोकस के साथ। चमक और गहरी छाया से बचें। कंडुआ के लिए गन्ने का सिरा, घासी प्ररोह के लिए पूरा झुंड दिखाएं। फोटो किसी भी आकार की हो, ऐप उसे खुद ठीक कर लेता है।"
+  },
+  "trust": {
+   "en": "I can be wrong. In tests on photos from other farms, clear red rot was found well, but leaves with several diseases at once and mosaic were often missed. Treat a result as a second opinion and ask an expert before acting.",
+   "kn": "ನನ್ನ ಉತ್ತರ ತಪ್ಪಾಗಿರಬಹುದು. ಬೇರೆ ಹೊಲಗಳ ಫೋಟೋಗಳ ಪರೀಕ್ಷೆಯಲ್ಲಿ ಸ್ಪಷ್ಟವಾದ ಕೆಂಪು ಕೊಳೆ ರೋಗ ಚೆನ್ನಾಗಿ ಪತ್ತೆಯಾಯಿತು, ಆದರೆ ಒಂದೇ ಎಲೆಯಲ್ಲಿ ಹಲವು ರೋಗಗಳು ಮತ್ತು ಮೊಸಾಯಿಕ್ ಹಲವು ಬಾರಿ ತಪ್ಪಿದವು. ಫಲಿತಾಂಶವನ್ನು ಎರಡನೇ ಅಭಿಪ್ರಾಯ ಎಂದು ತಿಳಿದು, ಕ್ರಮ ಕೈಗೊಳ್ಳುವ ಮೊದಲು ತಜ್ಞರನ್ನು ಕೇಳಿ.",
+   "hi": "मेरा जवाब गलत हो सकता है। दूसरे खेतों की फोटो पर जांच में साफ लाल सड़न अच्छी तरह पहचानी गई, लेकिन एक साथ कई रोग वाली पत्तियां और मोज़ेक अक्सर छूट गए। नतीजे को दूसरी राय मानें और कदम उठाने से पहले विशेषज्ञ से पूछें।"
+  },
+  "offline": {
+   "en": "Everything happens on this phone, without internet. Your photos and questions are not sent anywhere.",
+   "kn": "ಎಲ್ಲವೂ ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಈ ಫೋನ್‌ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ. ನಿಮ್ಮ ಫೋಟೋ ಮತ್ತು ಪ್ರಶ್ನೆಗಳನ್ನು ಎಲ್ಲಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.",
+   "hi": "सब कुछ बिना इंटरनेट इसी फोन पर होता है। आपकी फोटो और सवाल कहीं नहीं भेजे जाते।"
+  },
+  "dose": {
+   "en": "I do not name medicines or doses: a wrong one can harm you and the crop. Ask your KVK, or call the free Kisan Call Centre, 1800-180-1551.",
+   "kn": "ನಾನು ಔಷಧಿ ಅಥವಾ ಪ್ರಮಾಣ ಹೇಳುವುದಿಲ್ಲ: ತಪ್ಪಾದರೆ ನಿಮಗೂ ಬೆಳೆಗೂ ಹಾನಿ. ನಿಮ್ಮ KVK ಕೇಳಿ ಅಥವಾ ಉಚಿತ ಕಿಸಾನ್ ಕಾಲ್ ಸೆಂಟರ್ 1800-180-1551 ಗೆ ಕರೆ ಮಾಡಿ.",
+   "hi": "मैं दवा या मात्रा नहीं बताता: गलत दवा से आपको और फसल को नुकसान हो सकता है। अपने KVK से पूछें या मुफ्त किसान कॉल सेंटर 1800-180-1551 पर फोन करें।"
+  },
+  "insects": {
+   "en": "I recognise leaf diseases, not insects. For borers, white grubs, termites or woolly aphids, ask your KVK or call the free Kisan Call Centre, 1800-180-1551.",
+   "kn": "ನಾನು ಎಲೆ ರೋಗಗಳನ್ನು ಗುರುತಿಸುತ್ತೇನೆ, ಕೀಟಗಳನ್ನಲ್ಲ. ಕೊರಕ ಹುಳು, ಗೊಣ್ಣೆ ಹುಳು, ಗೆದ್ದಲು ಅಥವಾ ಬಿಳಿ ಉಣ್ಣೆ ಹೇನುಗಳ ಬಗ್ಗೆ ನಿಮ್ಮ KVK ಕೇಳಿ ಅಥವಾ ಉಚಿತ ಕಿಸಾನ್ ಕಾಲ್ ಸೆಂಟರ್ 1800-180-1551 ಗೆ ಕರೆ ಮಾಡಿ.",
+   "hi": "मैं पत्ती के रोग पहचानता हूं, कीड़े नहीं। छेदक, सफेद गिडार, दीमक या ऊनी माहू के लिए अपने KVK से पूछें या मुफ्त किसान कॉल सेंटर 1800-180-1551 पर फोन करें।"
+  },
+  "farming": {
+   "en": "I only know sugarcane leaf diseases. For varieties, fertiliser, irrigation, weeds, prices or schemes, ask your KVK or call the free Kisan Call Centre, 1800-180-1551.",
+   "kn": "ನನಗೆ ಕಬ್ಬಿನ ಎಲೆ ರೋಗಗಳು ಮಾತ್ರ ಗೊತ್ತು. ತಳಿ, ಗೊಬ್ಬರ, ನೀರಾವರಿ, ಕಳೆ, ಬೆಲೆ ಅಥವಾ ಯೋಜನೆಗಳ ಬಗ್ಗೆ ನಿಮ್ಮ KVK ಕೇಳಿ ಅಥವಾ ಉಚಿತ ಕಿಸಾನ್ ಕಾಲ್ ಸೆಂಟರ್ 1800-180-1551 ಗೆ ಕರೆ ಮಾಡಿ.",
+   "hi": "मुझे सिर्फ गन्ने की पत्ती के रोग पता हैं। किस्म, खाद, सिंचाई, खरपतवार, भाव या योजनाओं के लिए अपने KVK से पूछें या मुफ्त किसान कॉल सेंटर 1800-180-1551 पर फोन करें।"
+  },
+  "other": {
+   "en": "I can only help with sugarcane leaf diseases and this app.",
+   "kn": "ನಾನು ಕಬ್ಬಿನ ಎಲೆ ರೋಗಗಳು ಮತ್ತು ಈ ಆಪ್ ಬಗ್ಗೆ ಮಾತ್ರ ಸಹಾಯ ಮಾಡಬಲ್ಲೆ.",
+   "hi": "मैं सिर्फ गन्ने की पत्तियों के रोग और इस ऐप के बारे में मदद कर सकता हूं।"
+  }
+ },
+ "diseases": {
+  "healthy": {
+   "en": {
+    "name": "Healthy leaf",
+    "what": "No disease pattern from the supported list was detected on this leaf.",
+    "cause": "",
+    "act": [
+     "Keep monitoring the field weekly, especially after rain or humid spells.",
+     "Photograph several leaves from different plants; one healthy leaf does not clear a whole field."
+    ]
+   },
+   "kn": {
+    "name": "ಆರೋಗ್ಯಕರ ಎಲೆ",
+    "what": "ಈ ಎಲೆಯಲ್ಲಿ KRISHIQ ಗುರುತಿಸುವ ಯಾವುದೇ ರೋಗದ ಲಕ್ಷಣ ಕಂಡುಬಂದಿಲ್ಲ.",
+    "cause": "",
+    "act": [
+     "ಪ್ರತಿ ವಾರ ಹೊಲವನ್ನು ಗಮನಿಸಿ, ವಿಶೇಷವಾಗಿ ಮಳೆ ಅಥವಾ ತೇವದ ವಾತಾವರಣದ ನಂತರ.",
+     "ಬೇರೆ ಬೇರೆ ಗಿಡಗಳ ಹಲವು ಎಲೆಗಳ ಫೋಟೋ ತೆಗೆಯಿರಿ; ಒಂದು ಎಲೆ ಆರೋಗ್ಯವಾಗಿದ್ದರೆ ಇಡೀ ಹೊಲ ಆರೋಗ್ಯವಾಗಿದೆ ಎಂದಲ್ಲ."
+    ]
+   },
+   "hi": {
+    "name": "स्वस्थ पत्ती",
+    "what": "इस पत्ती पर ऐसी किसी बीमारी के लक्षण नहीं मिले जिन्हें KRISHIQ पहचानता है।",
+    "cause": "",
+    "act": [
+     "हर हफ्ते खेत देखते रहें, खासकर बारिश या नमी वाले मौसम के बाद।",
+     "अलग-अलग पौधों की कई पत्तियों की फोटो लें; एक पत्ती स्वस्थ होने से पूरा खेत स्वस्थ नहीं माना जा सकता।"
+    ]
+   }
+  },
+  "dried_leaf": {
+   "en": {
+    "name": "Dried / senescent leaf",
+    "what": "The leaf appears dried. Lower leaves dry naturally as cane matures; drying can also follow water stress or late-stage disease.",
+    "cause": "An old leaf, water stress or a late stage of a disease can be the cause.",
+    "act": [
+     "Check whether drying is limited to old lower leaves (often normal) or affects young upper leaves (investigate).",
+     "Check irrigation and soil moisture.",
+     "If young leaves are drying, photograph a younger leaf showing early symptoms and analyse again."
+    ]
+   },
+   "kn": {
+    "name": "ಒಣಗಿದ ಎಲೆ",
+    "what": "ಎಲೆ ಒಣಗಿದಂತೆ ಕಾಣುತ್ತದೆ. ಕಬ್ಬು ಬಲಿಯುವಾಗ ಕೆಳಗಿನ ಎಲೆಗಳು ಸಹಜವಾಗಿ ಒಣಗುತ್ತವೆ. ನೀರಿನ ಕೊರತೆ ಅಥವಾ ರೋಗದ ಕೊನೆಯ ಹಂತದಿಂದಲೂ ಒಣಗಬಹುದು.",
+    "cause": "ವಯಸ್ಸಾದ ಎಲೆ, ನೀರಿನ ಕೊರತೆ ಅಥವಾ ರೋಗದ ಕೊನೆಯ ಹಂತ ಕಾರಣವಾಗಿರಬಹುದು.",
+    "act": [
+     "ಕೆಳಗಿನ ಹಳೆಯ ಎಲೆಗಳು ಮಾತ್ರ ಒಣಗಿವೆಯೇ (ಸಾಮಾನ್ಯವಾಗಿ ಸಹಜ) ಅಥವಾ ಮೇಲಿನ ಎಳೆಯ ಎಲೆಗಳೂ ಒಣಗುತ್ತಿವೆಯೇ (ಪರೀಕ್ಷಿಸಿ) ಎಂದು ನೋಡಿ.",
+     "ನೀರಾವರಿ ಮತ್ತು ಮಣ್ಣಿನ ತೇವಾಂಶ ಪರೀಕ್ಷಿಸಿ.",
+     "ಎಳೆಯ ಎಲೆಗಳು ಒಣಗುತ್ತಿದ್ದರೆ, ಆರಂಭದ ಲಕ್ಷಣ ಇರುವ ಎಳೆಯ ಎಲೆಯ ಫೋಟೋ ತೆಗೆದು ಮತ್ತೆ ಪರೀಕ್ಷಿಸಿ."
+    ]
+   },
+   "hi": {
+    "name": "सूखी पत्ती",
+    "what": "पत्ती सूखी हुई दिखती है। गन्ना पकने पर नीचे की पत्तियां अपने आप सूखती हैं। पानी की कमी या बीमारी की आखिरी अवस्था से भी पत्ती सूख सकती है।",
+    "cause": "पत्ती का पुराना होना, पानी की कमी या बीमारी की आखिरी अवस्था कारण हो सकती है।",
+    "act": [
+     "देखें कि सिर्फ नीचे की पुरानी पत्तियां सूख रही हैं (अक्सर सामान्य) या ऊपर की नई पत्तियां भी (जांच करें)।",
+     "सिंचाई और मिट्टी की नमी जांचें।",
+     "नई पत्तियां सूख रही हों तो शुरुआती लक्षण वाली नई पत्ती की फोटो लेकर फिर जांचें।"
+    ]
+   }
+  },
+  "mosaic": {
+   "en": {
+    "name": "Mosaic (viral)",
+    "what": "Mottled pattern of light and dark green patches on the leaf blade, typical of sugarcane mosaic viruses spread by aphids and infected setts.",
+    "cause": "Viruses, mainly Sugarcane mosaic virus, Sorghum mosaic virus and Sugarcane streak mosaic virus.",
+    "act": [
+     "Prefer resistant varieties; they are the most effective control.",
+     "Use healthy, certified seed cane; do not take setts from affected clumps.",
+     "Rogue out clearly infected clumps early.",
+     "Control weed hosts and monitor aphid populations."
+    ]
+   },
+   "kn": {
+    "name": "ಮೊಸಾಯಿಕ್ ರೋಗ (ನಂಜು ರೋಗ)",
+    "what": "ಎಲೆಯ ಮೇಲೆ ತಿಳಿ ಹಸಿರು ಮತ್ತು ಕಡು ಹಸಿರು ಬಣ್ಣದ ಮಚ್ಚೆಗಳು ಬೆರೆತು ಕಾಣುತ್ತವೆ. ಇದು ವೈರಸ್ ರೋಗ; ಗಿಡಹೇನು ಮತ್ತು ಸೋಂಕಿತ ಬಿತ್ತನೆ ತುಂಡುಗಳಿಂದ ಹರಡುತ್ತದೆ.",
+    "cause": "ವೈರಸ್‌ಗಳು, ಮುಖ್ಯವಾಗಿ ಕಬ್ಬಿನ ಮೊಸಾಯಿಕ್ ವೈರಸ್, ಜೋಳದ ಮೊಸಾಯಿಕ್ ವೈರಸ್ ಮತ್ತು ಕಬ್ಬಿನ ಸ್ಟ್ರೀಕ್ ಮೊಸಾಯಿಕ್ ವೈರಸ್.",
+    "act": [
+     "ರೋಗ ನಿರೋಧಕ ತಳಿಗಳನ್ನು ಆರಿಸಿ; ಇದೇ ಅತ್ಯಂತ ಪರಿಣಾಮಕಾರಿ ಮಾರ್ಗ.",
+     "ಆರೋಗ್ಯಕರ, ಪ್ರಮಾಣೀಕೃತ ಬಿತ್ತನೆ ಕಬ್ಬು ಬಳಸಿ; ರೋಗ ಬಂದ ಗುಂಪಿನಿಂದ ತುಂಡು ತೆಗೆಯಬೇಡಿ.",
+     "ಸ್ಪಷ್ಟವಾಗಿ ರೋಗ ಬಂದ ಗಿಡಗಳನ್ನು ಬೇಗ ಕಿತ್ತು ತೆಗೆಯಿರಿ.",
+     "ಕಳೆಗಳನ್ನು ನಿಯಂತ್ರಿಸಿ ಮತ್ತು ಗಿಡಹೇನುಗಳನ್ನು ಗಮನಿಸಿ."
+    ]
+   },
+   "hi": {
+    "name": "मोज़ेक रोग",
+    "what": "पत्ती पर हल्के और गहरे हरे रंग के मिले-जुले धब्बे दिखते हैं। यह वायरस रोग है, जो माहू (एफिड) और संक्रमित बीज टुकड़ों से फैलता है।",
+    "cause": "वायरस, मुख्य रूप से गन्ना मोज़ेक वायरस, ज्वार मोज़ेक वायरस और गन्ना स्ट्रीक मोज़ेक वायरस।",
+    "act": [
+     "रोग प्रतिरोधी किस्में चुनें; यही सबसे असरदार उपाय है।",
+     "स्वस्थ, प्रमाणित बीज गन्ना लगाएं; रोगी झुंड से बीज टुकड़े न लें।",
+     "साफ दिखने वाले रोगी पौधे जल्दी उखाड़ दें।",
+     "खरपतवार हटाएं और माहू पर नज़र रखें।"
+    ]
+   }
+  },
+  "yellow_leaf": {
+   "en": {
+    "name": "Yellow leaf disease",
+    "what": "Yellowing that starts along the midrib on the underside of older leaves, associated with sugarcane yellow leaf virus spread by aphids.",
+    "cause": "Sugarcane yellow leaf virus.",
+    "act": [
+     "Use virus-free / tissue-culture seed material where available.",
+     "Avoid ratooning heavily affected fields.",
+     "Nutrient deficiency and water stress also cause yellowing - check those first."
+    ]
+   },
+   "kn": {
+    "name": "ಹಳದಿ ಎಲೆ ರೋಗ",
+    "what": "ಹಳೆಯ ಎಲೆಗಳ ಕೆಳಭಾಗದಲ್ಲಿ ನಡುನರದ ಉದ್ದಕ್ಕೂ ಹಳದಿ ಬಣ್ಣ ಶುರುವಾಗುತ್ತದೆ. ಇದು ಗಿಡಹೇನುಗಳಿಂದ ಹರಡುವ ಕಬ್ಬಿನ ಹಳದಿ ಎಲೆ ವೈರಸ್‌ಗೆ ಸಂಬಂಧಿಸಿದೆ.",
+    "cause": "ಕಬ್ಬಿನ ಹಳದಿ ಎಲೆ ವೈರಸ್ (Sugarcane yellow leaf virus).",
+    "act": [
+     "ಸಿಕ್ಕರೆ ವೈರಸ್ ಮುಕ್ತ ಅಥವಾ ಅಂಗಾಂಶ ಕೃಷಿಯ ಸಸಿಗಳನ್ನು ಬಳಸಿ.",
+     "ಹೆಚ್ಚು ರೋಗ ಬಂದ ಹೊಲದಲ್ಲಿ ಕೂಳೆ ಬೆಳೆ ಬೇಡ.",
+     "ಪೋಷಕಾಂಶದ ಕೊರತೆ ಮತ್ತು ನೀರಿನ ಕೊರತೆಯಿಂದಲೂ ಎಲೆ ಹಳದಿಯಾಗುತ್ತದೆ; ಮೊದಲು ಅದನ್ನು ಪರೀಕ್ಷಿಸಿ."
+    ]
+   },
+   "hi": {
+    "name": "पीली पत्ती रोग",
+    "what": "पुरानी पत्तियों की निचली सतह पर बीच की नस के साथ पीलापन शुरू होता है। यह माहू से फैलने वाले गन्ना पीली पत्ती वायरस से जुड़ा है।",
+    "cause": "गन्ना पीली पत्ती वायरस (Sugarcane yellow leaf virus)।",
+    "act": [
+     "मिल सके तो वायरस मुक्त या टिशू कल्चर पौध लगाएं।",
+     "ज़्यादा रोग वाले खेत में पेड़ी न रखें।",
+     "पोषक तत्वों और पानी की कमी से भी पत्ती पीली होती है; पहले उनकी जांच करें।"
+    ]
+   }
+  },
+  "red_rot": {
+   "en": {
+    "name": "Red rot",
+    "what": "Reddish lesions on the leaf midrib; in the stalk, reddened internal tissue with white cross-bands. Caused by the fungus Colletotrichum falcatum and one of the most damaging sugarcane diseases.",
+    "cause": "The fungus Colletotrichum falcatum.",
+    "act": [
+     "Split a suspect stalk lengthwise: red tissue with white patches and a sour smell strongly supports red rot.",
+     "Remove and destroy affected clumps; do not use them as seed.",
+     "Avoid water-logging and do not move water from affected to healthy fields.",
+     "Prefer red-rot resistant varieties recommended for your area."
+    ]
+   },
+   "kn": {
+    "name": "ಕೆಂಪು ಕೊಳೆ ರೋಗ",
+    "what": "ಎಲೆಯ ನಡುನರದ ಮೇಲೆ ಕೆಂಪು ಗಾಯಗಳು ಕಾಣುತ್ತವೆ; ಕಬ್ಬಿನ ಒಳಗೆ ಕೆಂಪು ಭಾಗ ಮತ್ತು ಅಡ್ಡಲಾಗಿ ಬಿಳಿ ಪಟ್ಟಿಗಳು ಇರುತ್ತವೆ. ಇದು ಕಬ್ಬಿನ ಅತ್ಯಂತ ಹಾನಿಕಾರಕ ರೋಗಗಳಲ್ಲಿ ಒಂದು.",
+    "cause": "Colletotrichum falcatum ಎಂಬ ಶಿಲೀಂಧ್ರ.",
+    "act": [
+     "ಅನುಮಾನ ಇರುವ ಕಬ್ಬನ್ನು ಉದ್ದಕ್ಕೆ ಸೀಳಿ ನೋಡಿ: ಕೆಂಪು ಭಾಗದಲ್ಲಿ ಬಿಳಿ ಮಚ್ಚೆ ಮತ್ತು ಹುಳಿ ವಾಸನೆ ಇದ್ದರೆ ಕೆಂಪು ಕೊಳೆ ರೋಗದ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು.",
+     "ರೋಗ ಬಂದ ಗುಂಪುಗಳನ್ನು ಕಿತ್ತು ನಾಶಮಾಡಿ; ಅವನ್ನು ಬಿತ್ತನೆಗೆ ಬಳಸಬೇಡಿ.",
+     "ಹೊಲದಲ್ಲಿ ನೀರು ನಿಲ್ಲಲು ಬಿಡಬೇಡಿ; ರೋಗ ಇರುವ ಹೊಲದ ನೀರನ್ನು ಆರೋಗ್ಯಕರ ಹೊಲಕ್ಕೆ ಹರಿಸಬೇಡಿ.",
+     "ನಿಮ್ಮ ಪ್ರದೇಶಕ್ಕೆ ಶಿಫಾರಸು ಮಾಡಿದ ಕೆಂಪು ಕೊಳೆ ನಿರೋಧಕ ತಳಿಗಳನ್ನು ಆರಿಸಿ."
+    ]
+   },
+   "hi": {
+    "name": "लाल सड़न रोग",
+    "what": "पत्ती की बीच की नस पर लाल घाव दिखते हैं; गन्ने के अंदर लाल भाग और आड़ी सफेद पट्टियां होती हैं। यह गन्ने की सबसे नुकसानदेह बीमारियों में से एक है।",
+    "cause": "Colletotrichum falcatum नाम का फफूंद।",
+    "act": [
+     "शक वाले गन्ने को लंबाई में चीरकर देखें: लाल भाग में सफेद धब्बे और खट्टी गंध हो तो लाल सड़न की संभावना ज़्यादा है।",
+     "रोगी झुंड उखाड़कर नष्ट करें; उन्हें बीज के लिए न लें।",
+     "खेत में पानी न भरने दें; रोगी खेत का पानी स्वस्थ खेत में न जाने दें।",
+     "अपने इलाके के लिए सुझाई गई लाल सड़न प्रतिरोधी किस्में चुनें।"
+    ]
+   }
+  },
+  "rust": {
+   "en": {
+    "name": "Rust (species not determined)",
+    "what": "Rust-type pustules on the leaf. The training data does not separate brown rust from orange rust, so the species is not stated.",
+    "cause": "Rust fungi of the genus Puccinia. A photo does not show which species it is.",
+    "act": [
+     "Check the leaf underside for powdery pustules.",
+     "Ask an expert to identify the rust species; management depends on it."
+    ]
+   },
+   "kn": {
+    "name": "ತುಕ್ಕು ರೋಗ",
+    "what": "ಎಲೆಯ ಮೇಲೆ ತುಕ್ಕಿನಂತಹ ಸಣ್ಣ ಗುಳ್ಳೆಗಳು ಕಾಣುತ್ತವೆ. ಇದು ಕಂದು ತುಕ್ಕೋ ಕಿತ್ತಳೆ ತುಕ್ಕೋ ಎಂದು ಫೋಟೋದಿಂದ ಹೇಳಲಾಗದು.",
+    "cause": "Puccinia ಗುಂಪಿನ ತುಕ್ಕು ಶಿಲೀಂಧ್ರಗಳು. ಯಾವ ಜಾತಿ ಎಂದು ಫೋಟೋ ತೋರಿಸುವುದಿಲ್ಲ.",
+    "act": [
+     "ಎಲೆಯ ಕೆಳಭಾಗದಲ್ಲಿ ಪುಡಿಯಂತಹ ಗುಳ್ಳೆಗಳಿವೆಯೇ ಎಂದು ನೋಡಿ.",
+     "ತುಕ್ಕಿನ ಜಾತಿಯನ್ನು ತಜ್ಞರಿಂದ ಗುರುತಿಸಿಕೊಳ್ಳಿ; ನಿರ್ವಹಣೆ ಅದರ ಮೇಲೆ ಅವಲಂಬಿಸಿದೆ."
+    ]
+   },
+   "hi": {
+    "name": "रतुआ (रस्ट) रोग",
+    "what": "पत्ती पर जंग जैसे छोटे उभरे दाने दिखते हैं। यह भूरा रतुआ है या नारंगी, यह फोटो से नहीं बताया जा सकता।",
+    "cause": "Puccinia समूह के रतुआ फफूंद। कौन सी प्रजाति है, यह फोटो नहीं दिखाती।",
+    "act": [
+     "पत्ती की निचली सतह पर पाउडर जैसे दाने देखें।",
+     "रतुआ की प्रजाति विशेषज्ञ से पहचान कराएं; प्रबंधन उसी पर निर्भर है।"
+    ]
+   }
+  },
+  "brown_spot": {
+   "en": {
+    "name": "Brown spot",
+    "what": "Small oval reddish-brown spots, often with a yellow halo, scattered on the leaf blade (fungal).",
+    "cause": "The fungus Cercospora longipes.",
+    "act": [
+     "Watch the field closely in rainy, humid weather, which favours this disease.",
+     "Choose resistant varieties for the next planting."
+    ]
+   },
+   "kn": {
+    "name": "ಕಂದು ಚುಕ್ಕೆ ರೋಗ",
+    "what": "ಎಲೆಯ ಮೇಲೆ ಅಲ್ಲಲ್ಲಿ ಸಣ್ಣ ಅಂಡಾಕಾರದ ಕೆಂಪು-ಕಂದು ಚುಕ್ಕೆಗಳು, ಹಲವು ಬಾರಿ ಸುತ್ತ ಹಳದಿ ಬಳೆಯೊಂದಿಗೆ ಕಾಣುತ್ತವೆ. ಇದು ಶಿಲೀಂಧ್ರ ರೋಗ.",
+    "cause": "Cercospora longipes ಎಂಬ ಶಿಲೀಂಧ್ರ.",
+    "act": [
+     "ಮಳೆ ಮತ್ತು ತೇವದ ವಾತಾವರಣದಲ್ಲಿ ಹೊಲವನ್ನು ಹೆಚ್ಚು ಗಮನಿಸಿ; ಅದು ಈ ರೋಗಕ್ಕೆ ಅನುಕೂಲ.",
+     "ಮುಂದಿನ ನಾಟಿಗೆ ನಿರೋಧಕ ತಳಿಗಳನ್ನು ಆರಿಸಿ."
+    ]
+   },
+   "hi": {
+    "name": "भूरा धब्बा रोग",
+    "what": "पत्ती पर बिखरे छोटे अंडाकार लाल-भूरे धब्बे, अक्सर पीले घेरे के साथ। यह फफूंद रोग है।",
+    "cause": "Cercospora longipes नाम का फफूंद।",
+    "act": [
+     "बारिश और नमी वाले मौसम में खेत पर खास नज़र रखें; ऐसा मौसम इस रोग को बढ़ाता है।",
+     "अगली बुवाई के लिए प्रतिरोधी किस्में चुनें।"
+    ]
+   }
+  },
+  "banded_chlorosis": {
+   "en": {
+    "name": "Banded chlorosis",
+    "what": "Pale or white transverse bands across the leaf, usually linked to cold injury rather than an infection.",
+    "cause": "Cold damage to young leaves while they are still rolled up. It is not an infection.",
+    "act": [
+     "Note recent cold nights; young leaves emerging later are usually normal.",
+     "No chemical treatment is normally needed; keep the crop well nourished."
+    ]
+   },
+   "kn": {
+    "name": "ಬ್ಯಾಂಡೆಡ್ ಕ್ಲೋರೋಸಿಸ್ (ಎಲೆಯ ಅಡ್ಡ ಬಿಳಿ ಪಟ್ಟಿ)",
+    "what": "ಎಲೆಗೆ ಅಡ್ಡಲಾಗಿ ತಿಳಿ ಅಥವಾ ಬಿಳಿ ಪಟ್ಟಿಗಳು ಕಾಣುತ್ತವೆ. ಇದು ಸಾಮಾನ್ಯವಾಗಿ ಚಳಿಯಿಂದ ಆಗುವ ಹಾನಿ, ಸೋಂಕು ಅಲ್ಲ.",
+    "cause": "ಎಳೆಯ ಎಲೆಗಳು ಸುರುಳಿಯಾಗಿರುವಾಗ ಚಳಿಯಿಂದ ಆದ ಹಾನಿ. ಇದು ಸೋಂಕು ಅಲ್ಲ.",
+    "act": [
+     "ಇತ್ತೀಚೆಗೆ ಚಳಿಯ ರಾತ್ರಿಗಳಿದ್ದವೇ ಎಂದು ನೆನಪಿಸಿಕೊಳ್ಳಿ; ನಂತರ ಬರುವ ಎಲೆಗಳು ಸಾಮಾನ್ಯವಾಗಿ ಸರಿಯಾಗಿರುತ್ತವೆ.",
+     "ಸಾಮಾನ್ಯವಾಗಿ ರಾಸಾಯನಿಕ ಚಿಕಿತ್ಸೆ ಬೇಕಿಲ್ಲ; ಬೆಳೆಗೆ ಸರಿಯಾದ ಪೋಷಣೆ ಕೊಡಿ."
+    ]
+   },
+   "hi": {
+    "name": "बैंडेड क्लोरोसिस (पत्ती पर आड़ी सफेद पट्टी)",
+    "what": "पत्ती पर आड़ी हल्की या सफेद पट्टियां दिखती हैं। यह आमतौर पर ठंड से हुआ नुकसान है, संक्रमण नहीं।",
+    "cause": "लिपटी हुई नई पत्तियों पर ठंड का असर। यह संक्रमण नहीं है।",
+    "act": [
+     "याद करें कि हाल में ठंडी रातें थीं या नहीं; बाद में निकलने वाली पत्तियां आमतौर पर ठीक होती हैं।",
+     "आमतौर पर रासायनिक उपचार की ज़रूरत नहीं होती; फसल को सही पोषण दें।"
+    ]
+   }
+  },
+  "pokkah_boeng": {
+   "en": {
+    "name": "Pokkah boeng",
+    "what": "Chlorotic, wrinkled, twisted or malformed young top leaves; fungal (Fusarium spp.), favoured by humid weather.",
+    "cause": "Fungi of the Fusarium group, including F. sacchari, F. proliferatum and F. verticillioides.",
+    "act": [
+     "Inspect the spindle (top whorl) of several plants for twisting and knife-cut lesions.",
+     "Remove severely affected tops."
+    ]
+   },
+   "kn": {
+    "name": "ಪೊಕ್ಕಾ ಬೋಯಿಂಗ್ ರೋಗ",
+    "what": "ಮೇಲಿನ ಎಳೆಯ ಎಲೆಗಳು ಬಣ್ಣ ಕಳೆದುಕೊಂಡು ಸುಕ್ಕುಗಟ್ಟಿ, ತಿರುಚಿ ಅಥವಾ ವಿಕಾರವಾಗಿ ಬೆಳೆಯುತ್ತವೆ. ಇದು ಶಿಲೀಂಧ್ರ ರೋಗ; ತೇವದ ವಾತಾವರಣದಲ್ಲಿ ಹೆಚ್ಚು.",
+    "cause": "Fusarium ಗುಂಪಿನ ಶಿಲೀಂಧ್ರಗಳು (F. sacchari, F. proliferatum, F. verticillioides ಸೇರಿ).",
+    "act": [
+     "ಹಲವು ಗಿಡಗಳ ಮೇಲಿನ ಸುಳಿಯಲ್ಲಿ ತಿರುಚುವಿಕೆ ಮತ್ತು ಚಾಕುವಿನಿಂದ ಕತ್ತರಿಸಿದಂತಹ ಗಾಯಗಳಿವೆಯೇ ಎಂದು ನೋಡಿ.",
+     "ತೀವ್ರವಾಗಿ ರೋಗ ಬಂದ ಸುಳಿಗಳನ್ನು ತೆಗೆದುಹಾಕಿ."
+    ]
+   },
+   "hi": {
+    "name": "पोक्का बोइंग रोग",
+    "what": "ऊपर की नई पत्तियां बदरंग, सिकुड़ी, मुड़ी या बिगड़ी हुई निकलती हैं। यह फफूंद रोग है, जो नमी वाले मौसम में बढ़ता है।",
+    "cause": "Fusarium समूह के फफूंद (F. sacchari, F. proliferatum और F. verticillioides सहित)।",
+    "act": [
+     "कई पौधों की ऊपरी गोभ में मुड़ाव और चाकू से कटे जैसे घाव देखें।",
+     "बहुत ज़्यादा रोगी ऊपरी हिस्से हटा दें।"
+    ]
+   }
+  },
+  "grassy_shoot": {
+   "en": {
+    "name": "Grassy shoot",
+    "what": "Many thin, pale, grass-like tillers from one clump; a phytoplasma disease spread by infected setts and insects.",
+    "cause": "A phytoplasma, a bacterium-like organism that lives inside the plant.",
+    "act": [
+     "Photograph the whole clump, not a single leaf; this disease is recognised at clump level.",
+     "Rogue out affected clumps and never use them as seed.",
+     "Use healthy seed (e.g. heat-treated or tissue-culture)."
+    ]
+   },
+   "kn": {
+    "name": "ಹುಲ್ಲಿನ ಮೊಳಕೆ ರೋಗ (ಗ್ರಾಸಿ ಶೂಟ್)",
+    "what": "ಒಂದೇ ಗುಂಪಿನಿಂದ ಹುಲ್ಲಿನಂತೆ ತೆಳುವಾದ, ಬಿಳಿಚಿದ ಅನೇಕ ಮೊಳಕೆಗಳು ಬರುತ್ತವೆ. ಸೋಂಕಿತ ಬಿತ್ತನೆ ತುಂಡು ಮತ್ತು ಕೀಟಗಳಿಂದ ಹರಡುತ್ತದೆ.",
+    "cause": "ಫೈಟೋಪ್ಲಾಸ್ಮಾ: ಗಿಡದೊಳಗೆ ಬದುಕುವ ಬ್ಯಾಕ್ಟೀರಿಯಾದಂತಹ ಸೂಕ್ಷ್ಮಜೀವಿ.",
+    "act": [
+     "ಒಂದು ಎಲೆಯಲ್ಲ, ಇಡೀ ಗುಂಪಿನ ಫೋಟೋ ತೆಗೆಯಿರಿ; ಈ ರೋಗವನ್ನು ಗುಂಪಿನಿಂದ ಗುರುತಿಸಲಾಗುತ್ತದೆ.",
+     "ರೋಗ ಬಂದ ಗುಂಪುಗಳನ್ನು ಕಿತ್ತುಹಾಕಿ; ಅವನ್ನು ಬಿತ್ತನೆಗೆ ಎಂದೂ ಬಳಸಬೇಡಿ.",
+     "ಆರೋಗ್ಯಕರ ಬಿತ್ತನೆ ಬಳಸಿ (ಉದಾ: ಶಾಖೋಪಚಾರ ಮಾಡಿದ ಅಥವಾ ಅಂಗಾಂಶ ಕೃಷಿಯ)."
+    ]
+   },
+   "hi": {
+    "name": "घासी प्ररोह रोग (ग्रासी शूट)",
+    "what": "एक ही झुंड से घास जैसे पतले, पीले-फीके बहुत सारे कल्ले निकलते हैं। यह संक्रमित बीज टुकड़ों और कीड़ों से फैलता है।",
+    "cause": "फाइटोप्लाज्मा: पौधे के अंदर रहने वाला बैक्टीरिया जैसा सूक्ष्मजीव।",
+    "act": [
+     "एक पत्ती नहीं, पूरे झुंड की फोटो लें; यह रोग झुंड देखकर पहचाना जाता है।",
+     "रोगी झुंड उखाड़ दें और उन्हें कभी बीज के लिए न लें।",
+     "स्वस्थ बीज लगाएं (जैसे गर्म उपचारित या टिशू कल्चर)।"
+    ]
+   }
+  },
+  "smut": {
+   "en": {
+    "name": "Smut",
+    "what": "A long black whip-like structure emerging from the top of the stalk, full of fungal spores (Sporisorium scitamineum).",
+    "cause": "The fungus Sporisorium scitamineum.",
+    "act": [
+     "Cover the whip with a bag before cutting so spores do not spread, then destroy the clump.",
+     "Do not ratoon heavily affected fields; use healthy seed of resistant varieties."
+    ]
+   },
+   "kn": {
+    "name": "ಕಾಡಿಗೆ ರೋಗ",
+    "what": "ಕಬ್ಬಿನ ತುದಿಯಿಂದ ಚಾಟಿಯಂತಹ ಉದ್ದನೆಯ ಕಪ್ಪು ಭಾಗ ಹೊರಬರುತ್ತದೆ; ಅದರಲ್ಲಿ ಶಿಲೀಂಧ್ರದ ಬೀಜಕಣಗಳು ತುಂಬಿರುತ್ತವೆ.",
+    "cause": "Sporisorium scitamineum ಎಂಬ ಶಿಲೀಂಧ್ರ.",
+    "act": [
+     "ಕತ್ತರಿಸುವ ಮೊದಲು ಕಪ್ಪು ಚಾಟಿಯನ್ನು ಚೀಲದಿಂದ ಮುಚ್ಚಿ, ಬೀಜಕಣಗಳು ಹರಡದಂತೆ ನೋಡಿಕೊಳ್ಳಿ; ನಂತರ ಇಡೀ ಗುಂಪನ್ನು ನಾಶಮಾಡಿ.",
+     "ಹೆಚ್ಚು ರೋಗ ಬಂದ ಹೊಲದಲ್ಲಿ ಕೂಳೆ ಬೆಳೆ ಬೇಡ; ನಿರೋಧಕ ತಳಿಯ ಆರೋಗ್ಯಕರ ಬಿತ್ತನೆ ಬಳಸಿ."
+    ]
+   },
+   "hi": {
+    "name": "कंडुआ रोग (स्मट)",
+    "what": "गन्ने के सिरे से चाबुक जैसी लंबी काली संरचना निकलती है, जिसमें फफूंद के बीजाणु भरे होते हैं।",
+    "cause": "Sporisorium scitamineum नाम का फफूंद।",
+    "act": [
+     "काटने से पहले काले चाबुक को थैली से ढक दें ताकि बीजाणु न फैलें, फिर पूरा झुंड नष्ट करें।",
+     "ज़्यादा रोग वाले खेत में पेड़ी न रखें; प्रतिरोधी किस्म का स्वस्थ बीज लगाएं।"
+    ]
+   }
+  },
+  "sett_rot": {
+   "en": {
+    "name": "Sett rot (pineapple disease)",
+    "what": "Images labelled 'Sett Rot' by the source dataset's experts. The disease (Ceratocystis paradoxa) mainly rots planted setts, giving poor or patchy germination and weak young shoots.",
+    "cause": "The fungus Ceratocystis paradoxa.",
+    "act": [
+     "Check germination gaps and dig up a sett: blackened inside with a pineapple-like smell supports sett rot.",
+     "Use healthy setts, avoid planting in water-logged soil."
+    ]
+   },
+   "kn": {
+    "name": "ಬಿತ್ತನೆ ತುಂಡು ಕೊಳೆ ರೋಗ (ಪೈನಾಪಲ್ ರೋಗ)",
+    "what": "ಮುಖ್ಯವಾಗಿ ನೆಟ್ಟ ಬಿತ್ತನೆ ತುಂಡುಗಳು ಕೊಳೆಯುತ್ತವೆ; ಮೊಳಕೆ ಕಡಿಮೆ ಅಥವಾ ಅಲ್ಲಲ್ಲಿ ಮಾತ್ರ ಬರುತ್ತದೆ ಮತ್ತು ಎಳೆಯ ಸಸಿಗಳು ದುರ್ಬಲವಾಗಿರುತ್ತವೆ.",
+    "cause": "Ceratocystis paradoxa ಎಂಬ ಶಿಲೀಂಧ್ರ.",
+    "act": [
+     "ಮೊಳಕೆ ಬಾರದ ಜಾಗದಲ್ಲಿ ಒಂದು ತುಂಡನ್ನು ಅಗೆದು ನೋಡಿ: ಒಳಗೆ ಕಪ್ಪಾಗಿ ಅನಾನಸ್‌ನಂತಹ ವಾಸನೆ ಇದ್ದರೆ ಈ ರೋಗದ ಸಾಧ್ಯತೆ ಇದೆ.",
+     "ಆರೋಗ್ಯಕರ ತುಂಡುಗಳನ್ನು ಬಳಸಿ; ನೀರು ನಿಲ್ಲುವ ಮಣ್ಣಿನಲ್ಲಿ ನೆಡಬೇಡಿ."
+    ]
+   },
+   "hi": {
+    "name": "बीज टुकड़ा सड़न (पाइनएप्पल रोग)",
+    "what": "इसमें मुख्य रूप से बोए गए बीज टुकड़े सड़ते हैं; जमाव कम या टुकड़ों में होता है और नए पौधे कमज़ोर रहते हैं।",
+    "cause": "Ceratocystis paradoxa नाम का फफूंद।",
+    "act": [
+     "जहां जमाव नहीं हुआ वहां एक टुकड़ा खोदकर देखें: अंदर काला हो और अनानास जैसी गंध आए तो यह रोग हो सकता है।",
+     "स्वस्थ टुकड़े लगाएं; पानी भरी मिट्टी में बुवाई न करें।"
+    ]
+   }
+  }
+ }
+}

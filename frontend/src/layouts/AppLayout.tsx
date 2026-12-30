@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from "react-router-dom";
+import { ChatWidget } from "../components/ChatWidget";
 import { Logo } from "../components/Logo";
 import { ServerStatus } from "../components/ServerStatus";
 
@@ -39,6 +40,7 @@ export function AppLayout() {
           <p>Trained on openly licensed public datasets — see Model &amp; limits.</p>
         </div>
       </footer>
+      <ChatWidget />
     </div>
   );
 }

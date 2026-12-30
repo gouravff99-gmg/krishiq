@@ -28,6 +28,10 @@ The call centre notes are in English or in Hindi with English letters. **No real
 Only Android's on-device recogniser (Android 12 and later), so speech never leaves the phone. Whether Kannada is available depends on the phone; if not, the app says so.
 **Not tested with a real voice yet.** If Kannada is missing on common phones, AI4Bharat's IndicConformer (MIT licence, 137 MB per language, runs with the ONNX Runtime already in the app) can be packed in.
 
+## On the website
+The same files and rules run in the browser (`frontend/src/utils/chat.ts`, button at the bottom right of every page). All 237 test questions get the same answer as in Python.
+Voice there uses the **browser's** speech service, which may send the recording to its maker; the chat says so before listening. It needs Chrome or Edge: Brave and Firefox block it. Not tested with a real voice yet.
+
 ## Before release
 - [ ] A native Kannada speaker and a native Hindi speaker read every text in `knowledge.yaml`. They were translated by an AI.
 - [ ] An agriculture expert checks the same texts.

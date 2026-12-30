@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { ApiError, api, errorTitle } from "../services/api";
 import type { PredictResponse } from "../types/api";
+import { lastScan } from "../utils/chat";
 
 type State =
   | { phase: "idle" }
@@ -17,7 +18,9 @@ export function usePrediction() {
     setState({ phase: "loading" });
     try {
       const result = await api.predict(file);
-      if (id === requestId.current) setState({ phase: "done", result });
+      if (id !== requestId.current) return;
+      lastScan.current = { status: result.status, disease: result.predicted_class?.class_id ?? null, percent: Math.floor((result.calibrated_confidence ?? 0) * 100) };
+      setState({ phase: "done", result });
     } catch (e) {
       if (id === requestId.current) {
         setState({ phase: "error", title: errorTitle(e), message: e instanceof ApiError ? e.message : "Something went wrong." });

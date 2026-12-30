@@ -112,6 +112,22 @@ phrases:
     en: "This phone has no offline speech recognition for this language. Add the language under the phone's speech settings, or use the microphone on your keyboard."
     kn: "ಈ ಫೋನ್‌ನಲ್ಲಿ ಈ ಭಾಷೆಗೆ ಆಫ್‌ಲೈನ್ ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಇಲ್ಲ. ಫೋನ್‌ನ ಧ್ವನಿ ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ ಭಾಷೆಯನ್ನು ಸೇರಿಸಿ ಅಥವಾ ಕೀಬೋರ್ಡ್‌ನ ಮೈಕ್ ಬಳಸಿ."
     hi: "इस फोन में इस भाषा की ऑफलाइन आवाज़ पहचान नहीं है। फोन की आवाज़ सेटिंग में भाषा जोड़ें या कीबोर्ड का माइक इस्तेमाल करें।"
+  web_voice_note:
+    en: "Speak now. Your browser may send the recording to its maker to recognise it."
+    kn: "ಈಗ ಮಾತನಾಡಿ. ಧ್ವನಿ ಗುರುತಿಸಲು ನಿಮ್ಮ ಬ್ರೌಸರ್ ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ಅದರ ಕಂಪನಿಗೆ ಕಳುಹಿಸಬಹುದು."
+    hi: "अब बोलें। आवाज़ पहचानने के लिए आपका ब्राउज़र रिकॉर्डिंग अपनी कंपनी को भेज सकता है।"
+  web_voice_missing:
+    en: "Voice does not work in this browser. Brave and Firefox block it: open this page in Chrome or Edge, or type your question."
+    kn: "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ. Brave ಮತ್ತು Firefox ಇದನ್ನು ತಡೆಯುತ್ತವೆ: ಈ ಪುಟವನ್ನು Chrome ಅಥವಾ Edge ನಲ್ಲಿ ತೆರೆಯಿರಿ, ಅಥವಾ ಪ್ರಶ್ನೆ ಬರೆಯಿರಿ."
+    hi: "इस ब्राउज़र में आवाज़ काम नहीं करती। Brave और Firefox इसे रोकते हैं: यह पेज Chrome या Edge में खोलें, या सवाल लिखें।"
+  web_voice_permission:
+    en: "Allow the microphone for this page in the browser, then try again."
+    kn: "ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಈ ಪುಟಕ್ಕೆ ಮೈಕ್ ಅನುಮತಿ ನೀಡಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+    hi: "ब्राउज़र में इस पेज के लिए माइक की अनुमति दें, फिर दोबारा कोशिश करें।"
+  web_offline:
+    en: "This chat runs in your browser. On this website, photos go to the KRISHIQ server for the analysis and are not stored. The Android app does everything on the phone, without internet."
+    kn: "ಈ ಚಾಟ್ ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ. ಈ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಫೋಟೋಗಳು ಪರೀಕ್ಷೆಗಾಗಿ KRISHIQ ಸರ್ವರ್‌ಗೆ ಹೋಗುತ್ತವೆ, ಅಲ್ಲಿ ಉಳಿಸುವುದಿಲ್ಲ. ಆಂಡ್ರಾಯ್ಡ್ ಆಪ್ ಎಲ್ಲವನ್ನೂ ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಫೋನ್‌ನಲ್ಲೇ ಮಾಡುತ್ತದೆ."
+    hi: "यह चैट आपके ब्राउज़र में ही चलती है। इस वेबसाइट पर फोटो जांच के लिए KRISHIQ सर्वर पर जाती है और वहां सहेजी नहीं जाती। एंड्रॉइड ऐप सब कुछ बिना इंटरनेट फोन पर ही करता है।"
   voice_not_heard: {en: "I did not hear anything. Tap the microphone and speak again.", kn: "ಏನೂ ಕೇಳಿಸಲಿಲ್ಲ. ಮೈಕ್ ಒತ್ತಿ ಮತ್ತೆ ಮಾತನಾಡಿ.", hi: "कुछ सुनाई नहीं दिया। माइक दबाकर फिर बोलें।"}
   voice_failed: {en: "Voice input did not work. Type your question instead.", kn: "ಧ್ವನಿ ಕೆಲಸ ಮಾಡಲಿಲ್ಲ. ಪ್ರಶ್ನೆಯನ್ನು ಬರೆಯಿರಿ.", hi: "आवाज़ से काम नहीं हुआ। सवाल लिखकर पूछें।"}
   voice_permission: {en: "Allow the microphone in the phone settings to ask by voice.", kn: "ಧ್ವನಿಯಿಂದ ಕೇಳಲು ಫೋನ್ ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ ಮೈಕ್ ಅನುಮತಿಸಿ.", hi: "आवाज़ से पूछने के लिए फोन की सेटिंग में माइक की अनुमति दें।"}

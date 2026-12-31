@@ -4,7 +4,7 @@ import type { SplitMetrics } from "../types/api";
 import { pct } from "../utils/format";
 
 const SPLITS = [
-  ["test", "Internal test", "Photos held back from the training sources"],
+  ["test", "Internal test", "Photos from the same farms as the training photos, but never used for training"],
   ["external", "External test", "Photos from two other sources. None of them was used in training; dried leaves from one of the farms were"],
 ] as const;
 
@@ -13,7 +13,7 @@ function Split({ title, note, m, name }: { title: string; note: string; m: Split
     <section>
       <h2 className="font-display text-lg font-semibold text-field-900">{title}</h2>
       <p className="text-sm text-ink-mute">
-        {note} · {m.n} photos
+        {note} · {m.n.toLocaleString("en-IN")} test photos
       </p>
       <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {(
@@ -94,6 +94,13 @@ export function PerformancePage() {
       {error && <p className="mt-8 rounded-lg bg-alert-100 p-4 text-sm text-alert-700" role="alert">{error}</p>}
       {data && (
         <div className="mt-8 space-y-12">
+          {data.validation_status.metrics.train && (
+            <p className="rounded-lg border border-line bg-surface px-4 py-3 text-sm text-ink-soft">
+              This model was <strong className="font-semibold text-ink">trained on {data.validation_status.metrics.train.n.toLocaleString("en-IN")} photos</strong> of
+              the {data.supported_classes.length} conditions below, plus photos of other sugarcane problems and other plants. The numbers below come from
+              separate photos, kept only for testing.
+            </p>
+          )}
           {SPLITS.map(([key, title, note]) => {
             const m = data.validation_status.metrics[key];
             return m && <Split key={key} title={title} note={note} m={m} name={name} />;

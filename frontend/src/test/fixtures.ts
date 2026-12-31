@@ -51,6 +51,6 @@ export const modelInfo: ModelInfoResponse = {
     { class_id: "healthy", display_name: "Healthy leaf", image_view: "Leaf" },
     { class_id: "red_rot", display_name: "Red rot", image_view: "Leaf midrib" },
   ],
-  validation_status: { metrics: { test: split, external: { ...split, n: 12, accuracy: 0.61 } }, external_validated: true, dataset_version: "v" },
+  validation_status: { metrics: { train: { ...split, n: 6837 }, test: split, external: { ...split, n: 12, accuracy: 0.61 } }, external_validated: true, dataset_version: "v" },
   deployment: {}, limitations: [],
 };

@@ -83,6 +83,8 @@ describe("PerformancePage", () => {
     expect(screen.getByText("61.0%")).toBeInTheDocument();
     expect(screen.getAllByText("75.0%")).toHaveLength(2);
     expect(screen.getAllByRole("cell", { name: "15" })).toHaveLength(2);
+    expect(screen.getByText(/trained on 6,837 photos/)).toBeInTheDocument(); // not to be confused with the number of test photos
+    expect(screen.getAllByText(/test photos$/)).toHaveLength(2);
   });
 });
 

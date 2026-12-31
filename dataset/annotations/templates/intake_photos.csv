@@ -1,0 +1,2 @@
+file,farm_code,district,taluk,date,camera,variety,plant_part,disease_named,named_by,other_conditions_on_it,severity,same_plant_as,permission,note
+EXAMPLE_IMG_0001.jpg,BGK-01,Bagalkot,Mudhol,2027-01-15,phone model,,split stalk,red rot,P1,,medium,,yes,delete this line

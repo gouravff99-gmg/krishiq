@@ -49,3 +49,7 @@ keystore.properties
 *.egg-info/
 dataset/blind_test/**
 dataset/chat/
+
+# names and contacts of expert reviewers, never published
+dataset/annotations/reviewers.csv
+dataset/annotations/*.bak

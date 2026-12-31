@@ -29,6 +29,16 @@ The outside farms are not blind: earlier models were changed after seeing result
 Missed cases (false negatives) are 100 % minus recall. Of the answers "red rot", only 49 % were labelled red rot (both models).
 
 ## Karnataka
+**First measured result, 31 December 2026**, shipped model, exact phone files, 952 leaves from Pandavapura (Mandya), two visits, four cameras, never used for training, limits or choice (`reports/evaluation/karnataka_test.json`):
+
+| Leaves, judged by growers | Photos | Judged right | Confident and wrong | Refused as "not sugarcane" |
+|---|---:|---:|---:|---:|
+| Healthy | 418 | **94.3 %** | 0.7 % | 1.0 % |
+| Diseased | 534 | **97.4 %** | 0.4 % | 0.6 % |
+
+* "Judged right" means healthy or not healthy. The growers did not name the disease, so **whether the named disease is right is not known**. For the diseased leaves the app said red rot 208 times, rust 175, yellow leaf 52, mosaic 38, dried leaf 29, others 32 (12 of them "healthy").
+* One place and two days. No range is given for other farms, because two visits are too few to estimate one. It says nothing yet about Belagavi, Bagalkot, Vijayapura, Mysuru or Davangere.
+
 91 leaves from V.C. Farm, Mandya, have no labels, so accuracy is unknown. The shipped model accepted 89 as sugarcane and answered 56 with confidence, mostly rust and red rot.
 
 ## Why better training alone did not help

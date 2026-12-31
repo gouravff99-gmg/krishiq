@@ -12,6 +12,7 @@ For testing KRISHIQ on farms it has never seen. The Kannada text has not been ch
 | 5 | Sett rot (pineapple disease) | the plant, and the planted sett cut open | ಬಿತ್ತನೆ ತುಂಡು ಕೊಳೆ ರೋಗ (ಪೈನಾಪಲ್ ರೋಗ) | ಗಿಡ, ಮತ್ತು ನೆಟ್ಟ ಬೀಜದ ತುಂಡನ್ನು ಸೀಳಿ |
 | 6 | Brown spot | one leaf with spots, close | ಕಂದು ಚುಕ್ಕೆ ರೋಗ | ಚುಕ್ಕೆಗಳಿರುವ ಒಂದು ಎಲೆ, ಹತ್ತಿರದಿಂದ |
 | 7 | Banded chlorosis | one leaf with the pale bands across it | ಬ್ಯಾಂಡೆಡ್ ಕ್ಲೋರೋಸಿಸ್ (ಎಲೆಯ ಅಡ್ಡ ಬಿಳಿ ಪಟ್ಟಿ) | ಅಡ್ಡ ಬಿಳಿ ಪಟ್ಟಿಗಳಿರುವ ಒಂದು ಎಲೆ |
+| 0 | **Red rot** | the leaf midrib, **and the cane cut open lengthwise** | ಕೆಂಪು ಕೊಳೆ ರೋಗ | ಎಲೆಯ ನಡುನರ, ಮತ್ತು ಉದ್ದಕ್ಕೆ ಸೀಳಿದ ಕಬ್ಬು |
 | 8 | Yellow leaf disease | one leaf with the midrib in view | ಹಳದಿ ಎಲೆ ರೋಗ | ನಡುನರ ಕಾಣುವಂತೆ ಒಂದು ಎಲೆ |
 
 Goal per disease: 200 plants from at least three farms. Even 30 plants from one new farm are useful as a first test.

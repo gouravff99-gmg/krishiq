@@ -43,6 +43,7 @@ export const PredictResponse = z.object({
       summary: z.string(),
       next_steps: z.array(z.string()),
       image_view: z.string(),
+      confirmation: z.string().nullish(), // set when a photo can only raise a suspicion; `message` already contains it
     })
     .nullable(),
   model_version: z.string(),

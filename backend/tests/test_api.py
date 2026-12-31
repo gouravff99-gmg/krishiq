@@ -63,6 +63,25 @@ def test_reliable_result_quotes_only_a_measured_track_record(client, monkeypatch
     assert "87% of answers" in post(client, image_bytes()).json()["message"]
 
 
+def test_red_rot_from_a_photo_is_a_warning_sign_not_a_diagnosis(client, monkeypatch):
+    real = service.predictor.predict
+
+    def as_class(name):
+        def predict(data):
+            r = real(data)
+            r.predicted_class, r.top_k[0]["class"] = name, name
+            return r
+        return predict
+
+    monkeypatch.setattr(service.predictor, "predict", as_class("red_rot"))
+    j = post(client, image_bytes()).json()
+    assert j["status"] == "reliable"  # the prediction itself is unchanged
+    assert "not a confirmed diagnosis" in j["message"] and "Cut a suspect cane open" in j["guidance"]["confirmation"]
+    monkeypatch.setattr(service.predictor, "predict", as_class("mosaic"))
+    j = post(client, image_bytes()).json()
+    assert j["guidance"]["confirmation"] is None and "confirmed diagnosis" not in j["message"]
+
+
 def test_uncertain_when_below_confidence_threshold(client, monkeypatch):
     monkeypatch.setattr(service.predictor, "limits", [1.01] * len(service.predictor.classes))
     j = post(client, image_bytes()).json()
@@ -143,3 +162,16 @@ def test_internal_error_stays_readable_for_the_browser(client, monkeypatch):
     r = client.post("/api/v1/predict", files={"file": ("a.jpg", image_bytes(), "image/jpeg")}, headers={"Origin": origin})
     assert r.status_code == 500 and r.headers["access-control-allow-origin"] == origin
     assert "secret" not in r.text
+
+
+def test_the_karnataka_statement_is_the_measured_result_of_this_model(monkeypatch, tmp_path):
+    from app.services import model_service as m
+
+    report = tmp_path / "karnataka_test.json"
+    monkeypatch.setattr(m, "KARNATAKA_REPORT", report)
+    warning = "Not yet validated on field images from Karnataka."
+    assert m.karnataka_note("convnext-20270101-000000") == warning  # no report at all
+    report.write_text('{"convnext_20270101-000000": {"HEALTHY LEAF": {"photos": 400, "right": 0.9}, "DISEASED LEAF": {"photos": 500, "right": 0.7}}}', encoding="utf-8")
+    note = m.karnataka_note("convnext-20270101-000000")
+    assert "900 field photos" in note and "90%" in note and "70%" in note and "Not yet tested" in note
+    assert m.karnataka_note("convnext-20261229-185831") == warning  # another model's result is not borrowed

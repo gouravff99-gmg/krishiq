@@ -9,6 +9,7 @@ import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -21,6 +22,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.krishiq.edge.chat.Lang
+import com.krishiq.edge.chat.Rate
 import com.krishiq.edge.inference.Status
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -98,7 +101,7 @@ class JourneyTest {
 
     @After fun restore() {
         ui.runOnUiThread {
-            vm.set(HAPTICS, true); vm.set(REDUCED_MOTION, false); vm.set(THEME, Theme.SYSTEM.name); vm.set(CHAT_LANG, "EN"); vm.set(SAVE_RESULTS, true)
+            vm.set(HAPTICS, true); vm.set(REDUCED_MOTION, false); vm.set(THEME, Theme.SYSTEM.name); vm.set(CHAT_LANG, "EN"); vm.set(VOICE_GENDER, "FEMALE"); vm.set(SPEECH_RATE, "NORMAL"); vm.set(SAVE_RESULTS, true)
         }
         waitFor { !vm.busy }
         if (::kept.isInitialized) runBlocking { saved().filter { it.id !in kept }.forEach { history.delete(it) } }
@@ -129,6 +132,54 @@ class JourneyTest {
         assertTrue(ask("कंडुआ रोग के लक्षण").startsWith("कंडुआ रोग"))
         shot("chat_hi")
         ui.onNodeWithContentDescription(s(R.string.chat_mic)).assertIsDisplayed()
+    }
+
+    private fun phrase(id: String, lang: Lang = Lang.EN) = vm.chatEngine.phrase(id, lang)
+    private fun waitForPhrase(id: String, lang: Lang = Lang.EN) = waitFor { ui.onAllNodesWithText(phrase(id, lang)).fetchSemanticsNodes().isNotEmpty() }
+
+    /** Uses the phone's real text-to-speech engine, which must have an English voice. */
+    @Test fun answersAreReadPausedResumedAndStopped() {
+        ui.runOnUiThread { vm.set(CHAT_LANG, "EN"); vm.set(SPEECH_RATE, "SLOW") }
+        ui.onNodeWithText(s(R.string.chat)).performClick()
+        waitForPhrase("speak")
+        ui.onNodeWithText(phrase("speak")).performClick()
+        waitForPhrase("pause")
+        shot("speak")
+        ui.onNodeWithText(phrase("pause")).performClick()
+        ui.onNodeWithText(phrase("resume")).performClick()
+        waitForPhrase("pause")
+        ui.onNodeWithText(phrase("stop")).performClick()
+        waitForPhrase("speak")
+        repeat(7) { ui.onNodeWithTag("speak").performClick() } // an impatient farmer
+        ui.onAllNodesWithText(phrase("stop")).fetchSemanticsNodes().let { if (it.isNotEmpty()) ui.onNodeWithText(phrase("stop")).performClick() }
+        waitForPhrase("speak")
+
+        ui.onNodeWithText(phrase("speak")).performClick()
+        waitForPhrase("pause")
+        ui.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.CREATED) // the app goes to the background
+        ui.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED)
+        waitForPhrase("resume")
+        ui.onNodeWithText(phrase("resume")).performClick()
+        waitForPhrase("pause")
+        waitForPhrase("speak") // read to the end
+    }
+
+    @Test fun voiceSettingsAreStoredAndSayWhatIsMissing() {
+        ui.runOnUiThread { vm.set(CHAT_LANG, "EN") }
+        ui.onNodeWithText(s(R.string.chat)).performClick()
+        for (lang in Lang.entries) {
+            ui.runOnUiThread { vm.set(CHAT_LANG, lang.name) }
+            waitFor { ui.onAllNodesWithContentDescription(phrase("voice_settings", lang)).fetchSemanticsNodes().isNotEmpty() }
+            ui.onNodeWithContentDescription(phrase("voice_settings", lang)).performClick()
+            waitForPhrase("female", lang)
+            shot("voice_${lang.code}")
+            ui.onNodeWithText(phrase("fast", lang)).performScrollTo().performClick()
+            waitFor { vm.settings.value!!.rate == Rate.FAST }
+            instrumentation.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK) // Espresso looks for the focus in the window below the sheet
+            waitFor { ui.onAllNodesWithText(phrase("female", lang)).fetchSemanticsNodes().isEmpty() }
+        }
+        ui.activityRule.scenario.recreate()
+        waitFor { vm.settings.value?.rate == Rate.FAST }
     }
 
     @Test fun welcomeTabsAndInformationPages() {

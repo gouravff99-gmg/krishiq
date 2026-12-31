@@ -3,8 +3,9 @@
     python -m ml.data_preprocessing.pandavapura
 
 * Only camera originals are used. The set also holds altered copies (mirrored borders, shifted), which carry no camera data.
-* Photos taken by the same camera with less than GAP between them are one session: one field, one light. A session goes to
-  one side as a whole, so the Karnataka test never shows a leaf, or its neighbour, that was trained on.
+* A session is one visit to the farm, over all cameras: no break longer than GAP. A visit goes to one side as a whole, so the
+  Karnataka test never shows a leaf, or its neighbour, that was trained on. The first version split by camera, but two people
+  photographed the same field at the same time, and one camera's clock is twelve hours off (daylight at "4 am"). GAP is far longer than that.
 * Everything else stays where it is, in `extracted_all`; the sorted folders are hard links and take no extra space.
 """
 from __future__ import annotations
@@ -19,7 +20,7 @@ from PIL import Image
 
 from ml.paths import RAW
 
-HOME, GAP = RAW / "source_10_mandya_leaf_stalk", 600
+HOME, GAP = RAW / "source_10_mandya_leaf_stalk", 36 * 3600
 
 
 def camera_and_time(f) -> tuple[str, datetime] | None:
@@ -31,9 +32,8 @@ def camera_and_time(f) -> tuple[str, datetime] | None:
 
 
 def sessions(d: pd.DataFrame, gap: int = GAP) -> pd.Series:
-    d = d.sort_values(["camera", "time"])
-    new = (d.camera != d.camera.shift()) | (d.time.diff().dt.total_seconds().abs() > gap)
-    return new.cumsum().reindex(d.index)
+    d = d.sort_values("time")
+    return (d.time.diff().dt.total_seconds() > gap).cumsum().add(1).reindex(d.index)
 
 
 def halves(d: pd.DataFrame, seed: int = 0) -> pd.Series:

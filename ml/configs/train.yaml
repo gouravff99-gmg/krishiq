@@ -13,7 +13,7 @@ common:
   unfamiliar_weight: 0.5   # photos without a supported disease are pushed towards "no class stands out"
   class_weighting: inv_sqrt_freq
   seed: 42
-  num_workers: 0       # each worker costs about 0.5 GB; 2 is faster when memory is free
+  num_workers: 2       # as for the shipped model; each worker costs about 0.5 GB, 0 when memory is short
   batch_size: auto         # cuda 64, mps / xpu 32, cpu 16
 
 archs:

@@ -5,6 +5,7 @@
 | Internet | **No internet permission.** Android itself blocks every connection, also from libraries | `appCannotUseTheInternet` |
 | Permissions | Camera, asked for when the camera is opened, and microphone, asked for when the microphone button is first pressed. The system photo picker hands over single photos, so no storage permission | same test |
 | Voice questions | only Android's **on-device** recogniser is used (`createOnDeviceSpeechRecognizer`, Android 12 and later). The ordinary one may send speech to a server, so there is no fallback to it. The app stores no recording | code (`chat/Speech.kt`) |
+| Reading aloud | only installed voices that Android marks as working without internet (`isNetworkConnectionRequired`). The text goes to the phone's text-to-speech app, which is a separate app | code (`chat/Speaker.kt`), `SpeakerTest` in airplane mode |
 | Chat | answered on the phone, kept in memory only | code (`AppViewModel.messages`) |
 | Location, account, analytics, API keys | none | same test, code review |
 | Saved photos | in the app's private folder, long side below 2048 px, written anew without the original's metadata such as GPS | code (`History.save`) |

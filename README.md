@@ -115,8 +115,9 @@ cd frontend && npm test && npm run lint && npm run build
 | Port 5173/8000 busy | Stop the other process or set `KRISHIK_BACKEND_PORT`. |
 
 ## Known limitations
-* Training images come from a few farms in India and Bangladesh and few phone models; Karnataka field
-  performance is **unverified** until field images are collected and evaluated.
+* Training images come from a few farms in India and Bangladesh and few phone models. In Karnataka the
+  shipped model was tested on 952 leaves from one place (Pandavapura, Mandya): 94 % of healthy leaves judged healthy, 97 % of diseased leaves diseased.
+  Whether it names the right disease there, and how it does in other districts, is **unverified**.
 * Seven classes come from a single farm and phone (Thite et al.); internal-test scores are therefore optimistic. Compare the external test.
 * Grassy shoot and smut are whole-plant / shoot symptoms; leaf-only photos of them are unreliable.
 * The rust class does not name the species, because two of its sources do not.

@@ -55,7 +55,8 @@ DISEASES: dict[str, dict] = {
     "red_rot": {
         "name": "Red rot",
         "view": "Leaf midrib / split stalk",
-        "summary": "Reddish lesions on the leaf midrib; in the stalk, reddened internal tissue with white cross-bands. Caused by the fungus Colletotrichum falcatum and one of the most damaging sugarcane diseases.",
+        "summary": "On a leaf, reddish spots along the midrib are only a warning sign. Red rot is confirmed in the cane cut open lengthwise: red tissue with white patches across it. One of the most damaging sugarcane diseases.",
+        "confirm": "This is a warning sign, not a confirmed diagnosis. KRISHIK learned red rot from photos of leaves only. Cut a suspect cane open lengthwise, and have an expert or a laboratory confirm it.",
         "cause": "The fungus Colletotrichum falcatum.",
         "steps": ["Split a suspect stalk lengthwise: red tissue with white patches and a sour smell strongly supports red rot.",
                   "Remove and destroy affected clumps; do not use them as seed.",

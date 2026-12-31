@@ -16,7 +16,9 @@ import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.krishiq.edge.chat.ChatEngine
+import com.krishiq.edge.chat.Gender
 import com.krishiq.edge.chat.Lang
+import com.krishiq.edge.chat.Rate
 import com.krishiq.edge.chat.Scan
 import com.krishiq.edge.data.PredictionRow
 import com.krishiq.edge.data.loadDiseases
@@ -52,6 +54,8 @@ val REDUCED_MOTION = booleanPreferencesKey("reduced_motion")
 val WELCOMED = booleanPreferencesKey("welcomed")
 val THEME = stringPreferencesKey("theme")
 val CHAT_LANG = stringPreferencesKey("chat_language")
+val VOICE_GENDER = stringPreferencesKey("preferred_voice_gender")
+val SPEECH_RATE = stringPreferencesKey("speech_rate")
 
 enum class Theme { SYSTEM, LIGHT, DARK }
 
@@ -63,6 +67,8 @@ class Settings(p: Preferences) {
     val theme = Theme.entries.find { it.name == p[THEME] } ?: Theme.SYSTEM
     /** Until one is chosen, the phone's own language if the assistant speaks it. */
     val chatLang = Lang.entries.find { it.name == p[CHAT_LANG] } ?: Lang.entries.find { it.code == java.util.Locale.getDefault().language } ?: Lang.EN
+    val voice = Gender.entries.find { it.name == p[VOICE_GENDER] } ?: Gender.FEMALE
+    val rate = Rate.entries.find { it.name == p[SPEECH_RATE] } ?: Rate.NORMAL
 }
 
 sealed interface ModelState {

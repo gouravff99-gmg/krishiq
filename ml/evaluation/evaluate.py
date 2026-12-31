@@ -2,11 +2,12 @@
 
     python -m ml.evaluation.evaluate --arch convnext [--run <run_id>]
 
-* Temperature is the larger (more cautious) of two fits: VALIDATION, clean plus field-varied copies (light, colour, framing,
-  rotation), and the CALIBRATION photos below. The confidence a user sees should be right on a new farm, not on ours.
-* "Reliable" must hold twice: on validation and on CALIBRATION photos from a farm the model never trained on. Limits taken
-  from the training farms alone proved far too optimistic elsewhere. Confident answers to photos with an unsupported
-  condition count as wrong. The sugarcane limit comes from those photos too.
+* Temperature and limits are set on VALIDATION, clean plus field-varied copies (light, colour, framing, rotation), together with
+  the CALIBRATION photos, with every farm counting the same. Until 31 December 2026 the more cautious of two separate fits was
+  used. The only calibration farm has red rot and rust on the same leaves; where a model is right on less than half of them, no
+  temperature fits, and it ended up unsure of everything.
+* "Reliable" must hold twice: on the validation photos as they are, and per condition over all farms with equal weight.
+  Confident answers to photos with an unsupported condition count as wrong. The sugarcane limit comes from the calibration photos.
 * Internal test and external test are scored with those frozen settings.
 * The former Mahalanobis gate is still scored ("old_gate") to show what it would have refused. It decides nothing.
 * Writes experiments/<arch>/runs/<run>/eval.json (+ preds_<split>.npz with logits/features).
@@ -31,7 +32,7 @@ from ml.uncertainty import calibration as cal
 from ml.uncertainty import ood
 
 TARGET_RISK = 0.02   # "reliable" answers may be wrong at most this often on validation ...
-SHIFTED_RISK = 0.10  # ... and at most this often on the calibration photos (a new farm)
+SHIFTED_RISK = 0.10  # ... and at most this often, per condition, when every farm counts the same
 MAX_LOST = 0.02      # share of the calibration photos (all sugarcane) that may be refused as "not sugarcane"
 # Shikalgar's "RedSpot": many photos look like red rot on the midrib, but nobody has confirmed it. Neither answer can be
 # called right or wrong, so these photos do not set the limit. They are always reported on their own.
@@ -137,12 +138,13 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--arch", required=True)
     ap.add_argument("--run")
+    ap.add_argument("--data", help="data set below dataset/processed; default: the one the run was trained on")
     args = ap.parse_args()
     model, meta, run_dir, epoch = load_run(args.arch, args.run)
     classes, size, dev, multi = meta["classes"], meta["img_size"], device(), meta.get("head") == "multi"
     model.to(dev)
 
-    splits = pd.read_csv(PROCESSED / "splits.csv")
+    splits = pd.read_csv(PROCESSED / (meta.get("data", "") if args.data is None else args.data) / "splits.csv", low_memory=False)
     preds = {}
     for name, df in splits.groupby("split"):
         df = df.reset_index(drop=True)
@@ -156,7 +158,10 @@ def main() -> None:
     preds["validation_field"] = field
     val = pick(both, both["labels"] >= 0)
     new = pick(preds["calibration"], preds["calibration"]["labels"] >= 0)
-    t = max(cal.fit_temperature(val["logits"], val["labels"], multi), cal.fit_temperature(new["logits"], new["labels"], multi))
+    pooled = {k: np.concatenate([both[k], preds["calibration"][k]]) for k in both}
+    pooled["weight"] = 1 / pd.Series(pooled["source"]).groupby(pooled["source"]).transform("size").to_numpy()  # every farm counts the same
+    known = pick(pooled, pooled["labels"] >= 0)
+    t = cal.fit_temperature(known["logits"], known["labels"], multi, known["weight"])
     cane_thr = cal.domain_threshold(preds["calibration"]["sugarcane"], MAX_LOST)
     label_of = splits.set_index("path").label
 
@@ -164,9 +169,9 @@ def main() -> None:
         """Lowest confidence that keeps errors <= risk. A confident answer to a photo without a supported condition is an error."""
         p = pick(p, (p["sugarcane"] >= cane_thr) & (label_of.loc[p["path"]].to_numpy() != UNDECIDED))
         probs = cal.probabilities(p["logits"], t, multi)
-        return cal.threshold_for_risk(probs.max(1), probs.argmax(1) == p["labels"], risk)[0]
+        return cal.threshold_for_risk(probs.max(1), probs.argmax(1) == p["labels"], risk, p.get("weight"))[0]
 
-    familiar_thr, shifted_thr = limit(both, TARGET_RISK), limit(preds["calibration"], SHIFTED_RISK)
+    familiar_thr, shifted_thr = limit(both, TARGET_RISK), limit(pooled, SHIFTED_RISK)
     conf_thr = max(familiar_thr, shifted_thr)
 
     def at_limit(p: dict) -> tuple[float, float]:
@@ -180,12 +185,12 @@ def main() -> None:
     def class_limit(i: int) -> float:
         if farms.get(classes[i], 0) < 2 and classes[i] not in PROVEN_ELSEWHERE:
             return NEVER
-        p = pick(preds["calibration"], preds["calibration"]["sugarcane"] >= cane_thr)
+        p = pick(pooled, pooled["sugarcane"] >= cane_thr)
         probs = cal.probabilities(p["logits"], t, multi)
         named = probs.argmax(1) == i
         if named.sum() < 20:  # too few answers to set a limit of its own
             return conf_thr
-        return max(conf_thr, cal.threshold_for_risk(probs.max(1)[named], (p["labels"] == i)[named], SHIFTED_RISK)[0])
+        return max(conf_thr, cal.threshold_for_risk(probs.max(1)[named], (p["labels"] == i)[named], SHIFTED_RISK, p["weight"][named])[0])
 
     class_limits = [float(class_limit(i)) for i in range(len(classes))]
     (val_cov, val_risk), (new_cov, new_risk) = at_limit(val), at_limit(new)

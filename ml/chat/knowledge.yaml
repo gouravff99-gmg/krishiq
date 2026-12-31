@@ -131,6 +131,44 @@ phrases:
   voice_not_heard: {en: "I did not hear anything. Tap the microphone and speak again.", kn: "ಏನೂ ಕೇಳಿಸಲಿಲ್ಲ. ಮೈಕ್ ಒತ್ತಿ ಮತ್ತೆ ಮಾತನಾಡಿ.", hi: "कुछ सुनाई नहीं दिया। माइक दबाकर फिर बोलें।"}
   voice_failed: {en: "Voice input did not work. Type your question instead.", kn: "ಧ್ವನಿ ಕೆಲಸ ಮಾಡಲಿಲ್ಲ. ಪ್ರಶ್ನೆಯನ್ನು ಬರೆಯಿರಿ.", hi: "आवाज़ से काम नहीं हुआ। सवाल लिखकर पूछें।"}
   voice_permission: {en: "Allow the microphone in the phone settings to ask by voice.", kn: "ಧ್ವನಿಯಿಂದ ಕೇಳಲು ಫೋನ್ ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ ಮೈಕ್ ಅನುಮತಿಸಿ.", hi: "आवाज़ से पूछने के लिए फोन की सेटिंग में माइक की अनुमति दें।"}
+  # reading answers aloud; "web_" texts are for the website only
+  speak: {en: "Speak", kn: "ಓದಿ ಹೇಳಿ", hi: "सुनाएं"}
+  pause: {en: "Pause", kn: "ವಿರಾಮ", hi: "रोकें"}
+  resume: {en: "Resume", kn: "ಮುಂದುವರಿಸಿ", hi: "जारी रखें"}
+  stop: {en: "Stop", kn: "ನಿಲ್ಲಿಸಿ", hi: "बंद करें"}
+  speak_wait: {en: "Getting ready…", kn: "ಸಿದ್ಧವಾಗುತ್ತಿದೆ…", hi: "तैयार हो रहा है…"}
+  voice_settings: {en: "Voice settings", kn: "ಧ್ವನಿ ಸೆಟ್ಟಿಂಗ್", hi: "आवाज़ की सेटिंग"}
+  language: {en: "Language", kn: "ಭಾಷೆ", hi: "भाषा"}
+  voice: {en: "Voice", kn: "ಧ್ವನಿ", hi: "आवाज़"}
+  female: {en: "Female voice", kn: "ಮಹಿಳೆಯ ಧ್ವನಿ", hi: "महिला की आवाज़"}
+  male: {en: "Male voice", kn: "ಪುರುಷನ ಧ್ವನಿ", hi: "पुरुष की आवाज़"}
+  voice_absent: {en: "Not available here in this language", kn: "ಈ ಭಾಷೆಯಲ್ಲಿ ಇಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ", hi: "इस भाषा में यहां उपलब्ध नहीं"}
+  voice_unnamed: {en: "The installed voice", kn: "ಇಲ್ಲಿರುವ ಧ್ವನಿ", hi: "यहां मौजूद आवाज़"}
+  voice_unnamed_note: {en: "It is not known whether this voice is male or female.", kn: "ಇದು ಪುರುಷನ ಧ್ವನಿಯೇ ಮಹಿಳೆಯ ಧ್ವನಿಯೇ ಎಂದು ತಿಳಿದಿಲ್ಲ.", hi: "यह पुरुष की आवाज़ है या महिला की, यह पता नहीं है।"}
+  preview: {en: "Preview", kn: "ಕೇಳಿ ನೋಡಿ", hi: "सुनकर देखें"}
+  preview_text: {en: "Namaskara! Ask me about your sugarcane leaves, and I will read the answer to you.", kn: "ನಮಸ್ಕಾರ! ನಿಮ್ಮ ಕಬ್ಬಿನ ಎಲೆಗಳ ಬಗ್ಗೆ ಕೇಳಿ, ಉತ್ತರವನ್ನು ನಾನು ಓದಿ ಹೇಳುತ್ತೇನೆ.", hi: "नमस्ते! अपने गन्ने की पत्तियों के बारे में पूछिए, जवाब इसी आवाज़ में सुनाया जाएगा।"}
+  speed: {en: "Speed", kn: "ವೇಗ", hi: "गति"}
+  slow: {en: "Slow", kn: "ನಿಧಾನ", hi: "धीमी"}
+  normal: {en: "Normal", kn: "ಸಾಮಾನ್ಯ", hi: "सामान्य"}
+  fast: {en: "Fast", kn: "ಬೇಗ", hi: "तेज़"}
+  install_voice: {en: "Install a voice", kn: "ಧ್ವನಿಯನ್ನು ಸ್ಥಾಪಿಸಿ", hi: "आवाज़ इंस्टॉल करें"}
+  speak_missing:
+    en: "This phone has no installed voice for this language. Install it under the phone's text-to-speech settings. The answer stays readable here."
+    kn: "ಈ ಫೋನ್‌ನಲ್ಲಿ ಈ ಭಾಷೆಯ ಧ್ವನಿ ಇಲ್ಲ. ಫೋನ್‌ನ ಪಠ್ಯದಿಂದ ಧ್ವನಿ (text-to-speech) ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ ಅದನ್ನು ಸ್ಥಾಪಿಸಿ. ಉತ್ತರವನ್ನು ಇಲ್ಲಿ ಓದಬಹುದು."
+    hi: "इस फोन में इस भाषा की आवाज़ नहीं है। फोन की टेक्स्ट-टू-स्पीच (text-to-speech) सेटिंग में उसे इंस्टॉल करें। जवाब यहां पढ़ा जा सकता है।"
+  speak_no_engine:
+    en: "This phone cannot read text aloud: no text-to-speech app is working."
+    kn: "ಈ ಫೋನ್ ಪಠ್ಯವನ್ನು ಓದಿ ಹೇಳಲು ಸಾಧ್ಯವಿಲ್ಲ: text-to-speech ಆ್ಯಪ್ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ."
+    hi: "यह फोन पढ़कर नहीं सुना सकता: कोई text-to-speech ऐप काम नहीं कर रहा है।"
+  speak_failed: {en: "Reading aloud did not work. Tap the button to try again.", kn: "ಓದಿ ಹೇಳಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಬಟನ್ ಒತ್ತಿ.", hi: "पढ़कर सुनाना नहीं हो सका। फिर कोशिश करने के लिए बटन दबाएं।"}
+  web_speak_missing:
+    en: "This device has no offline voice for this language, so the answer cannot be read aloud here. The KRISHIQ app on an Android phone can use the phone's own voices."
+    kn: "ಈ ಸಾಧನದಲ್ಲಿ ಈ ಭಾಷೆಯ ಆಫ್‌ಲೈನ್ ಧ್ವನಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಉತ್ತರವನ್ನು ಇಲ್ಲಿ ಓದಿ ಹೇಳಲು ಆಗುವುದಿಲ್ಲ. Android ಫೋನ್‌ನಲ್ಲಿರುವ KRISHIQ ಆಪ್ ಫೋನ್‌ನ ಧ್ವನಿಗಳನ್ನು ಬಳಸಬಲ್ಲದು."
+    hi: "इस डिवाइस में इस भाषा की ऑफलाइन आवाज़ नहीं है, इसलिए जवाब यहां पढ़कर नहीं सुनाया जा सकता। Android फोन पर KRISHIQ ऐप फोन की अपनी आवाज़ें इस्तेमाल कर सकता है।"
+  web_speak_unsupported:
+    en: "This browser cannot read text aloud. Open this page in Edge or Chrome."
+    kn: "ಈ ಬ್ರೌಸರ್ ಪಠ್ಯವನ್ನು ಓದಿ ಹೇಳಲು ಸಾಧ್ಯವಿಲ್ಲ. ಈ ಪುಟವನ್ನು Edge ಅಥವಾ Chrome ನಲ್ಲಿ ತೆರೆಯಿರಿ."
+    hi: "यह ब्राउज़र पढ़कर नहीं सुना सकता। यह पेज Edge या Chrome में खोलें।"
 answers:
   hello:
     en: "Hello! Ask me about sugarcane leaf diseases or about your last photo."

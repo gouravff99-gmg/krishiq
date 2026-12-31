@@ -1,0 +1,12 @@
+waiting for the charger
+waiting for the charger
+waiting for the charger
+waiting for the charger
+waiting for the charger
+waiting for the charger
+waiting for the charger
+waiting for the charger
+> ml.training.train --arch convnext --data v7/b
+{"epoch": 1, "train_loss": 2.3243802166184206, "val_acc": 0.25554484088717455, "val_macro_f1": 0.25757767724373787, "val_domain_acc": 0.8722902921771913, "epoch_seconds": 531.7751791477203}
+{"epoch": 2, "train_loss": 1.3127212536857622, "val_acc": 0.7782063645130183, "val_macro_f1": 0.6736825195043262, "val_domain_acc": 0.9731385485391141, "epoch_seconds": 1231.1121723651886}
+{"epoch": 3, "train_loss": 1.0929452363160557, "val_acc": 0.9006750241080038, "val_macro_f1": 0.8410738252999513, "val_domain_acc": 0.9886899151743638, "epoch_seconds": 1220.8430955410004}

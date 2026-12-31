@@ -29,7 +29,7 @@ from torch.nn import functional as F
 from timm.utils import ModelEmaV2
 from torch.utils.data import DataLoader, WeightedRandomSampler
 
-from ml.data_preprocessing.dataset import FOREIGN, ManifestDataset, MultiConditionDataset
+from ml.data_preprocessing.dataset import FOREIGN, SICK, UNNAMED, ManifestDataset, MultiConditionDataset
 from ml.data_preprocessing.transforms import train_transform
 from ml.paths import EXPERIMENTS, PROCESSED, ROOT
 from ml.training.models import ARCHS, build_model, device
@@ -43,9 +43,10 @@ def seed_all(seed: int) -> None:
     torch.manual_seed(seed)
 
 
-def load_split(split: str) -> tuple[pd.DataFrame, list[str]]:
-    df = pd.read_csv(PROCESSED / "splits.csv")
-    classes = json.loads((PROCESSED / "classes.json").read_text(encoding="utf-8"))
+def load_split(split: str, data: str = "") -> tuple[pd.DataFrame, list[str]]:
+    """data: a folder below dataset/processed, e.g. v7/b (ml/data_preprocessing/build_experiments.py)."""
+    df = pd.read_csv(PROCESSED / data / "splits.csv")
+    classes = json.loads((PROCESSED / data / "classes.json").read_text(encoding="utf-8"))
     return df[df.split == split].reset_index(drop=True), classes
 
 
@@ -63,14 +64,17 @@ def balanced_weights(df: pd.DataFrame, classes: list[str], per_class: int) -> tu
     return torch.tensor(w.to_numpy(), dtype=torch.double), round(w.sum())
 
 
-def two_head_loss(out: torch.Tensor, y: torch.Tensor, class_w: torch.Tensor, cfg: dict) -> torch.Tensor:
+def two_head_loss(out: torch.Tensor, y: torch.Tensor, class_w: torch.Tensor, cfg: dict, healthy: int = 0) -> torch.Tensor:
     """Disease loss + domain loss. Photos without a supported disease label (y < 0) get a uniform disease target
-    (outlier exposure, Hendrycks et al. 2019), so an unfamiliar condition ends in low confidence, not a wrong diagnosis."""
-    logp, known = F.log_softmax(out[:, :-1], 1), y >= 0
+    (outlier exposure, Hendrycks et al. 2019), so an unfamiliar condition ends in low confidence, not a wrong diagnosis.
+    Leaves called diseased without a name only teach "not healthy"; leaves nobody judged only teach "sugarcane"."""
+    logp, known = F.log_softmax(out[:, :-1].float(), 1), y >= 0
     n = logp.shape[1]
     target = torch.where(known[:, None], F.one_hot(y.clamp(min=0), n).to(logp.dtype), 1 / n)
     w = torch.where(known, class_w[y.clamp(min=0)], cfg["unfamiliar_weight"])
-    disease = (-(target * logp).sum(1) * w).sum() / w.sum()
+    w = torch.where(y == UNNAMED, 0.0, w)
+    each = torch.where(y == SICK, -torch.log1p(-logp[:, healthy].exp().clamp(max=1 - 1e-6)), -(target * logp).sum(1))
+    disease = (each * w).sum() / w.sum().clamp(min=1e-6)
     return disease + cfg["domain_weight"] * F.binary_cross_entropy_with_logits(out[:, -1], (y != FOREIGN).to(out.dtype))
 
 
@@ -104,6 +108,7 @@ def main() -> None:
     ap.add_argument("--resume", metavar="RUN_ID", help="continue an interrupted run from its last.pt")
     ap.add_argument("--head", choices=("single", "multi"), default="single", help="multi: several conditions can be present on one leaf")
     ap.add_argument("--views", type=int, help="show every disease this often over the whole training, in varied views (e.g. 10000)")
+    ap.add_argument("--data", default="", metavar="FOLDER", help="data set below dataset/processed, e.g. v7/b")
     ap.add_argument("--epochs", type=int)
     ap.add_argument("--max-batches", type=int, help="cap batches per epoch (pilot/smoke runs only)")
     ap.add_argument("--batch-size", type=int)
@@ -117,8 +122,8 @@ def main() -> None:
     dev = device()
     bs = args.batch_size or BATCH[dev.type]
 
-    train_df, classes = load_split("train")
-    val_df, _ = load_split("validation")
+    train_df, classes = load_split("train", args.data)
+    val_df, _ = load_split("validation", args.data)
     size = cfg["img_size"]
     multi = args.head == "multi"
     train_ds = (MultiConditionDataset if multi else ManifestDataset)(train_df, classes, train_transform(size, cfg["seed"]))
@@ -159,9 +164,9 @@ def main() -> None:
     if not args.resume:
         out.mkdir(parents=True)
     meta = {
-        "arch": args.arch, "head": args.head, "views_per_disease": args.views, "classes": classes, "batch_size": bs, "device": dev.type,
+        "arch": args.arch, "head": args.head, "views_per_disease": args.views, "data": args.data, "classes": classes, "batch_size": bs, "device": dev.type,
         "train_images": len(train_ds), "val_images": len(val_ds),
-        "dataset_version": (PROCESSED / "VERSION").read_text(encoding="utf-8").strip() if (PROCESSED / "VERSION").exists() else None,
+        "dataset_version": (PROCESSED / args.data / "VERSION").read_text(encoding="utf-8").strip() if (PROCESSED / args.data / "VERSION").exists() else None,
         "pilot": bool(args.max_batches), "torch": str(torch.__version__), "python": platform.python_version(),
         **cfg,
     }
@@ -198,7 +203,7 @@ def main() -> None:
                     break
                 x, y = x.to(dev), y.to(dev)
                 with torch.autocast(dev.type, enabled=dev.type in ("cuda", "xpu")):  # xpu defaults to bfloat16: no loss scaling needed
-                    loss = multi_condition_loss(model(x), y, t[0].to(dev), w, cfg) if multi else two_head_loss(model(x), y, w, cfg)
+                    loss = multi_condition_loss(model(x), y, t[0].to(dev), w, cfg) if multi else two_head_loss(model(x), y, w, cfg, classes.index("healthy"))
                 opt.zero_grad(set_to_none=True)
                 scaler.scale(loss).backward()
                 scaler.step(opt)

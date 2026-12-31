@@ -6,10 +6,10 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -24,9 +24,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -51,11 +48,16 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.krishiq.edge.AppViewModel
 import com.krishiq.edge.CHAT_LANG
 import com.krishiq.edge.R
+import com.krishiq.edge.SPEECH_RATE
+import com.krishiq.edge.VOICE_GENDER
 import com.krishiq.edge.chat.Lang
+import com.krishiq.edge.chat.Speaker
 import com.krishiq.edge.chat.Speech
 import com.krishiq.edge.chat.SpeechProblem
 
@@ -65,7 +67,8 @@ private const val MAX_QUESTION = 300
 fun ChatScreen(vm: AppViewModel) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val rows by vm.rows.collectAsStateWithLifecycle()
-    val lang = settings?.chatLang ?: return
+    val s = settings ?: return
+    val lang = s.chatLang
     val chat = vm.chatEngine
     val haptics = LocalHaptics.current
     val context = LocalContext.current
@@ -74,9 +77,16 @@ fun ChatScreen(vm: AppViewModel) {
     var listening by remember { mutableStateOf(false) }
     var problem by remember { mutableStateOf<String?>(null) }
 
+    var tuning by rememberSaveable { mutableStateOf(false) }
+
+    val speaker = remember { Speaker(context.applicationContext) { p, l -> problem = chat.phrase(p.phrase, l); haptics.error() } }
+    DisposableEffect(Unit) { onDispose(speaker::close) }
+    LifecycleEventEffect(Lifecycle.Event.ON_START) { speaker.refresh() } // a voice may have been installed meanwhile
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { speaker.pause() }
     val send = { question: String ->
         if (question.isNotBlank()) {
             haptics.tap()
+            speaker.stop()
             vm.ask(question.trim().take(MAX_QUESTION), lang, rows.firstOrNull())
             text = ""
             problem = null
@@ -96,27 +106,36 @@ fun ChatScreen(vm: AppViewModel) {
         })
     }
     DisposableEffect(Unit) { onDispose(speech::stop) }
-    val listen = { problem = null; listening = true; haptics.select(); speech.start(latest) }
+    val listen = { problem = null; listening = true; haptics.select(); speaker.stop(); speech.start(latest) }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         if (ok) listen() else problem = chat.phrase("voice_permission", latest)
     }
 
+    // the microphone must not hear the phone's own voice
+    LaunchedEffect(speaker.id) { if (speaker.id != null) { problem = null; speech.stop(); listening = false } }
+    val setLang = { l: Lang -> speech.stop(); listening = false; speaker.stop(); problem = null; vm.set(CHAT_LANG, l.name); Unit }
+
     val messages = vm.messages
+    val sick = chat.diseases.filter { it != "healthy" }
     LaunchedEffect(messages.size) { if (messages.isNotEmpty()) list.animateScrollToItem(messages.size) }
 
-    Page(stringResource(R.string.chat), onBack = null, scroll = false) {
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-            Lang.entries.forEachIndexed { i, l ->
-                SegmentedButton(l == lang, { haptics.select(); speech.stop(); listening = false; problem = null; vm.set(CHAT_LANG, l.name) },
-                    SegmentedButtonDefaults.itemShape(i, Lang.entries.size), Modifier.heightIn(min = 48.dp)) { Text(l.label, maxLines = 1) }
-            }
-        }
+    if (tuning) VoiceSettings(speaker, chat, s, problem, setLang, { speaker.stop(); vm.set(VOICE_GENDER, it.name) }, { speaker.stop(); vm.set(SPEECH_RATE, it.name) }) {
+        speaker.stop()
+        tuning = false
+    }
+    Page(stringResource(R.string.chat), onBack = null, scroll = false, actions = {
+        IconButton({ haptics.tap(); tuning = true }) { Icon(painterResource(R.drawable.ic_settings), chat.phrase("voice_settings", lang)) }
+    }) {
+        ChoiceRow(Lang.entries, lang, { it.label }, setLang)
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), list, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            item { Bubble(chat.phrase("welcome", lang), mine = false) }
+            item { Column { Bubble(chat.phrase("welcome", lang), mine = false); SpeakButton(speaker, chat, s, "welcome", chat.phrase("welcome", lang), lang) } }
             items(messages) { m ->
-                Bubble(m.text, m.mine)
-                if (m.choose) FlowRow(Modifier.padding(top = 6.dp), Arrangement.spacedBy(8.dp)) {
-                    chat.diseases.filter { it != "healthy" }.forEach { d -> SuggestionChip({ haptics.tap(); vm.pickTopic(d, m.lang) }, { Text(chat.name(d, m.lang)) }) }
+                Column {
+                    Bubble(m.text, m.mine)
+                    if (!m.mine) SpeakButton(speaker, chat, s, m, if (m.choose) (listOf(m.text) + sick.map { chat.name(it, m.lang) }).joinToString("\n") else m.text, m.lang)
+                    if (m.choose) FlowRow(Modifier.padding(top = 6.dp), Arrangement.spacedBy(8.dp)) {
+                        sick.forEach { d -> SuggestionChip({ haptics.tap(); speaker.stop(); vm.pickTopic(d, m.lang) }, { Text(chat.name(d, m.lang)) }) }
+                    }
                 }
             }
             if (messages.isEmpty()) item {

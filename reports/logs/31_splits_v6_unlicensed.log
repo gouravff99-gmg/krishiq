@@ -1,0 +1,112 @@
+auditing 2267 files
+source              original_label                      
+bandal_2024         Common Rust                              713
+                    Eyespot                                 1261
+                    Healthy                                 2057
+                    Leaf Mite                                  8
+                    Leaf Scorch                               12
+                    Mosaic Virus                              72
+                    Nitrogen Deficit                          10
+                    Potassium Deficit                       3415
+                    Red Rot                                 2725
+daphal_koli_2022    Healthy                                  597
+                    Mosaic                                   462
+                    RedRot                                   592
+                    Rust                                     589
+                    Yellow                                   505
+kolase_2025         Normal leaf                               49
+                    Red rot                                  197
+                    White leaf                                57
+mandya_vcfarm_2026  unlabelled                               407
+mangrule_2023       Early Shoot Borer                        293
+                    helathy jpeg                             246
+                    helthy jpg                                71
+                    red rot jpeg                              25
+                    red rot jpg                              266
+                    rust jpeg                                237
+                    rust jpg                                  19
+                    wolly aphid.216                          191
+neg_maize           health                                   114
+                    healthy                                  191
+                    mild                                     325
+                    moderate                                 121
+                    serious                                  149
+neg_maize_spots     Common Rust                              313
+                    Gray Leaf Spot                            87
+                    Healthy                                  345
+                    Northern Leaf Blight                      55
+neg_maize_tz        healthy                                  288
+                    mln                                      446
+                    msv                                       66
+neg_millet_bf       PESGL_DRECRO_exserohilum rostratum         9
+                    PESGL_MOESBU_smut                         95
+                    PESGL_PYRISP_ Pyricularia sp             106
+                    PESGL_SCLPGR_Sclerospora graminicola      30
+                    PESGL_healthy leaves                      41
+neg_openimages      neg_openimages                          1270
+neg_rice            Bacterialblight                          205
+                    Brownspot                                208
+                    Leafsmut                                 187
+neg_sorghum         Anthracnose and Red Rot                    4
+                    Cereal Grain molds                       278
+                    Covered Kernel smut                       60
+                    Head Smut                                 95
+                    Rust                                      82
+                    loose smut                               381
+ood_dtd             ood_dtd                                  600
+ood_flowers102      ood_flowers102                           600
+ood_maize_cn        Bipolaris_Maydis                          74
+                    Common_Rust                               62
+                    Curvularia_Lunata(wakker)boed_Spot        70
+                    Northern-Leaf-Blight                      68
+                    Own-Spot                                  55
+                    Sheath-Blight                             71
+ood_millet          Healthy                                   28
+                    blast                                    224
+                    rust                                     148
+ood_people          ood_people                               250
+ood_rice_bd         bacterial_leaf_blight                     65
+                    brown_spot                                97
+                    healthy                                   54
+                    leaf_blast                                64
+                    leaf_scald                                56
+                    narrow_brown_spot                         64
+shikalgar_2024      BrownRust                                509
+                    Dried Leaves                             473
+                    Healthy Leaves                           456
+                    Mawa                                     433
+                    Mites                                    363
+                    RedSpot                                  601
+                    YellowLeaf                               523
+spbdd_2026          Healthy                                  998
+                    Mild                                     797
+                    Moderate                                  35
+                    Severe                                    30
+sugarcaneld_bd      EyeSpot                                   75
+                    Healthy                                  213
+                    RedLeafSpot                               43
+                    RedRot                                   224
+                    RingSpot                                  83
+thite_dib2024       Banded Chlorosis                         471
+                    Brown Spot                              1722
+                    BrownRust                                314
+                    Dried                                    343
+                    Grassy shoot                             346
+                    Healthy                                  430
+                    Pokkah Boeng                             297
+                    Sett Rot                                 652
+                    Smut                                     316
+                    Viral Disease                            663
+                    Yellow Leaf                             1194
+flag counts: {'blurry': 5671, '': 2158, 'dark': 52, 'overexposed': 19}
+17063 near/exact pairs; exact=3396 label_conflicts=1036 cross_source=14
+35881 readable images -> 28773 groups (2946 with >1 member)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\G M GOURAV\Desktop\krishiq-main\ml\data_preprocessing\build_splits.py", line 226, in <module>
+    main()
+  File "C:\Users\G M GOURAV\Desktop\krishiq-main\ml\data_preprocessing\build_splits.py", line 212, in main
+    assert (inner.groupby("dup_group").split.nunique() == 1).all(), "duplicate group leaked across splits"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: duplicate group leaked across splits

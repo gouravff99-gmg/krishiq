@@ -17,12 +17,12 @@ def probabilities(logits: np.ndarray, t: float = 1.0, multi: bool = False) -> np
     return 1 / (1 + np.exp(-np.clip(logits / t, -60, 60))) if multi else softmax(logits, t)
 
 
-def nll(logits: np.ndarray, y: np.ndarray, t: float) -> float:
+def nll(logits: np.ndarray, y: np.ndarray, t: float, weights: np.ndarray | None = None) -> float:
     p = softmax(logits, t)
-    return float(-np.log(np.clip(p[np.arange(len(y)), y], 1e-12, None)).mean())
+    return float(-np.average(np.log(np.clip(p[np.arange(len(y)), y], 1e-12, None)), weights=weights))
 
 
-def fit_temperature(logits: np.ndarray, y: np.ndarray, multi: bool = False) -> float:
+def fit_temperature(logits: np.ndarray, y: np.ndarray, multi: bool = False, weights: np.ndarray | None = None) -> float:
     """Temperature scaling (Guo et al. 2017): one scalar fitted by NLL on the validation split.
     multi: fitted so that the confidence of the leading condition says how often it is right."""
     if multi:
@@ -30,10 +30,10 @@ def fit_temperature(logits: np.ndarray, y: np.ndarray, multi: bool = False) -> f
 
         def loss(t: float) -> float:
             p = np.clip(probabilities(top, t, True), 1e-12, 1 - 1e-12)
-            return float(-np.where(hit, np.log(p), np.log(1 - p)).mean())
+            return float(-np.average(np.where(hit, np.log(p), np.log(1 - p)), weights=weights))
 
         return float(minimize_scalar(loss, bounds=(0.05, 20.0), method="bounded").x)
-    return float(minimize_scalar(lambda t: nll(logits, y, t), bounds=(0.05, 20.0), method="bounded").x)
+    return float(minimize_scalar(lambda t: nll(logits, y, t, weights), bounds=(0.05, 20.0), method="bounded").x)
 
 
 def ece(probs: np.ndarray, y: np.ndarray, bins: int = 15) -> float:
@@ -67,12 +67,14 @@ def limits(op: dict, n: int) -> np.ndarray:
     return np.asarray(op.get("class_limits") or [op["confidence_threshold"]] * n, float)
 
 
-def threshold_for_risk(conf: np.ndarray, correct: np.ndarray, target_risk: float) -> tuple[float, float, float]:
+def threshold_for_risk(conf: np.ndarray, correct: np.ndarray, target_risk: float, weights: np.ndarray | None = None) -> tuple[float, float, float]:
     """Smallest confidence threshold whose accepted set has selective risk <= target (max coverage).
+    weights: how much each photo counts, e.g. so that every farm counts the same.
     Returns (threshold, coverage, achieved_risk). Falls back to the most confident sample's score."""
     order = np.argsort(-conf)
     c, ok = conf[order], correct[order]
-    risk = np.cumsum(~ok) / np.arange(1, len(c) + 1)
+    w = np.ones(len(c)) if weights is None else weights[order]
+    risk = np.cumsum(w * ~ok) / np.cumsum(w)
     feasible = np.nonzero(risk <= target_risk)[0]
     k = feasible.max() if len(feasible) else 0
     return float(c[k]), float((k + 1) / len(c)), float(risk[k])

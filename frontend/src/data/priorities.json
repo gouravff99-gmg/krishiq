@@ -1,0 +1,89 @@
+{
+  "karnataka": {
+    "healthy": 944,
+    "diseased_unnamed": 1000,
+    "disease_named": 0
+  },
+  "conditions": [
+    {
+      "id": "smut",
+      "name": "Smut",
+      "photograph": "Shoot tip (whip)",
+      "photos": 206,
+      "sources": 1,
+      "scenes": 56
+    },
+    {
+      "id": "pokkah_boeng",
+      "name": "Pokkah boeng",
+      "photograph": "Top leaves / spindle",
+      "photos": 290,
+      "sources": 1,
+      "scenes": 98
+    },
+    {
+      "id": "banded_chlorosis",
+      "name": "Banded chlorosis",
+      "photograph": "Leaf",
+      "photos": 379,
+      "sources": 1,
+      "scenes": 110
+    },
+    {
+      "id": "grassy_shoot",
+      "name": "Grassy shoot",
+      "photograph": "Whole clump",
+      "photos": 346,
+      "sources": 1,
+      "scenes": 133
+    },
+    {
+      "id": "sett_rot",
+      "name": "Sett rot (pineapple disease)",
+      "photograph": "Leaf / young plant",
+      "photos": 652,
+      "sources": 1,
+      "scenes": 220
+    },
+    {
+      "id": "brown_spot",
+      "name": "Brown spot",
+      "photograph": "Leaf",
+      "photos": 1386,
+      "sources": 1,
+      "scenes": 371
+    },
+    {
+      "id": "mosaic",
+      "name": "Mosaic (viral)",
+      "photograph": "Leaf",
+      "photos": 916,
+      "sources": 3,
+      "scenes": 535
+    },
+    {
+      "id": "yellow_leaf",
+      "name": "Yellow leaf disease",
+      "photograph": "Leaf (midrib)",
+      "photos": 1845,
+      "sources": 3,
+      "scenes": 1006
+    },
+    {
+      "id": "rust",
+      "name": "Rust (species not determined)",
+      "photograph": "Leaf",
+      "photos": 1583,
+      "sources": 5,
+      "scenes": 1226
+    },
+    {
+      "id": "red_rot",
+      "name": "Red rot",
+      "photograph": "Leaf midrib / split stalk",
+      "photos": 2523,
+      "sources": 5,
+      "scenes": 2361
+    }
+  ]
+}

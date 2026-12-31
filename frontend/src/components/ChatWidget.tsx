@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from "react";
+import { useSpeaker } from "../hooks/useSpeaker";
 import { ChatEngine, LANGS, languageOf, lastScan, type Lang } from "../utils/chat";
+import { RATES, type Gender, type Rate } from "../utils/speech";
+import { Icon } from "./Icon";
+import { SpeakButton, VoiceSettings } from "./VoiceSettings";
 
 type Message = { text: string; mine: boolean; lang: Lang; choose?: boolean };
 // Not in TypeScript's DOM types; Chrome, Edge and Safari have it, Firefox does not, Brave has it but blocks it.
@@ -15,6 +19,9 @@ const speechApi = () => {
 
 const MAX = 300;
 const LANG_KEY = "krishik-chat-lang";
+const VOICE_KEY = "krishik-chat-voice";
+const RATE_KEY = "krishik-chat-rate";
+const firstRate = () => (Object.keys(RATES) as Rate[]).find((r) => r === localStorage.getItem(RATE_KEY)) ?? "normal";
 const firstLang = (): Lang => {
   const wanted = localStorage.getItem(LANG_KEY) ?? navigator.language.slice(0, 2);
   return LANGS.find((l) => l.id === wanted)?.id ?? "en";
@@ -29,6 +36,10 @@ export function ChatWidget() {
   const [text, setText] = useState("");
   const [listening, setListening] = useState(false);
   const [note, setNote] = useState<string | null>(null);
+  const [gender, setGender] = useState<Gender>(() => (localStorage.getItem(VOICE_KEY) === "male" ? "male" : "female"));
+  const [rate, setRate] = useState<Rate>(firstRate);
+  const [tuning, setTuning] = useState(false);
+  const speaker = useSpeaker((problem, l) => setNote(engine!.phrase(problem, l)));
   const topic = useRef<string | null>(null);
   const pending = useRef("what");
   const recogniser = useRef<Recogniser | null>(null);
@@ -44,12 +55,26 @@ export function ChatWidget() {
   useEffect(() => { end.current?.scrollIntoView?.({ block: "nearest" }); }, [messages, engine]);
   useEffect(() => { if (open && engine) input.current?.focus(); }, [open, engine]);
   useEffect(() => () => recogniser.current?.abort(), []);
+  useEffect(() => { if (speaker.now) recogniser.current?.abort(); }, [speaker.now]); // the microphone must not hear the answer
 
   const choose = (l: Lang) => {
     recogniser.current?.abort();
+    speaker.stop();
     localStorage.setItem(LANG_KEY, l);
     setLang(l);
     setNote(null);
+  };
+
+  /** A new voice or speed is heard from the next tap on. */
+  const tune = (key: string, value: string) => {
+    speaker.stop();
+    localStorage.setItem(key, value);
+  };
+  const close = () => {
+    recogniser.current?.abort();
+    speaker.stop();
+    setTuning(false);
+    setOpen(false);
   };
 
   const ask = (question: string) => {
@@ -59,6 +84,7 @@ export function ChatWidget() {
     const r = engine.reply(q, l, topic.current, lastScan.current);
     topic.current = r.topic;
     if (r.choose) pending.current = engine.understand(q).ask;
+    speaker.stop();
     setMessages((m) => [...m, { text: q, mine: true, lang: l }, { text: r.text, mine: false, lang: l, choose: r.choose }]);
     setText("");
     setNote(null);
@@ -67,6 +93,7 @@ export function ChatWidget() {
   const pick = (disease: string, l: Lang) => {
     if (!engine) return;
     topic.current = disease;
+    speaker.stop();
     setMessages((m) => [...m, { text: engine.name(disease, l), mine: true, lang: l }, { text: engine.explain(disease, pending.current, l), mine: false, lang: l }]);
   };
 
@@ -75,6 +102,7 @@ export function ChatWidget() {
     if (listening) return recogniser.current?.abort();
     const Api = speechApi();
     if (!Api) return setNote(engine.phrase("web_voice_missing", lang));
+    speaker.stop(); // or the microphone hears it
     const r = new Api();
     r.lang = LANGS.find((l) => l.id === lang)!.speech;
     r.interimResults = true;
@@ -90,6 +118,8 @@ export function ChatWidget() {
     r.start();
   };
 
+  const sick = engine?.diseases.filter((d) => d !== "healthy") ?? [];
+
   if (!open)
     return (
       <button type="button" onClick={() => setOpen(true)}
@@ -100,7 +130,7 @@ export function ChatWidget() {
     );
 
   return (
-    <section role="dialog" aria-label="Assistant" onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+    <section role="dialog" aria-label="Assistant" onKeyDown={(e) => e.key === "Escape" && close()}
       className="fixed inset-x-0 bottom-0 z-20 flex h-[min(85dvh,640px)] flex-col rounded-t-2xl border border-line bg-paper shadow-2xl sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-[410px] sm:rounded-2xl">
       <header className="flex items-center justify-between gap-2 border-b border-line px-3 py-2">
         <div className="flex gap-1" role="group" aria-label="Language">
@@ -111,23 +141,39 @@ export function ChatWidget() {
             </button>
           ))}
         </div>
-        <button type="button" onClick={() => setOpen(false)} aria-label="Close assistant" className="grid size-11 place-items-center rounded-md text-ink-soft hover:bg-field-100">
-          <Icon d={["M6 6l12 12", "M18 6L6 18"]} />
-        </button>
+        <div className="flex">
+          <button type="button" onClick={() => setTuning(!tuning)} disabled={!engine} aria-expanded={tuning} aria-label={engine?.phrase("voice_settings", lang) ?? "Voice settings"}
+            className={`grid size-11 place-items-center rounded-md ${tuning ? "bg-field-100 text-field-800" : "text-ink-soft hover:bg-field-100"}`}>
+            <Icon d={["M4 7h8", "M17 7h3", "M12 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0", "M4 17h3", "M12 17h8", "M7 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"]} />
+          </button>
+          <button type="button" onClick={close} aria-label="Close assistant" className="grid size-11 place-items-center rounded-md text-ink-soft hover:bg-field-100">
+            <Icon d={["M6 6l12 12", "M18 6L6 18"]} />
+          </button>
+        </div>
       </header>
+      {tuning && engine && (
+        <VoiceSettings engine={engine} lang={lang} speaker={speaker} rate={rate} gender={gender}
+          onGender={(g) => { tune(VOICE_KEY, g); setGender(g); }} onRate={(r) => { tune(RATE_KEY, r); setRate(r); }} />
+      )}
 
       <div className="flex-1 space-y-3 overflow-y-auto p-4" role="log" aria-live="polite">
         {failed && <p role="alert" className="rounded-lg bg-alert-100 p-3 text-sm text-alert-700">The assistant could not be loaded. Reload the page.</p>}
         {!engine && !failed && <p role="status" className="text-sm text-ink-mute">…</p>}
-        {engine && <Bubble text={engine.phrase("welcome", lang)} lang={lang} />}
+        {engine && (
+          <div>
+            <Bubble text={engine.phrase("welcome", lang)} lang={lang} />
+            <SpeakButton engine={engine} lang={lang} speaker={speaker} rate={rate} gender={gender} id="welcome" text={engine.phrase("welcome", lang)} />
+          </div>
+        )}
         {engine && messages.length === 0 && (
           <Chips items={["try_1", "try_2", "try_3"].map((id) => engine.phrase(id, lang))} onPick={ask} />
         )}
         {engine && messages.map((m, i) => (
           <div key={i} className="space-y-2">
             <Bubble {...m} />
-            {m.choose && <Chips items={engine.diseases.filter((d) => d !== "healthy").map((d) => engine.name(d, m.lang))}
-              onPick={(_, n) => pick(engine.diseases.filter((d) => d !== "healthy")[n], m.lang)} />}
+            {!m.mine && <SpeakButton engine={engine} lang={m.lang} speaker={speaker} rate={rate} gender={gender} id={`${i}`}
+              text={m.choose ? [m.text, ...sick.map((d) => engine.name(d, m.lang))].join("\n") : m.text} />}
+            {m.choose && <Chips items={sick.map((d) => engine.name(d, m.lang))} onPick={(_, n) => pick(sick[n], m.lang)} />}
           </div>
         ))}
         <div ref={end} />
@@ -150,12 +196,6 @@ export function ChatWidget() {
     </section>
   );
 }
-
-const Icon = ({ d }: { d: string[] }) => (
-  <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    {d.map((p) => <path key={p} d={p} />)}
-  </svg>
-);
 
 const Bubble = ({ text, mine, lang }: { text: string; mine?: boolean; lang: Lang }) => (
   <p lang={lang} className={`w-fit max-w-[90%] whitespace-pre-line rounded-2xl px-4 py-2.5 text-[0.95rem] leading-relaxed ${mine ? "ml-auto bg-field-800 text-white" : "border border-line bg-surface text-ink"}`}>

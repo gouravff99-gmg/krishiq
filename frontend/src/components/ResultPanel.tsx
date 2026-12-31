@@ -26,7 +26,8 @@ function ConfidenceBar({ value, threshold }: { value: number; threshold: number 
 }
 
 export function ResultPanel({ result, previewUrl }: { result: PredictResponse; previewUrl: string }) {
-  const s = STATUS[result.status];
+  const suspicion = Boolean(result.guidance?.confirmation);
+  const s = suspicion ? { ...STATUS.uncertain, label: "Warning sign" } : STATUS[result.status];
   const possible = result.status === "uncertain" && result.predicted_class ? [result.predicted_class, ...result.alternatives] : result.alternatives;
 
   return (
@@ -40,6 +41,7 @@ export function ResultPanel({ result, previewUrl }: { result: PredictResponse; p
         {result.predicted_class && (
           <p className="mt-3 font-display text-3xl font-semibold leading-tight text-field-900" data-testid="predicted-class">
             {result.status === "uncertain" && <span className="block text-base font-medium text-caution-700">Most likely, not confirmed</span>}
+            {suspicion && <span className="block text-base font-medium text-caution-700">Signs that fit, not confirmed</span>}
             {result.predicted_class.display_name}
           </p>
         )}

@@ -218,7 +218,7 @@ datasets:
     licence: MIT, as stated by the publisher
     role: train_pool
     mixed_labels: true
-    note: 10,273 field photos, stretched to 640 px, no augmentation. Place and labelling method are not stated. Many leaves show spots and a red midrib together. Eye spot and potassium shortage are not supported classes.
+    note: 10,273 files, but only about 5,150 photos, stretched to 640 px. The second half of every class is the first half turned by 180 degrees; ml/data_validation/leakage.py removes it. Place and labelling method are not stated. Many leaves show spots and a red midrib together. Eye spot and potassium shortage are not supported classes.
 
   - key: soundar_2022
     folder: source_16_soundar

@@ -19,6 +19,7 @@ class Guidance(BaseModel):
     summary: str
     next_steps: list[str]
     image_view: str
+    confirmation: str | None = None  # set when a photo can only raise a suspicion; says how the condition is confirmed
 
 
 class Uncertainty(BaseModel):

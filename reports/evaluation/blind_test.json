@@ -260,5 +260,250 @@
         }
       }
     }
+  },
+  "convnext_20261230-224340": {
+    "model": "convnext_20261230-224340",
+    "threshold": 0.6475338339805603,
+    "sources": {
+      "alikhan": {
+        "photos": 979,
+        "scenes": 957,
+        "accuracy": 0.9152196118488254,
+        "accuracy_95ci": [
+          0.8964085365853659,
+          0.9324479909074355
+        ],
+        "balanced_accuracy": 0.9151593435945378,
+        "confident": 0.0,
+        "confident_right": null,
+        "classes": {
+          "healthy": {
+            "photos": 488,
+            "scenes": 473,
+            "recall": 0.8954918032786885,
+            "recall_95ci": [
+              0.86720950105435,
+              0.9227557411273486
+            ],
+            "precision": 0.9956896551724138,
+            "answered": {
+              "healthy": 437,
+              "refused": 26,
+              "red_rot": 11,
+              "mosaic": 7,
+              "rust": 5,
+              "smut": 1,
+              "yellow_leaf": 1
+            }
+          },
+          "red_rot": {
+            "photos": 491,
+            "scenes": 484,
+            "recall": 0.9348268839103869,
+            "recall_95ci": [
+              0.910926657414327,
+              0.9554678362573099
+            ],
+            "precision": 0.9765957446808511,
+            "answered": {
+              "red_rot": 459,
+              "rust": 27,
+              "healthy": 2,
+              "yellow_leaf": 2,
+              "dried_leaf": 1
+            }
+          }
+        }
+      },
+      "rushizzz": {
+        "photos": 370,
+        "scenes": 78,
+        "accuracy": 0.6027027027027027,
+        "accuracy_95ci": [
+          0.5,
+          0.7016227239116369
+        ],
+        "balanced_accuracy": 0.6137101534828807,
+        "confident": 0.0,
+        "confident_right": null,
+        "classes": {
+          "healthy": {
+            "photos": 60,
+            "scenes": 8,
+            "recall": 0.9333333333333333,
+            "recall_95ci": [
+              0.8888888888888888,
+              0.9811408106219427
+            ],
+            "precision": 0.43410852713178294,
+            "answered": {
+              "healthy": 56,
+              "mosaic": 3,
+              "brown_spot": 1
+            }
+          },
+          "mosaic": {
+            "photos": 84,
+            "scenes": 24,
+            "recall": 0.08333333333333333,
+            "recall_95ci": [
+              0.015151515151515152,
+              0.1415115211220571
+            ],
+            "precision": 0.7,
+            "answered": {
+              "healthy": 57,
+              "rust": 17,
+              "mosaic": 7,
+              "red_rot": 2,
+              "yellow_leaf": 1
+            }
+          },
+          "red_rot": {
+            "photos": 121,
+            "scenes": 33,
+            "recall": 0.5619834710743802,
+            "recall_95ci": [
+              0.47058823529411764,
+              0.67073973042362
+            ],
+            "precision": 0.9577464788732394,
+            "answered": {
+              "red_rot": 68,
+              "rust": 42,
+              "healthy": 5,
+              "yellow_leaf": 3,
+              "brown_spot": 2,
+              "dried_leaf": 1
+            }
+          },
+          "rust": {
+            "photos": 105,
+            "scenes": 13,
+            "recall": 0.8761904761904762,
+            "recall_95ci": [
+              0.7735542261082988,
+              0.9756242740998837
+            ],
+            "precision": 0.609271523178808,
+            "answered": {
+              "rust": 92,
+              "healthy": 11,
+              "yellow_leaf": 1,
+              "red_rot": 1
+            }
+          }
+        },
+        "not_sugarcane": {
+          "photos": 496,
+          "refused": 0.996,
+          "uncertain": 0.004
+        }
+      },
+      "soundar": {
+        "photos": 200,
+        "scenes": 199,
+        "accuracy": 0.755,
+        "accuracy_95ci": [
+          0.6934673366834171,
+          0.8168316831683168
+        ],
+        "balanced_accuracy": 0.755,
+        "confident": 0.0,
+        "confident_right": null,
+        "classes": {
+          "healthy": {
+            "photos": 100,
+            "scenes": 99,
+            "recall": 0.84,
+            "recall_95ci": [
+              0.7646476412347116,
+              0.9090909090909091
+            ],
+            "precision": 1.0,
+            "answered": {
+              "healthy": 84,
+              "mosaic": 10,
+              "yellow_leaf": 2,
+              "rust": 2,
+              "refused": 2
+            }
+          },
+          "red_rot": {
+            "photos": 100,
+            "scenes": 100,
+            "recall": 0.67,
+            "recall_95ci": [
+              0.57,
+              0.76
+            ],
+            "precision": 1.0,
+            "answered": {
+              "red_rot": 67,
+              "rust": 13,
+              "brown_spot": 13,
+              "yellow_leaf": 4,
+              "banded_chlorosis": 1,
+              "mosaic": 1,
+              "smut": 1
+            }
+          }
+        },
+        "unsupported": {
+          "photos": 100,
+          "uncertain": 1.0
+        }
+      },
+      "spbdd": {
+        "photos": 316,
+        "scenes": 137,
+        "accuracy": 0.43354430379746833,
+        "accuracy_95ci": [
+          0.35064935064935066,
+          0.5191768861111841
+        ],
+        "balanced_accuracy": 0.4016333938294011,
+        "confident": 0.0,
+        "confident_right": null,
+        "classes": {
+          "healthy": {
+            "photos": 171,
+            "scenes": 66,
+            "recall": 0.7894736842105263,
+            "recall_95ci": [
+              0.7113239966284122,
+              0.8627478991596639
+            ],
+            "precision": 0.6083333333333333,
+            "answered": {
+              "healthy": 135,
+              "mosaic": 19,
+              "refused": 14,
+              "brown_spot": 2,
+              "red_rot": 1
+            }
+          },
+          "pokkah_boeng": {
+            "photos": 145,
+            "scenes": 71,
+            "recall": 0.013793103448275862,
+            "recall_95ci": [
+              0.0,
+              0.03571428571428571
+            ],
+            "precision": 1.0,
+            "answered": {
+              "healthy": 83,
+              "mosaic": 19,
+              "refused": 19,
+              "yellow_leaf": 14,
+              "red_rot": 7,
+              "pokkah_boeng": 2,
+              "rust": 1
+            }
+          }
+        }
+      }
+    }
   }
 }

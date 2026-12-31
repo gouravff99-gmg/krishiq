@@ -1,0 +1,11 @@
+source_id,district,taluk,place,collected,photos,plant_part,labels,expert_status,licence,contact,use
+mandya_leaf_stalk_2026/healthy,Mandya,Pandavapura,not stated,"21 Feb, 1 Mar, 5 Mar 2026",944 (56 more have no camera data),leaf,"healthy, by growers",not checked,CC BY 4.0,"authors, via the dataset page","526 training C, 418 locked Karnataka test"
+mandya_leaf_stalk_2026/diseased,Mandya,Pandavapura,not stated,"21 Feb, 1 Mar, 5 Mar 2026",1000,leaf,"diseased, by growers; disease not named",review folder can be made,CC BY 4.0,"authors, via the dataset page","466 training C as 'not healthy', 534 locked Karnataka test"
+mandya_leaf_stalk_2026/stalks,Mandya,Pandavapura,not stated,not checked,"about 2000, not downloaded",stalk,"healthy or diseased, by growers",not checked,CC BY 4.0,"authors, via the dataset page",not used; look at them for red rot and wilt
+mandya_vcfarm_2026,Mandya,Mandya,V.C. Farm,12 Sep and 1 Nov 2025 (sample),"3388, of which 407 downloaded",leaf,none,not checked,CC BY 4.0,"authors, via zenodo.org/records/18930856",407 training C as 'sugarcane'; the rest untouched for a named test
+uas_mandya_2940,"Mandya and Bengaluru, per the authors",not stated,not stated,not stated,"2940, per the authors; not received",leaf,"5 diseases and healthy, with pathologists, per the authors","claimed by the authors, not verified",none stated,to be found: github.com/ShakirKhurshid/pytorch-sugarcane,request prepared: documentation/outreach/UAS_MANDYA_REQUEST.md
+planned_belagavi,Belagavi,,,,0,,,,,,
+planned_bagalkot,Bagalkot,,,,0,,,,,,
+planned_vijayapura,Vijayapura,,,,0,,,,,,
+planned_mysuru,Mysuru,,,,0,,,,,,
+planned_davangere,Davangere,,,,0,,,,,,

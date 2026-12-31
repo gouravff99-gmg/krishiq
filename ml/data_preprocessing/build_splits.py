@@ -199,6 +199,13 @@ def main() -> None:
         "path": out_paths, "label": df.label, "split": df.split, "source": df.source,
         "original_label": df.original_label, "dup_group": df.dup_group, "raw_path": df.path,
     }).sort_values(["split", "label", "path"])
+    # leakage self-check, before anything is written: no duplicate group in more than one of train/validation/test
+    inner = splits[splits.split.isin(["train", "validation", "test"])]
+    assert (inner.groupby("dup_group").split.nunique() == 1).all(), "duplicate group leaked across splits"
+    outer = splits[splits.split.isin(["external", "calibration"])]
+    assert not set(outer.dup_group) & set(inner.dup_group), "external leaked"
+    assert (outer.groupby("dup_group").split.nunique() == 1).all(), "calibration source leaked into the external test"
+
     PROCESSED.mkdir(parents=True, exist_ok=True)
     splits.to_csv(PROCESSED / "splits.csv", index=False)
     classes = sorted(c for c in splits[splits.split == "train"].label.unique()
@@ -206,13 +213,6 @@ def main() -> None:
     (PROCESSED / "classes.json").write_text(json.dumps(classes, indent=2), encoding="utf-8")
     digest = hashlib.sha256(splits[["path", "label", "split"]].to_csv(index=False).encode()).hexdigest()[:12]
     (PROCESSED / "VERSION").write_text(f"{date.today()}-{digest}\n", encoding="utf-8")
-
-    # leakage self-check: no duplicate group in more than one of train/validation/test
-    inner = splits[splits.split.isin(["train", "validation", "test"])]
-    assert (inner.groupby("dup_group").split.nunique() == 1).all(), "duplicate group leaked across splits"
-    outer = splits[splits.split.isin(["external", "calibration"])]
-    assert not set(outer.dup_group) & set(inner.dup_group), "external leaked"
-    assert (outer.groupby("dup_group").split.nunique() == 1).all(), "calibration source leaked into the external test"
 
     log["final_counts"] = splits.groupby("split").size().to_dict()
     log["classes"] = classes

@@ -13,6 +13,7 @@ from ml.data_preprocessing.transforms import load_rgb
 from ml.paths import ROOT
 
 UNFAMILIAR, FOREIGN = -1, -2  # sugarcane without a supported label; not sugarcane at all
+SICK, UNNAMED = -3, -4  # sugarcane that growers called diseased without naming the disease; sugarcane nobody has judged
 MIXED_SOURCES = {d["key"] for d in yaml.safe_load((ROOT / "ml/configs/datasets.yaml").read_text(encoding="utf-8"))["datasets"] if d.get("mixed_labels")}
 COMMON = {"rust", "red_rot", "yellow_leaf", "dried_leaf", "brown_spot"}  # conditions that share a leaf in the field
 
@@ -21,7 +22,10 @@ class ManifestDataset(Dataset):
     def __init__(self, df: pd.DataFrame, classes: list[str], transform):
         self.paths = [str(ROOT / p) for p in df.path]
         idx = {c: i for i, c in enumerate(classes)}
-        self.labels = torch.tensor([FOREIGN if c == NOT_SUGARCANE else idx.get(c, UNFAMILIAR) for c in df.label], dtype=torch.long)
+        idx |= {NOT_SUGARCANE: FOREIGN, UNLABELLED: UNNAMED}
+        labels = df.label.map(idx).fillna(UNFAMILIAR).astype(int)
+        labels[(df.label == UNLABELLED) & df.get("original_label", df.label).eq("DISEASED LEAF")] = SICK
+        self.labels = torch.tensor(labels.to_numpy(), dtype=torch.long)
         self.transform = transform
 
     def __len__(self) -> int:
@@ -40,15 +44,12 @@ class MultiConditionDataset(ManifestDataset):
         super().__init__(df, classes, transform)
         self.classes, self.spots, self.joined = classes, spots, joined
         self.mixed = df.source.isin(MIXED_SOURCES).to_numpy()
-        self.unlabelled = (df.label == UNLABELLED).to_numpy()
-        # growers called these leaves diseased without naming the disease: "not healthy" is all they teach
-        self.sick = self.unlabelled & df.get("original_label", df.label).eq("DISEASED LEAF").to_numpy()
         self.known = torch.nonzero(self.labels >= 0).flatten()
 
     def _one(self, i: int, rng: np.random.Generator):
         img, y = load_rgb(self.paths[i]), int(self.labels[i])
-        t = torch.full((len(self.classes),), -1.0 if self.unlabelled[i] else 0.0)
-        if self.sick[i]:
+        t = torch.full((len(self.classes),), -1.0 if y in (SICK, UNNAMED) else 0.0)
+        if y == SICK:  # "not healthy" is all these leaves teach
             t[self.classes.index("healthy")] = 0
         name = self.classes[y] if y >= 0 else ""
         if self.mixed[i] and name != "healthy":  # one label, but often more than one condition on the leaf

@@ -1,5 +1,7 @@
 # Photo account
 
+> **Superseded on 31 December 2026.** An audit found 5,096 turned copies and locked test photos in this set. Use [V2_DATASET_AUDIT.md](V2_DATASET_AUDIT.md).
+
 Counted from the files on 31 December 2026, training set `2026-12-31-55de46cd2214` (second training run).
 A photo counts once; copies are left out. "Different scenes" groups near-identical shots, and says more about the value of a class than the number of photos.
 

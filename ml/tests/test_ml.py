@@ -147,7 +147,7 @@ def test_domain_threshold_never_refuses_likely_sugarcane():
 def test_two_head_loss_keeps_the_tasks_apart():
     import torch
 
-    from ml.data_preprocessing.dataset import FOREIGN, UNFAMILIAR
+    from ml.data_preprocessing.dataset import FOREIGN, SICK, UNFAMILIAR, UNNAMED
     from ml.training.train import two_head_loss
 
     cfg, w = {"domain_weight": 1.0, "unfamiliar_weight": 0.5}, torch.ones(3)
@@ -159,6 +159,13 @@ def test_two_head_loss_keeps_the_tasks_apart():
         worse[row] = torch.tensor(bad)
         assert two_head_loss(worse, y, w, cfg) > two_head_loss(good, y, w, cfg) + 0.5
     assert torch.isfinite(two_head_loss(good[2:], y[2:], w, cfg))  # a batch without any disease label
+    sick, unnamed = torch.tensor([SICK]), torch.tensor([UNNAMED])
+    healthy, red, blue = torch.tensor([[[9.0, 0, 0, 9]], [[0.0, 9, 0, 9]], [[0.0, 0, 9, 9]]])
+    assert two_head_loss(healthy, sick, w, cfg) > 5  # a sick leaf must not be called healthy ...
+    assert abs(two_head_loss(red, sick, w, cfg) - two_head_loss(blue, sick, w, cfg)) < 1e-4  # ... but any disease will do
+    assert abs(two_head_loss(healthy, unnamed, w, cfg) - two_head_loss(red, unnamed, w, cfg)) < 1e-4
+    extreme = torch.tensor([[60.0, 0, 0, 9]], dtype=torch.bfloat16)
+    assert torch.isfinite(two_head_loss(extreme, sick, w, cfg))
 
 
 def test_outcomes_unusual_sugarcane_is_uncertain_not_refused():
@@ -289,10 +296,10 @@ def test_karnataka_sessions_stay_on_one_side_and_unnamed_disease_teaches_only_no
     from ml.data_preprocessing.pandavapura import halves, sessions
 
     start = pd.Timestamp("2026-03-01 10:00")
-    minutes = [0, 1, 2, 40, 41, 90, 91, 92, 93, 200]
-    d = pd.DataFrame({"camera": "Pixel", "time": [start + pd.Timedelta(minutes=m) for m in minutes], "label": ["a"] * 5 + ["b"] * 5})
+    hours = [0, 1, 12, 100, 101, 100, 101, 102, 0, 1]
+    d = pd.DataFrame({"camera": ["Pixel", "Sony"] * 5, "time": [start + pd.Timedelta(hours=h) for h in hours], "label": ["a"] * 5 + ["b"] * 5})
     d["session"] = sessions(d)
-    assert d.session.tolist() == [1, 1, 1, 2, 2, 3, 3, 3, 3, 4]
+    assert d.session.tolist() == [1, 1, 1, 2, 2, 2, 2, 2, 1, 1]  # two cameras on one visit, one with a wrong clock: still one visit
     d["test"] = halves(d)
     assert (d.groupby("session").test.nunique() == 1).all() and (d.groupby("label").test.nunique() == 2).all()
 
@@ -303,3 +310,69 @@ def test_karnataka_sessions_stay_on_one_side_and_unnamed_disease_teaches_only_no
 
     data = MultiConditionDataset(df, ["healthy", "rust"], lambda image: {"image": torch.zeros(1)})
     assert data[0][2].tolist() == [0, -1] and data[1][2].tolist() == [-1, -1]
+
+
+def test_one_difficult_farm_cannot_take_away_all_confidence():
+    rng = np.random.default_rng(0)
+    farm = np.repeat(["a", "b", "c", "hard"], [900, 300, 300, 100])
+    right = rng.random(1600) < np.where(farm == "hard", 0.45, 0.97)
+    top = np.where(right, rng.normal(4, 1, 1600), rng.normal(2, 1, 1600)).clip(0.1)
+    logits, y = np.stack([top, np.full(1600, -5.0)], 1), np.where(right, 0, 1)
+    w = 1 / pd.Series(farm).groupby(farm).transform("size").to_numpy()
+    hard = farm == "hard"
+    assert cal.fit_temperature(logits[hard], y[hard], True) > 5  # alone it flattens everything
+    t = cal.fit_temperature(logits, y, True, w)
+    conf = cal.probabilities(logits, t, True).max(1)
+    thr, _, risk = cal.threshold_for_risk(conf, right, 0.10, w)
+    sure = conf >= thr
+    assert t < 5 and risk <= 0.10 and sure.mean() > 0.5
+    assert np.average(~right[sure], weights=w[sure]) <= 0.10
+
+
+def test_turned_copies_are_found_and_only_the_original_is_kept():
+    from ml.data_preprocessing.build_experiments import last_part, turned_copies
+    from ml.data_validation.leakage import orientations
+
+    rng = np.random.default_rng(0)
+    leaf = cv2.resize(rng.integers(0, 255, (9, 9), np.uint8), (224, 224), interpolation=cv2.INTER_CUBIC)
+    distance = lambda a, b: bin(int(a, 16) ^ int(b, 16)).count("1")  # noqa: E731
+    turned = orientations(leaf[::-1, ::-1])
+    assert distance(orientations(leaf)[0], turned[2]) <= 2 < 10 < distance(orientations(leaf)[0], turned[0])
+
+    f = pd.DataFrame({"key": ["x\\rr-12-_jpg.rf.a9.jpg", "x\\rr-2-_jpg.rf.b1.jpg", "x\\rr-3-_jpg.rf.c1.jpg"], "source": "s", "pool": "pool", "label": "red_rot"})
+    pairs = pd.DataFrame({"i": [0, 1], "j": [1, 2], "ham": [0, 0], "turn": [2, 0], "cos": [0.9, 0.99]})
+    assert turned_copies(f, pairs) == {0}  # 12 is 2 turned over; 3 is a second shot of 2, not a copy
+    assert last_part(f, 0.3).tolist() == [True, False, False]
+
+
+def test_a_model_that_diagnoses_maize_or_misses_a_disease_elsewhere_stays_out():
+    from ml.evaluation.replace import elsewhere
+
+    def ev(maize, red, few=1.0):
+        report = {"red_rot": {"recall": red, "support": 132}, "smut": {"recall": few, "support": 3}}
+        return {"classes": ["red_rot", "smut"], "not_sugarcane": {"ood_maize_cn": {"reliable": maize}, "test": {"reliable": 1.0}}, "splits": {"external": {"report": report}}}
+
+    passed = lambda new: [ok for ok, _ in elsewhere(ev(0.05, 0.6), new)]  # noqa: E731
+    assert passed(ev(0.06, 0.58, few=0.0)) == [True, True]  # three photos decide nothing
+    assert passed(ev(0.08, 0.9)) == [False, True] and passed(ev(0.0, 0.5)) == [True, False]
+
+
+def test_a_source_without_a_settled_licence_blocks_the_release():
+    from ml.evaluation.release_gate import blocked
+
+    register = pd.DataFrame({"key": ["fine", "unclear"], "status": ["cleared", "quarantined"], "open_question": ["", "who took them?"]})
+    train = pd.DataFrame({"source": ["fine"] * 6 + ["unclear"] * 3 + ["forgotten"]})
+    b = blocked(train, register)
+    assert b.status.to_dict() == {"unclear": "quarantined", "forgotten": "not in the register"} and b.share["unclear"] == 0.3
+    assert blocked(train[train.source == "fine"], register).empty
+
+
+def test_expert_answers_need_evidence_and_may_say_cannot_tell():
+    from ml.data_collection.expert_review import FIELDS, agreement, check
+
+    row = dict.fromkeys(FIELDS, "") | {"image_id": "a", "outcome": "confirmed", "conditions": "red rot;rust", "plant_part": "leaf", "reviewer": "P1"}
+    ok = lambda **k: check(pd.DataFrame([row | k]), {"a", "b"})  # noqa: E731
+    assert not ok() and not ok(outcome="insufficient", conditions="", plant_part="")
+    assert ok(plant_part="") and ok(conditions="") and ok(conditions="red rott") and ok(conditions="healthy;rust") and ok(reviewer=" ") and ok(image_id="x")
+    two = pd.DataFrame([row, row | {"reviewer": "P2", "conditions": "rust;red rot"}, row | {"image_id": "b"}, row | {"image_id": "b", "reviewer": "P2", "conditions": "rust"}])
+    assert "2 photos" in agreement(two) and "50%" in agreement(two)

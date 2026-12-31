@@ -1,0 +1,2 @@
+farm_code,district,taluk,visit_date,collector,farmer_agreed_to_training_and_testing,agreement_kept_where,dataset_use
+BGK-01,Bagalkot,Mudhol,2027-01-15,C1,yes,"paper form, folder 1","leave empty: decided per farm, before anyone looks at a model result"

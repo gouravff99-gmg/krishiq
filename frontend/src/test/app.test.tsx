@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ServerStatus } from "../components/ServerStatus";
@@ -30,6 +30,22 @@ describe("ResultPanel", () => {
     expect(screen.getByText("Split a suspect stalk")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Overlay" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Heatmap" })).not.toBeInTheDocument(); // this answer has the finished picture only
+  });
+
+  it("shows on the start page that Karnataka comes first, and which photos are missing", () => {
+    render(<DiagnosePage />);
+    const priority = screen.getByRole("region", { name: "Karnataka first" });
+    expect(priority).toHaveTextContent("Belagavi");
+    expect(priority).toHaveTextContent(/Disease named by an expert\s*0/);
+    expect(within(priority).getAllByRole("listitem").some((li) => li.textContent?.includes("Smut"))).toBe(true);
+    expect(priority).not.toHaveTextContent("Mosaic"); // known from several sources
+  });
+
+  it("never presents a condition that a photo cannot confirm as a reliable diagnosis", () => {
+    render(<ResultPanel previewUrl="blob:x" result={{ ...reliable, guidance: { ...reliable.guidance!, confirmation: "Cut a suspect cane open." } }} />);
+    expect(screen.getByTestId("result-status")).toHaveTextContent("Warning sign");
+    expect(screen.getByTestId("predicted-class")).toHaveTextContent("Signs that fit, not confirmed");
+    expect(screen.queryByText("Reliable prediction")).not.toBeInTheDocument();
   });
 
   it("switches between photo, heatmap and overlay, with opacity, legend and a warning", async () => {

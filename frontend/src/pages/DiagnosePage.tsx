@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { PrioritySection } from "../components/PrioritySection";
 import { ResultPanel } from "../components/ResultPanel";
 import { UploadPanel } from "../components/UploadPanel";
 import { usePrediction } from "../hooks/usePrediction";
@@ -85,6 +86,8 @@ export function DiagnosePage() {
           </section>
         )}
       </div>
+
+      <PrioritySection />
     </div>
   );
 }

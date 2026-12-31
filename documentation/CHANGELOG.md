@@ -5,6 +5,7 @@
 * The map now comes from the prediction itself, without a second run: same predictions, less time and memory ([GRADCAM_VALIDATION_REPORT.md](GRADCAM_VALIDATION_REPORT.md)). The Android app is unchanged.
 
 ## App 2.2.0 – in progress, 31 December 2026
+* **Answers can be read aloud** in English, Kannada and Hindi, offline, with a female or male voice where the device has one, and at three speeds. The same on the website ([CHAT_ASSISTANT.md](CHAT_ASSISTANT.md)).
 * Heatmap in one violet hue, only as strong as the influence, as on the website. The rest of the leaf keeps its natural colours.
 * Each condition can have its own confidence limit. Conditions the model saw on one farm only can be marked "never reliable"; the result then says why. The present model still has one limit for all.
 * A written rule decides whether a new model may replace the present one (`ml/evaluation/replace.py`), fixed before the first score.

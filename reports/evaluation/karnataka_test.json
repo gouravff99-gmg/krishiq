@@ -1,0 +1,48 @@
+{
+  "bundle_v1.2.0": {
+    "DISEASED LEAF": {
+      "photos": 534,
+      "sessions": 2,
+      "right": 0.9738,
+      "right_95ci": [
+        0.9527,
+        0.9961
+      ],
+      "refused": 0.0056,
+      "confident": 0.6011,
+      "confident_wrong": 0.0037,
+      "answers": {
+        "red_rot": 208,
+        "rust": 175,
+        "yellow_leaf": 52,
+        "mosaic": 38,
+        "dried_leaf": 29,
+        "healthy": 12,
+        "brown_spot": 8,
+        "banded_chlorosis": 7,
+        "sett_rot": 3,
+        "grassy_shoot": 2
+      }
+    },
+    "HEALTHY LEAF": {
+      "photos": 418,
+      "sessions": 2,
+      "right": 0.9426,
+      "right_95ci": [
+        0.8873,
+        0.9539
+      ],
+      "refused": 0.0096,
+      "confident": 0.7895,
+      "confident_wrong": 0.0072,
+      "answers": {
+        "healthy": 397,
+        "mosaic": 13,
+        "red_rot": 5,
+        "yellow_leaf": 1,
+        "banded_chlorosis": 1,
+        "pokkah_boeng": 1
+      }
+    }
+  }
+}

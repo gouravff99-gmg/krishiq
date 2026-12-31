@@ -5,7 +5,7 @@ import json
 import logging
 import threading
 
-from app.core.config import settings
+from app.core.config import PROJECT_ROOT, settings
 from app.core.disease_info import DISEASES, info
 from app.schemas.prediction import (
     ClassProbability, Explanation, Guidance, Heatmap, ModelInfoResponse, PredictResponse, SupportedClass, Uncertainty,
@@ -39,6 +39,21 @@ MESSAGES = {
                     "sugarcane, fill more of the frame with one leaf and try again."),
     "invalid_image": "The image cannot be analysed reliably.",
 }
+
+
+KARNATAKA_REPORT = PROJECT_ROOT / "reports/evaluation/karnataka_test.json"  # written by ml/evaluation/karnataka_test.py
+SCORED_AS = {"convnext-20261229-185831": "bundle_v1.2.0"}  # measured with the phone files of the same model
+
+
+def karnataka_note(model_version: str) -> str:
+    """What is known about this very model on Karnataka photos. A model without a result of its own gets the plain warning."""
+    try:
+        result = json.loads(KARNATAKA_REPORT.read_text(encoding="utf-8"))[SCORED_AS.get(model_version, model_version.replace("-", "_", 1))]
+        healthy, sick = result["HEALTHY LEAF"], result["DISEASED LEAF"]
+        return (f"Karnataka: tested on {healthy['photos'] + sick['photos']} field photos from Pandavapura, Mandya, taken on two visits. {healthy['right']:.0%} of the healthy "
+                f"leaves were judged healthy and {sick['right']:.0%} of the diseased leaves diseased. Not yet tested: whether it names the right disease there, and other districts.")
+    except (OSError, KeyError, ValueError):
+        return "Not yet validated on field images from Karnataka."
 
 
 class ModelService:
@@ -82,7 +97,7 @@ class ModelService:
         guidance = None
         if r.status == "reliable":
             d = info(r.predicted_class)
-            guidance = Guidance(title=d["name"], summary=d["summary"], next_steps=d["steps"], image_view=d["view"])
+            guidance = Guidance(title=d["name"], summary=d["summary"], next_steps=d["steps"], image_view=d["view"], confirmation=d.get("confirm"))
         if r.gradcam_png_b64:
             grid = r.heatmap if r.heatmap is not None and max(r.heatmap.shape) <= 32 else None  # a full-size fallback map stays in the picture
             expl = Explanation(available=True, gradcam_png_base64=r.gradcam_png_b64, method="Grad-CAM",
@@ -93,7 +108,7 @@ class ModelService:
             expl = Explanation(available=False, note=r.gradcam_note or "No explanation is produced for images that were not analysed.")
         return PredictResponse(
             status=r.status,
-            message=MESSAGES[r.status] + (self._track_record() if r.status == "reliable" else ""),
+            message=MESSAGES[r.status] + (self._track_record() if r.status == "reliable" else "") + (f" {guidance.confirmation}" if guidance and guidance.confirmation else ""),
             predicted_class=top[0] if r.status in ("reliable", "uncertain") else None,
             calibrated_confidence=r.confidence if r.status in ("reliable", "uncertain") else None,
             alternatives=top[1:] if r.status in ("reliable", "uncertain") else [],
@@ -110,7 +125,7 @@ class ModelService:
         limitations = [
             "Trained on public photo collections from India and Bangladesh (few farms, few phone models).",
             "Recognises only the listed classes. Other sugarcane diseases should end as uncertain, but can be mistaken for a listed one.",
-            "Not yet validated on field images from Karnataka.",
+            karnataka_note(b["model_version"]),
         ]
         if not b.get("external_validated"):
             limitations.insert(0, "No independent external test set was available: real-world generalisation is unverified.")

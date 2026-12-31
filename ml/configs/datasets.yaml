@@ -449,6 +449,11 @@ datasets:
     folder: source_20_jember
     provider: url
     page: https://www.kaggle.com/datasets/novalsofyan/dtm1kv1
+    files:
+      - filename: jember.zip
+        url: https://www.kaggle.com/api/v1/datasets/download/novalsofyan/dtm1kv1
+        size: 1082339942
+        sha256: 6aca1094cce6a2eac6e284cb46393ee1a90e1ebfb2cb6fb46fac53363e9559af
     title: DTM1Kv1, sugarcane leaves from the Mumbul plantation, Jember, Indonesia
     authors: Noval Sofyan (Kaggle)
     licence: "Database: Open Database, Contents: (c) Original Authors"

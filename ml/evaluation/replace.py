@@ -8,16 +8,20 @@ Rule, written on 31 December 2026 before any new model was scored on these photo
    the same photos) lies above zero;
 2. no condition with at least MIN_PHOTOS photos in a source is found more than MAX_LOSS less often there;
 3. its confident answers are right at most MAX_RISK less often, averaged over the sources.
+4. on the leaves from Mandya, Karnataka (karnataka_test.py), healthy and diseased leaves are each judged right at most MAX_LOSS
+   less often. Added on 31 December 2026 at the owner's request to put Karnataka first, before any model was scored on them.
 Of several that pass, the highest mean wins. A model trained with `--with-unlicensed` is never released without the authors' permission.
 Choosing with these photos uses them up: the chosen model's score here is slightly too good, and a final claim needs new photos.
 """
 from __future__ import annotations
 
+import json
 import sys
 
 import numpy as np
 import pandas as pd
 
+from ml.evaluation import karnataka_test
 from ml.evaluation.blind_test import OUT
 from ml.paths import REPORTS
 
@@ -53,6 +57,11 @@ def confident_right(d: pd.DataFrame) -> float:
     return d[d.answer == "confident"].groupby("source").hit.mean().mean()
 
 
+def karnataka(old: dict, new: dict) -> tuple[bool, str]:
+    ok = all(new[k]["right"] >= old[k]["right"] - MAX_LOSS for k in old)
+    return ok, "Karnataka: " + ", ".join(f"{k.lower()} judged right {old[k]['right']:.1%} -> {new[k]['right']:.1%}" for k in old)
+
+
 def judge(old: pd.DataFrame, new: pd.DataFrame) -> tuple[bool, list[str], pd.DataFrame]:
     assert (old.path == new.path).all(), "the two models were scored on different photos"
     t = old.groupby(["source", "label"]).hit.agg(photos="size", shipped="mean").join(new.groupby(["source", "label"]).hit.mean().rename("candidate"))
@@ -69,6 +78,9 @@ if __name__ == "__main__":
     old, parts = load(SHIPPED), ["# May a new model replace the shipped one?\n\nRule: `ml/evaluation/replace.py`. Same blind photos for both.\n"]
     for name in sys.argv[1:]:
         ok, lines, table = judge(old, load(name))
+        local = json.loads(karnataka_test.REPORT.read_text(encoding="utf-8"))
+        passed, text = karnataka(local[SHIPPED], local[name])
+        ok, lines = ok and passed, [*lines, f"{'PASS' if passed else 'FAIL'}: {text}"]
         parts.append(f"## {name}: {'may replace it' if ok else 'stays out'}\n\n" + "\n".join(f"* {x}" for x in lines) + f"\n\n{table.round(3).to_markdown()}\n")
     (REPORTS / "evaluation/replace.md").write_text("\n".join(parts), encoding="utf-8", newline="\n")
     print("\n".join(parts))

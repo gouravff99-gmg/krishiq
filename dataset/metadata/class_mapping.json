@@ -75,6 +75,8 @@
     {"source": "sugarcaneld_bd", "original": "RedRot", "standard": "red_rot", "decision": "map", "verification": "checked by plant pathologists, per the dataset page"},
     {"source": "sugarcaneld_bd", "original": "RedLeafSpot", "standard": null, "decision": "unsupported_probe", "verification": "Dimeriella sacchari; not a supported class."},
     {"source": "sugarcaneld_bd", "original": "RingSpot", "standard": null, "decision": "unsupported_probe", "verification": "Leptosphaeria sacchari; not a supported class."},
-    {"source": "sugarcaneld_bd", "original": "EyeSpot", "standard": null, "decision": "unsupported_probe", "verification": "Bipolaris sacchari; not a supported class."}
+    {"source": "sugarcaneld_bd", "original": "EyeSpot", "standard": null, "decision": "unsupported_probe", "verification": "Bipolaris sacchari; not a supported class."},
+    {"source": "mandya_leaf_stalk_2026", "original": "HEALTHY LEAF", "standard": "healthy", "decision": "map", "verification": "label by experienced growers (dataset page)"},
+    {"source": "mandya_leaf_stalk_2026", "original": "DISEASED LEAF", "standard": null, "decision": "unlabelled", "verification": "diseased according to growers, disease not named; teaches only 'not healthy'"}
   ]
 }

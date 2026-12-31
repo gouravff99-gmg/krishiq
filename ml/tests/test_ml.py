@@ -268,7 +268,7 @@ def test_heatmap_is_aligned_quiet_and_refuses_to_guess():
 
 
 def test_a_new_model_must_pass_the_written_rule():
-    from ml.evaluation.replace import judge
+    from ml.evaluation.replace import judge, karnataka
 
     def answers(rust, healthy):
         n = 100
@@ -280,3 +280,26 @@ def test_a_new_model_must_pass_the_written_rule():
     assert not judge(old, answers(52, 90))[0]  # better, but within chance
     assert not judge(old, answers(90, 80))[0]  # better on average, but healthy leaves got worse
     assert not judge(old, old)[0]
+    k = lambda healthy, sick: {"HEALTHY LEAF": {"right": healthy}, "DISEASED LEAF": {"right": sick}}  # noqa: E731
+    assert karnataka(k(0.8, 0.7), k(0.95, 0.66))[0] and not karnataka(k(0.8, 0.7), k(0.95, 0.6))[0]
+
+
+def test_karnataka_sessions_stay_on_one_side_and_unnamed_disease_teaches_only_not_healthy(tmp_path):
+    from ml.data_preprocessing.dataset import MultiConditionDataset
+    from ml.data_preprocessing.pandavapura import halves, sessions
+
+    start = pd.Timestamp("2026-03-01 10:00")
+    minutes = [0, 1, 2, 40, 41, 90, 91, 92, 93, 200]
+    d = pd.DataFrame({"camera": "Pixel", "time": [start + pd.Timedelta(minutes=m) for m in minutes], "label": ["a"] * 5 + ["b"] * 5})
+    d["session"] = sessions(d)
+    assert d.session.tolist() == [1, 1, 1, 2, 2, 3, 3, 3, 3, 4]
+    d["test"] = halves(d)
+    assert (d.groupby("session").test.nunique() == 1).all() and (d.groupby("label").test.nunique() == 2).all()
+
+    f = tmp_path / "x.jpg"
+    cv2.imwrite(str(f), np.full((64, 64, 3), 90, np.uint8))
+    df = pd.DataFrame({"path": [str(f)] * 2, "label": "unlabelled", "source": "s", "original_label": ["DISEASED LEAF", "unlabelled"]})
+    import torch
+
+    data = MultiConditionDataset(df, ["healthy", "rust"], lambda image: {"image": torch.zeros(1)})
+    assert data[0][2].tolist() == [0, -1] and data[1][2].tolist() == [-1, -1]

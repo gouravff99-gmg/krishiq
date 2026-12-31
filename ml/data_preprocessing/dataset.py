@@ -41,11 +41,15 @@ class MultiConditionDataset(ManifestDataset):
         self.classes, self.spots, self.joined = classes, spots, joined
         self.mixed = df.source.isin(MIXED_SOURCES).to_numpy()
         self.unlabelled = (df.label == UNLABELLED).to_numpy()
+        # growers called these leaves diseased without naming the disease: "not healthy" is all they teach
+        self.sick = self.unlabelled & df.get("original_label", df.label).eq("DISEASED LEAF").to_numpy()
         self.known = torch.nonzero(self.labels >= 0).flatten()
 
     def _one(self, i: int, rng: np.random.Generator):
         img, y = load_rgb(self.paths[i]), int(self.labels[i])
         t = torch.full((len(self.classes),), -1.0 if self.unlabelled[i] else 0.0)
+        if self.sick[i]:
+            t[self.classes.index("healthy")] = 0
         name = self.classes[y] if y >= 0 else ""
         if self.mixed[i] and name != "healthy":  # one label, but often more than one condition on the leaf
             # An uncovered problem was told apart from rust, spots and yellowing by its source: potassium shortage is not yellow leaf disease.

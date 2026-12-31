@@ -155,8 +155,9 @@ datasets:
     title: Sugarcane Leaf and Stalk Dataset (Pandavapura, Mandya)
     authors: K K., T D S.
     licence: CC BY 4.0
-    role: skip
-    skip_reason: Karnataka, but labelled only healthy / diseased, and Mendeley needs a manual browser download. Not inspected yet.
+    role: train_pool
+    own_split: true  # by shooting session, ml/data_preprocessing/pandavapura.py; the test half is ml/evaluation/karnataka_test.py
+    note: Healthy or diseased as judged by growers; the disease is not named. Diseased leaves teach only "not healthy". Stem photos are not used. Four cameras, March to August. Altered copies without camera data are left out.
 
   - key: kalhoro_2026
     folder: source_11_kalhoro
@@ -169,7 +170,7 @@ datasets:
     authors: Kalhoro I., Hussain R., Shaikh H.
     licence: CC BY 4.0
     role: skip
-    skip_reason: Not downloaded, Mendeley needs a browser. The API lists 1,020 photos (leaf scald 439, mosaic 375, grassy shoot 206); the folders REDROT and WILT exist but list no files.
+    skip_reason: Labels do not hold. All 206 "grassy shoot" photos were downloaded and one per scene was sampled and looked at on 31 December 2026. Most show ordinary single leaves or stalks, not the grassy clump. The mosaic and leaf scald folders were not downloaded.
 
   # The next two state no licence. They are only measured with (ml/evaluation/blind_test.py): never trained on, packed or passed on.
   - key: rushizzz_2024
